@@ -20208,5 +20208,8 @@
 		<Row Tag="TXT_KEY_BELIEF_MOUNTAIN_SHRINE_GROVE">
 			<Text>森林地块+1[ICON_PEACE]信仰；伐木场[COLOR_NEGATIVE_TEXT]-1[ENDCOLOR][ICON_PEACE]信仰、+2[ICON_GOLD]金钱</Text>
 		</Row>
+		<Row Tag="TXT_KEY_CITYVIEW_LOCAL_HAPPINESS">
+			<Text>本地快乐:{1_Num}/{2_Num}</Text>
+		</Row>
 	</Language_zh_CN>
 </GameData>

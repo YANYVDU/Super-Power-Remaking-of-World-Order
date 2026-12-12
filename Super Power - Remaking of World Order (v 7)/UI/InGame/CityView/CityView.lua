@@ -908,6 +908,18 @@ function OnCityViewUpdate()
 		if(isCapital)then
 			cityNameSize = cityNameSize - Controls.CityCapitalIcon:GetSizeX();
 		end
+
+		-- Local happiness (current / cap) appended after the city name
+		local iLocalHappiness = pCity:GetLocalHappiness();
+		local iLocalHappinessCap = pCity:GetPopulation();
+		if (pCity.GetLocalHappinessCap ~= nil) then
+			iLocalHappinessCap = pCity:GetLocalHappinessCap();
+		end
+		if (Controls.LocalHappinessLabel ~= nil) then
+			Controls.LocalHappinessLabel:LocalizeAndSetText("TXT_KEY_CITYVIEW_LOCAL_HAPPINESS", iLocalHappiness, iLocalHappinessCap);
+			cityNameSize = math.max(60, cityNameSize - Controls.LocalHappinessLabel:GetSizeX() - 8);
+		end
+
 		TruncateString(Controls.CityNameTitleBarLabel, cityNameSize, convertedKey); 
 		
 		Controls.TitleStack:CalculateSize();

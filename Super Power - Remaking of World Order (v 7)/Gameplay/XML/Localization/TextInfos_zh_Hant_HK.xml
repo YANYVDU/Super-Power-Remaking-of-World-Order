@@ -20014,5 +20014,8 @@
 		<Row Tag="TXT_KEY_BELIEF_MOUNTAIN_SHRINE_GROVE">
 			<Text>森林地塊+1[ICON_PEACE]信仰；伐木場[COLOR_NEGATIVE_TEXT]-1[ENDCOLOR][ICON_PEACE]信仰、+2[ICON_GOLD]金錢</Text>
 		</Row>
+		<Row Tag="TXT_KEY_CITYVIEW_LOCAL_HAPPINESS">
+			<Text>本地快樂:{1_Num}/{2_Num}</Text>
+		</Row>
 	</Language_zh_Hant_HK>
 </GameData>

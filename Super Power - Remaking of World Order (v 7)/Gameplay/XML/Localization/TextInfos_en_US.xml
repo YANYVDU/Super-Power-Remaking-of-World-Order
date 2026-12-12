@@ -21738,5 +21738,8 @@
 		<Row Tag="TXT_KEY_BELIEF_MOUNTAIN_SHRINE_GROVE">
 			<Text>Forest tiles gain +1 [ICON_PEACE] Faith. Lumber Mills gain [COLOR_NEGATIVE_TEXT]-1[ENDCOLOR] [ICON_PEACE] Faith and +2 [ICON_GOLD] Gold.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_CITYVIEW_LOCAL_HAPPINESS">
+			<Text>Local Happiness: {1_Num}/{2_Num}</Text>
+		</Row>
 	</Language_en_US>
 </GameData>
