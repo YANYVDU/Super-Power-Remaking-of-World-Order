@@ -40,6 +40,9 @@ local g_OptionActions = {
 	ShowPlotNames = function(isChecked)
 		LuaEvents.PlotNameToggleLabels(isChecked)
 	end,
+	ShowMapLabels = function(isChecked)
+		LuaEvents.MapLabelToggleLabels(isChecked)
+	end,
 	ShowFeatures = StrategicViewShowFeatures,
 	ShowFogOfWar = StrategicViewShowFogOfWar,
 	SVOverlayMode = SetStrategicViewOverlay,
@@ -74,6 +77,7 @@ local g_PerPlayerMapOptions = {}
 local g_MapOptions
 local g_MapOptionDefaults = {
 	ShowPlotNames = true,
+	ShowMapLabels = true,
 	ShowFeatures = true,
 	ShowFogOfWar = true,
 	SVOverlayMode = 1,

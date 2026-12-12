@@ -20002,6 +20002,162 @@
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_TRADE_ROUTE_TO_CITY_HELP">
 			<Text>要求：只能由商業城邦發佈；該城邦指定的城市必須能與你的至少一座城市建立國際商路。[NEWLINE]獎勵：影響力 +25，金錢 +50（隨時代與遊戲速度提高）。</Text>
 		</Row>
+		<Row Tag="TXT_KEY_SP_MAP_REGION_LAND">
+			<Text>大陸 {1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_MAP_REGION_WATER">
+			<Text>大洋 {1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_MAP_RIVER">
+			<Text>河流 {1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SHOW_MAP_LABELS">
+			<Text>地圖地名</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SHOW_MAP_LABELS_TT">
+			<Text>在地圖上顯示大陸、大洋與河流的名稱。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_1">
+			<Text>玄洲</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_1">
+			<Text>玄</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_2">
+			<Text>炎洲</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_2">
+			<Text>炎</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_3">
+			<Text>青丘</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_3">
+			<Text>青</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_4">
+			<Text>北冥</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_4">
+			<Text>冥</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_5">
+			<Text>滉澜</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_5">
+			<Text>澜</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_6">
+			<Text>赤霄</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_6">
+			<Text>霄</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_7">
+			<Text>紫微</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_7">
+			<Text>微</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_8">
+			<Text>扶桑</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_8">
+			<Text>桑</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_9">
+			<Text>蓬萊</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_9">
+			<Text>蓬</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_10">
+			<Text>崑崙</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_10">
+			<Text>崙</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_11">
+			<Text>瑤池</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_11">
+			<Text>瑤</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_12">
+			<Text>白帝</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_12">
+			<Text>帝</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_NAME_1">
+			<Text>滉海</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_ROOT_1">
+			<Text>滉</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_NAME_2">
+			<Text>碧海</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_ROOT_2">
+			<Text>碧</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_NAME_3">
+			<Text>幽海</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_ROOT_3">
+			<Text>幽</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_NAME_4">
+			<Text>雲海</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_ROOT_4">
+			<Text>雲</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_NAME_5">
+			<Text>星海</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_ROOT_5">
+			<Text>星</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_NAME_6">
+			<Text>劫海</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_ROOT_6">
+			<Text>劫</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_NAME_7">
+			<Text>天海</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_ROOT_7">
+			<Text>天</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_NAME_8">
+			<Text>重溟</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_ROOT_8">
+			<Text>溟</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_RIVER_SUFFIX_1">
+			<Text>水</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_RIVER_SUFFIX_2">
+			<Text>河</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_RIVER_SUFFIX_3">
+			<Text>川</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_RIVER_SUFFIX_4">
+			<Text>江</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_RIVER_SUFFIX_5">
+			<Text>溪</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_RIVER_SUFFIX_6">
+			<Text>津</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_RIVER_SUFFIX_7">
+			<Text>澤</Text>
+		</Row>
 		<Row Tag="TXT_KEY_BELIEF_MOTHER_RIVER_SHORT">
 			<Text>母親河</Text>
 		</Row>

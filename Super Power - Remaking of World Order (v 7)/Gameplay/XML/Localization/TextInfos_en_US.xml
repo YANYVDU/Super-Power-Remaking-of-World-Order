@@ -21726,6 +21726,162 @@
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_QUEST_TRADE_ROUTE_TO_CITY_HELP">
 			<Text>Requirement: only mercantile City-States issue this quest; the specified city must be reachable by an international trade route from at least one of your cities.[NEWLINE]Reward: +25 [ICON_INFLUENCE] Influence and +50 [ICON_GOLD] Gold (scales with era and game speed).</Text>
 		</Row>
+		<Row Tag="TXT_KEY_SP_MAP_REGION_LAND">
+			<Text>Continent {1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_MAP_REGION_WATER">
+			<Text>Ocean {1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_MAP_RIVER">
+			<Text>River {1_Num}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SHOW_MAP_LABELS">
+			<Text>Map Labels</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SHOW_MAP_LABELS_TT">
+			<Text>Show continent, ocean and river names on the map.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_1">
+			<Text>Mystic Isle</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_1">
+			<Text>Mystic</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_2">
+			<Text>Blazing Isle</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_2">
+			<Text>Blazing</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_3">
+			<Text>Verdant Hill</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_3">
+			<Text>Verdant</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_4">
+			<Text>Northern Abyss</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_4">
+			<Text>Abyss</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_5">
+			<Text>Azure Tide</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_5">
+			<Text>Azure</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_6">
+			<Text>Crimson Sky</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_6">
+			<Text>Crimson</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_7">
+			<Text>Violet Star</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_7">
+			<Text>Violet</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_8">
+			<Text>Sunrise Isle</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_8">
+			<Text>Sunrise</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_9">
+			<Text>Ethereal Isle</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_9">
+			<Text>Ethereal</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_10">
+			<Text>Jade Peak</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_10">
+			<Text>Jade</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_11">
+			<Text>Glistening Pool</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_11">
+			<Text>Glisten</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_NAME_12">
+			<Text>White Emperor</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LAND_ROOT_12">
+			<Text>White</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_NAME_1">
+			<Text>Vast Sea</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_ROOT_1">
+			<Text>Vast</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_NAME_2">
+			<Text>Emerald Sea</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_ROOT_2">
+			<Text>Emerald</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_NAME_3">
+			<Text>Gloom Sea</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_ROOT_3">
+			<Text>Gloom</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_NAME_4">
+			<Text>Cloud Sea</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_ROOT_4">
+			<Text>Cloud</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_NAME_5">
+			<Text>Star Sea</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_ROOT_5">
+			<Text>Star</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_NAME_6">
+			<Text>Doom Sea</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_ROOT_6">
+			<Text>Doom</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_NAME_7">
+			<Text>Heavenly Sea</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_ROOT_7">
+			<Text>Heavenly</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_NAME_8">
+			<Text>Deep Abyss</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_SEA_ROOT_8">
+			<Text>Deep</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_RIVER_SUFFIX_1">
+			<Text>River</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_RIVER_SUFFIX_2">
+			<Text>Stream</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_RIVER_SUFFIX_3">
+			<Text>Brook</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_RIVER_SUFFIX_4">
+			<Text>Creek</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_RIVER_SUFFIX_5">
+			<Text>Run</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_RIVER_SUFFIX_6">
+			<Text>Fork</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_RIVER_SUFFIX_7">
+			<Text>Wash</Text>
+		</Row>
 		<Row Tag="TXT_KEY_BELIEF_MOTHER_RIVER_SHORT">
 			<Text>Mother River</Text>
 		</Row>

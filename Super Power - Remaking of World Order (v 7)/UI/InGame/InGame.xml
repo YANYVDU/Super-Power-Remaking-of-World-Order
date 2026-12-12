@@ -10,6 +10,8 @@
 			<LuaContext FileName="Assets/UI/InGame/ResourceIconManager" ID="ResourceIconManager" Hidden="0" />
 
 			<LuaContext FileName="Assets/UI/InGame/GenericWorldAnchor" />
+			<!-- SP Mod: continent / ocean / river labels, below the plot name labels -->
+			<LuaContext FileName="Assets/UI/InGame/MapLabels/MapLabelManager" ID="MapLabelManager" />
 			<!-- SP Mod: PlotNamePopup loaded here so its WorldAnchors render behind UnitFlagManager -->
 			<LuaContext FileName="Assets/UI/InGame/PlotName/PlotNamePopup" ID="PlotNamePopup" />
 			<LuaContext FileName="Assets/UI/InGame/UnitFlagManager" ID="UnitFlagManager" />

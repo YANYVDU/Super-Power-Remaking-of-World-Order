@@ -36,6 +36,7 @@
 							<Box Anchor="C,T" Offset="0,5" Size="175,1" Color="Beige,120" />
 						</Stack>
 						<CheckBox Anchor="L,T" TextAnchorSide="Right" TextOffset="40,0" ID="ShowPlotNames" String="TXT_KEY_SP_SHOW_PLOT_NAMES" ToolTip="TXT_KEY_SP_SHOW_PLOT_NAMES_TT"/>
+						<CheckBox Anchor="L,T" TextAnchorSide="Right" TextOffset="40,0" ID="ShowMapLabels" String="TXT_KEY_SP_SHOW_MAP_LABELS" ToolTip="TXT_KEY_SP_SHOW_MAP_LABELS_TT"/>
 						<CheckBox Anchor="L,T" TextAnchorSide="Right" TextOffset="40,0" ID="HideRecommendation" String="TXT_KEY_MAP_OPTIONS_RECOMMENDATIONS" ToolTip="TXT_KEY_MAP_OPTIONS_RECOMMENDATIONS_TT"/>
 						<CheckBox Anchor="L,T" TextAnchorSide="Right" TextOffset="40,0" ID="ShowResources" String="TXT_KEY_MAP_OPTIONS_RESOURCE_ICONS" ToolTip="TXT_KEY_MAP_OPTIONS_RESOURCE_ICONS_TT" />
 						<CheckBox Anchor="L,T" TextAnchorSide="Right" TextOffset="40,0" ID="ShowYield" String="TXT_KEY_MAP_OPTIONS_YIELD_ICONS" ToolTip="TXT_KEY_MAP_OPTIONS_YIELD_ICONS_TT"/>

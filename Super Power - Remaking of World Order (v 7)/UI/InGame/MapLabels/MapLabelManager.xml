@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Context>
+	<Container ID="MapLabelStack"/>
+	<Instance Name="RegionLabel">
+		<WorldAnchor ID="Anchor">
+			<Label ID="Label" Anchor="C,C" Offset="0,0" String="" Font="TwCenMT24" FontStyle="Shadow" Color0="255.255.255.255" Color1="0.0.0.255"/>
+		</WorldAnchor>
+	</Instance>
+	<Instance Name="RiverLabel">
+		<WorldAnchor ID="Anchor">
+			<Label ID="Label" Anchor="C,C" Offset="0,0" String="" Font="TwCenMT18" FontStyle="Shadow" Color0="180.220.255.255" Color1="0.0.0.255"/>
+		</WorldAnchor>
+	</Instance>
+</Context>
