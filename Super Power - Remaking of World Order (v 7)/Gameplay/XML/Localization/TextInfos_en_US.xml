@@ -21732,5 +21732,11 @@
 		<Row Tag="TXT_KEY_BELIEF_MOTHER_RIVER">
 			<Text>Cities on a river gain +1 [ICON_PEACE] Faith and +1 [ICON_FOOD] Food. River tiles gain +1 [ICON_GOLD] Gold.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_BELIEF_MOUNTAIN_SHRINE_GROVE_SHORT">
+			<Text>Mountain Shrine Grove</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_MOUNTAIN_SHRINE_GROVE">
+			<Text>Forest tiles gain +1 [ICON_PEACE] Faith. Lumber Mills gain [COLOR_NEGATIVE_TEXT]-1[ENDCOLOR] [ICON_PEACE] Faith and +2 [ICON_GOLD] Gold.</Text>
+		</Row>
 	</Language_en_US>
 </GameData>
