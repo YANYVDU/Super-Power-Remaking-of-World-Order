@@ -207,5 +207,11 @@
 			<ShortDescription>TXT_KEY_BELIEF_MOTHER_RIVER_SHORT</ShortDescription>
 			<Pantheon>true</Pantheon>
 		</Row>
+		<Row>
+			<Type>BELIEF_MOUNTAIN_SHRINE_GROVE</Type>
+			<Description>TXT_KEY_BELIEF_MOUNTAIN_SHRINE_GROVE</Description>
+			<ShortDescription>TXT_KEY_BELIEF_MOUNTAIN_SHRINE_GROVE_SHORT</ShortDescription>
+			<Pantheon>true</Pantheon>
+		</Row>
 	</Beliefs>
 </GameData>

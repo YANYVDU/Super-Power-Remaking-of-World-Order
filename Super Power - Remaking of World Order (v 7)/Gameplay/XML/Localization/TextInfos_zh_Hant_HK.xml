@@ -20008,5 +20008,11 @@
 		<Row Tag="TXT_KEY_BELIEF_MOTHER_RIVER">
 			<Text>沿河城市+1[ICON_PEACE]信仰、+1[ICON_FOOD]食物；沿河地塊+1[ICON_GOLD]金錢</Text>
 		</Row>
+		<Row Tag="TXT_KEY_BELIEF_MOUNTAIN_SHRINE_GROVE_SHORT">
+			<Text>山神廟林</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BELIEF_MOUNTAIN_SHRINE_GROVE">
+			<Text>森林地塊+1[ICON_PEACE]信仰；伐木場[COLOR_NEGATIVE_TEXT]-1[ENDCOLOR][ICON_PEACE]信仰、+2[ICON_GOLD]金錢</Text>
+		</Row>
 	</Language_zh_Hant_HK>
 </GameData>
