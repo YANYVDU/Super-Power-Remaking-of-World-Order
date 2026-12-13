@@ -24,6 +24,104 @@ local defaultErrorTextureSheet = "CityBannerProductionImage.dds"
 local nullOffset = Vector2(0, 0)
 
 -------------------------------------------------
+-- Local happiness (SP): banner icon and its breakdown tooltip
+-------------------------------------------------
+-- Values come in hundredths; keep only the decimals that are needed
+local function FormatHundredths(iTimes100)
+	if iTimes100 % 100 == 0 then
+		return tostring(iTimes100 / 100)
+	end
+	if iTimes100 % 10 == 0 then
+		return string.format("%.1f", iTimes100 / 100)
+	end
+	return string.format("%.2f", iTimes100 / 100)
+end
+
+-- "+6" / "-2" (red) / "0", followed by the happiness face
+local function SourceLineText(strTag, iValue)
+	local strValue = "0"
+	if iValue > 0 then
+		strValue = "+" .. tostring(iValue)
+	elseif iValue < 0 then
+		strValue = "[COLOR:255:80:80:255]" .. tostring(iValue) .. "[/COLOR]"
+	end
+	return "[ICON_BULLET]" .. Locale.ConvertTextKey(strTag) .. " " .. strValue .. "[ICON_HAPPINESS_1]"
+end
+
+local function UnrestLineText(strTag, iTimes100)
+	return "[COLOR:255:130:130:255][ICON_BULLET]" .. Locale.ConvertTextKey(strTag) .. " +" .. FormatHundredths(iTimes100) .. "[ICON_HAPPINESS_4][/COLOR]"
+end
+
+local function GetLocalHappinessTooltip(city)
+	local iCap = city:GetLocalHappinessCap()
+
+	local strTooltip = Locale.ConvertTextKey("TXT_KEY_SP_LOCAL_HAPPINESS_SUMMARY", city:GetLocalHappiness(), iCap) .. "[NEWLINE][NEWLINE]"
+
+	-- 1 buildings, 2 garrison, 3 belief per city, 4 belief buildings, 5 policy per religion,
+	-- 6 policy buildings, 7 policy improvements, 8 UA buildings, 9 UA improvements,
+	-- 10 WLTKD, 11 faith
+	local aiSources = {}
+	if city.GetLocalHappinessSources ~= nil then
+		aiSources = city:GetLocalHappinessSources()
+	end
+	local function S(i)
+		return aiSources[i] or 0
+	end
+
+	local iGross = 0
+	for i = 1, 11 do
+		iGross = iGross + S(i)
+	end
+
+	-- Zero-valued sources are left out; the total is always shown
+	local function AppendSourceLine(strLine, strTag, iValue)
+		if iValue ~= 0 then
+			strLine = strLine .. SourceLineText(strTag, iValue) .. "[NEWLINE]"
+		end
+		return strLine
+	end
+
+	-- Building happiness carries its policy, city-state UA and belief building-class bonuses
+	strTooltip = AppendSourceLine(strTooltip, "TXT_KEY_SP_LOCAL_HAPPINESS_BUILDINGS", S(1) + S(4) + S(6) + S(8))
+	strTooltip = AppendSourceLine(strTooltip, "TXT_KEY_SP_LOCAL_HAPPINESS_GARRISON", S(2))
+	strTooltip = AppendSourceLine(strTooltip, "TXT_KEY_SP_LOCAL_HAPPINESS_BELIEFS", S(3))
+	strTooltip = AppendSourceLine(strTooltip, "TXT_KEY_SP_LOCAL_HAPPINESS_POLICY", 0)
+	strTooltip = AppendSourceLine(strTooltip, "TXT_KEY_SP_LOCAL_HAPPINESS_POLICY_RELIGION", S(5))
+	strTooltip = AppendSourceLine(strTooltip, "TXT_KEY_SP_LOCAL_HAPPINESS_FAITH", S(11))
+	-- Improvements carry their policy and city-state UA bonuses
+	strTooltip = AppendSourceLine(strTooltip, "TXT_KEY_SP_LOCAL_HAPPINESS_POLICY_IMPROVEMENTS", S(7) + S(9))
+	strTooltip = AppendSourceLine(strTooltip, "TXT_KEY_SP_LOCAL_HAPPINESS_CITYSTATE", 0)
+	strTooltip = AppendSourceLine(strTooltip, "TXT_KEY_SP_LOCAL_HAPPINESS_WLTKD", S(10))
+
+	local iTotal = iGross
+	if iTotal > iCap then
+		iTotal = iCap
+	end
+	strTooltip = strTooltip .. SourceLineText("TXT_KEY_SP_LOCAL_HAPPINESS_TOTAL", iTotal)
+	if iGross > iCap then
+		strTooltip = strTooltip .. Locale.ConvertTextKey("TXT_KEY_SP_LOCAL_HAPPINESS_CAPPED", iGross)
+	end
+	strTooltip = strTooltip .. "[NEWLINE][NEWLINE]"
+
+	if city.GetReligiousUnrestTimes100 ~= nil then
+		local iUnrestTimes100 = city:GetReligiousUnrestTimes100()
+		if iUnrestTimes100 >= 100 then
+			strTooltip = strTooltip .. UnrestLineText("TXT_KEY_SP_LOCAL_HAPPINESS_UNREST", iUnrestTimes100) .. "[NEWLINE]"
+		end
+	end
+
+	if city.GetClassDivideUnrestTimes100 ~= nil then
+		local iUnrestTimes100 = city:GetClassDivideUnrestTimes100()
+		if iUnrestTimes100 >= 100 then
+			strTooltip = strTooltip .. UnrestLineText("TXT_KEY_SP_LOCAL_HAPPINESS_CLASS_DIVIDE", iUnrestTimes100) .. "[NEWLINE]"
+		end
+	end
+
+	return strTooltip
+end
+
+
+-------------------------------------------------
 -- Determines whether or not to show the Range Strike Button
 -------------------------------------------------
 function ShouldShowRangeStrikeButton(city)
@@ -406,6 +504,9 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 			controls.CityLevelIcon:SetHide(true)
 			controls.CityScaleIcon:SetHide(true)
 			controls.CityFocusIcon:SetHide(true)
+			if controls.HappinessIcon ~= nil then
+				controls.HappinessIcon:SetHide(true)
+			end
 			if isActivePlayerCity then
 				-- City Level for SP9.2
 				local sCityLevelIcon = nil
@@ -471,6 +572,17 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 					controls.CityScaleIcon:SetHide(false)
 					controls.CityScaleIcon:SetText(sCityScaleIcon)
 					controls.CityScaleIcon:SetToolTipString(sCityScaleIconTT)
+				end
+				-- Local happiness for SP11: icon plus a breakdown tooltip
+				if controls.HappinessIcon ~= nil and city.GetLocalHappiness ~= nil then
+					local iLocalHappiness = city:GetLocalHappiness()
+					local strHappinessColor = "[COLOR:90:245:90:255]"
+					if iLocalHappiness <= 0 then
+						strHappinessColor = "[COLOR:255:120:120:255]"
+					end
+					controls.HappinessIcon:SetHide(false)
+					controls.HappinessIcon:SetText("[ICON_HAPPINESS_1]" .. strHappinessColor .. tostring(iLocalHappiness) .. "[/COLOR]")
+					controls.HappinessIcon:SetToolTipString(GetLocalHappinessTooltip(city))
 				end
 				-- City Focus for SP6
 				local sCityFocusIcon = nil

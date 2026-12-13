@@ -21738,8 +21738,47 @@
 		<Row Tag="TXT_KEY_BELIEF_MOUNTAIN_SHRINE_GROVE">
 			<Text>Forest tiles gain +1 [ICON_PEACE] Faith. Lumber Mills gain [COLOR_NEGATIVE_TEXT]-1[ENDCOLOR] [ICON_PEACE] Faith and +2 [ICON_GOLD] Gold.</Text>
 		</Row>
-		<Row Tag="TXT_KEY_CITYVIEW_LOCAL_HAPPINESS">
-			<Text>Local Happiness: {1_Num}/{2_Num}</Text>
+			<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_SUMMARY">
+			<Text>Local [ICON_HAPPINESS_1] Happiness: {1_Num}/{2_Num}</Text>
 		</Row>
-	</Language_en_US>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_BUILDINGS">
+			<Text>Buildings</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_GARRISON">
+			<Text>Garrison</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_BELIEFS">
+			<Text>Religion</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_POLICY">
+			<Text>Policy</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_POLICY_RELIGION">
+			<Text>Religions</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_FAITH">
+			<Text>[ICON_PEACE]Faith</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_POLICY_IMPROVEMENTS">
+			<Text>Improvements</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_CITYSTATE">
+			<Text>City-State UA</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_WLTKD">
+			<Text>WLTKD</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_TOTAL">
+			<Text>Total</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_CAPPED">
+			<Text>(sources +{1_Num}, capped)</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_UNREST">
+			<Text>Religious Unrest</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_CLASS_DIVIDE">
+			<Text>Class Division</Text>
+		</Row>
+</Language_en_US>
 </GameData>
