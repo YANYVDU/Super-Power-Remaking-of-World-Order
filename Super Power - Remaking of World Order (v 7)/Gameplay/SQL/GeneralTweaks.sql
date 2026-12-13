@@ -79,3 +79,7 @@ INSERT OR REPLACE INTO Defines (Name, Value) VALUES ('RELIGIOUS_UNREST_PERCENT',
 -- Class divide: local unhappiness from the non-specialist / specialist split --
 -- (non-specialists x specialists / population x PERCENT x era / 100), 10% per era
 INSERT OR REPLACE INTO Defines (Name, Value) VALUES ('CLASS_DIVIDE_UNREST_PERCENT_PER_ERA', 10);
+
+-- Lack of jobs: local unhappiness from citizens with no job to work --
+-- (unemployed citizens x PERCENT / 100), 1 unhappiness per unemployed citizen
+INSERT OR REPLACE INTO Defines (Name, Value) VALUES ('UNEMPLOYMENT_UNREST_PERCENT', 100);
