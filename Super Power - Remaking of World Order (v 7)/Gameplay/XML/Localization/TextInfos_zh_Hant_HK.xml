@@ -20014,8 +20014,47 @@
 		<Row Tag="TXT_KEY_BELIEF_MOUNTAIN_SHRINE_GROVE">
 			<Text>森林地塊+1[ICON_PEACE]信仰；伐木場[COLOR_NEGATIVE_TEXT]-1[ENDCOLOR][ICON_PEACE]信仰、+2[ICON_GOLD]金錢</Text>
 		</Row>
-		<Row Tag="TXT_KEY_CITYVIEW_LOCAL_HAPPINESS">
-			<Text>本地快樂:{1_Num}/{2_Num}</Text>
+			<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_SUMMARY">
+			<Text>本地[ICON_HAPPINESS_1]快樂：{1_Num}/{2_Num}</Text>
 		</Row>
-	</Language_zh_Hant_HK>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_BUILDINGS">
+			<Text>建築</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_GARRISON">
+			<Text>駐軍</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_BELIEFS">
+			<Text>宗教</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_POLICY">
+			<Text>政策</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_POLICY_RELIGION">
+			<Text>宗教數量</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_FAITH">
+			<Text>[ICON_PEACE]信仰轉化</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_POLICY_IMPROVEMENTS">
+			<Text>地塊設施</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_CITYSTATE">
+			<Text>城邦UA</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_WLTKD">
+			<Text>敬王日</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_TOTAL">
+			<Text>合計</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_CAPPED">
+			<Text>（來源 +{1_Num}，受上限壓制）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_UNREST">
+			<Text>宗教動盪</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_CLASS_DIVIDE">
+			<Text>階級分化</Text>
+		</Row>
+</Language_zh_Hant_HK>
 </GameData>

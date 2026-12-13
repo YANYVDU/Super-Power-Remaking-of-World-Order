@@ -72,3 +72,10 @@ INSERT INTO PromotionPedias (Type, Description) VALUES
 ('PEDIA_SHARED', 'TXT_KEY_PROMOTIONS_SECTION_7'),
 ('PEDIA_ATTRIBUTES', 'TXT_KEY_PROMOTIONS_SECTION_8'),
 ('PEDIA_NEGATIVE_PROMOTIONS', 'TXT_KEY_PROMOTIONS_SECTION_10');
+-- Religious unrest: local unhappiness from foreign religions in a city --
+-- (foreign followers x foreign religions x PERCENT / 100)
+INSERT OR REPLACE INTO Defines (Name, Value) VALUES ('RELIGIOUS_UNREST_PERCENT', 15);
+
+-- Class divide: local unhappiness from the non-specialist / specialist split --
+-- (non-specialists x specialists / population x PERCENT x era / 100), 10% per era
+INSERT OR REPLACE INTO Defines (Name, Value) VALUES ('CLASS_DIVIDE_UNREST_PERCENT_PER_ERA', 10);

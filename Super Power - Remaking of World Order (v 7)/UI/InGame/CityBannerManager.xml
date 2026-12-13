@@ -116,6 +116,7 @@
 				<Label ID="DiplomatIcon" Anchor="C,C" Offset="0,0" String="[ICON_DIPLOMAT]" Hidden="0" />
 				<Label ID="CityLevelIcon" Anchor="C,C" Offset="0,0" String="" Hidden="1" />
 				<Label ID="CityScaleIcon" Anchor="C,C" Offset="0,0" String="" Hidden="1" />
+				<Label ID="HappinessIcon" Anchor="C,C" Offset="0,0" String="" Hidden="1" />
 				<Label ID="CityFocusIcon" Anchor="C,C" Offset="0,0" String="" Hidden="1" />
 				<Label ID="QuestIcon" Anchor="C,C" Offset="0,0" String="" Hidden="1" />
 			</Stack>
@@ -192,6 +193,7 @@
 				<Label ID="DiplomatIcon" Anchor="C,C" Offset="0,0" String="[ICON_DIPLOMAT]" Font="TwCenMT18" FontStyle="Shadow" Hidden="0"/>
 				<Label ID="CityLevelIcon" Anchor="C,C" Offset="0,0" String="" Hidden="1" />
 				<Label ID="CityScaleIcon" Anchor="C,C" Offset="0,0" String="" Hidden="1" />
+				<Label ID="HappinessIcon" Anchor="C,C" Offset="0,0" String="" Hidden="1" />
 				<Label ID="CityFocusIcon" Anchor="C,C" Offset="0,0" String="" Hidden="1" />
 				<Label ID="QuestIcon" Anchor="C,C" Offset="0,0" String="" Hidden="1" />
 			</Stack>
