@@ -20250,5 +20250,8 @@
 		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_CLASS_DIVIDE">
 			<Text>阶级分化</Text>
 		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_UNEMPLOYMENT">
+			<Text>岗位缺失</Text>
+		</Row>
 </Language_zh_CN>
 </GameData>

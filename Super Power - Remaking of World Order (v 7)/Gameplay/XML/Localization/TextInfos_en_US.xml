@@ -21780,5 +21780,8 @@
 		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_CLASS_DIVIDE">
 			<Text>Class Division</Text>
 		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_UNEMPLOYMENT">
+			<Text>Lack of Jobs</Text>
+		</Row>
 </Language_en_US>
 </GameData>
