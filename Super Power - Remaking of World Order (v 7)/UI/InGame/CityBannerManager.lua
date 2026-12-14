@@ -124,6 +124,13 @@ local function GetLocalHappinessTooltip(city)
 		end
 	end
 
+	if city.GetEthnicConflictUnrestTimes100 ~= nil then
+		local iUnrestTimes100 = city:GetEthnicConflictUnrestTimes100()
+		if iUnrestTimes100 >= 100 then
+			strTooltip = strTooltip .. UnrestLineText("TXT_KEY_SP_LOCAL_HAPPINESS_ETHNIC_CONFLICT", iUnrestTimes100) .. "[NEWLINE]"
+		end
+	end
+
 	return strTooltip
 end
 

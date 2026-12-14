@@ -21783,5 +21783,8 @@
 		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_UNEMPLOYMENT">
 			<Text>Lack of Jobs</Text>
 		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_ETHNIC_CONFLICT">
+			<Text>Ethnic Conflict</Text>
+		</Row>
 </Language_en_US>
 </GameData>

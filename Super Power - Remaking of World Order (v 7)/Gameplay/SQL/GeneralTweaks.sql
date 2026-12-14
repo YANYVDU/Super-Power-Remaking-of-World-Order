@@ -83,3 +83,7 @@ INSERT OR REPLACE INTO Defines (Name, Value) VALUES ('CLASS_DIVIDE_UNREST_PERCEN
 -- Lack of jobs: local unhappiness from citizens with no job to work --
 -- (unemployed citizens x PERCENT / 100), 1 unhappiness per unemployed citizen
 INSERT OR REPLACE INTO Defines (Name, Value) VALUES ('UNEMPLOYMENT_UNREST_PERCENT', 100);
+
+-- Ethnic conflict: local unhappiness while international immigrants are recent --
+-- (active immigrants x city population x PERCENT / 100), lasts 15 turns per arrival
+INSERT OR REPLACE INTO Defines (Name, Value) VALUES ('ETHNIC_CONFLICT_UNREST_PERCENT', 10);

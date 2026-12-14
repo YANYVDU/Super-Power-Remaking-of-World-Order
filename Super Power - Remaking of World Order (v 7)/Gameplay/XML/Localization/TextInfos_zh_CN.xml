@@ -20253,5 +20253,8 @@
 		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_UNEMPLOYMENT">
 			<Text>岗位缺失</Text>
 		</Row>
+		<Row Tag="TXT_KEY_SP_LOCAL_HAPPINESS_ETHNIC_CONFLICT">
+			<Text>族裔冲突</Text>
+		</Row>
 </Language_zh_CN>
 </GameData>
