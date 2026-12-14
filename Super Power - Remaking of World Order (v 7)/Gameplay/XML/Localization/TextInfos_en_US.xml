@@ -19695,7 +19695,7 @@
 			<Text>
 				Ally effect:
 				[NEWLINE][ICON_BULLET]+1%[ICON_PEACE] Faith per city in the world following a religion led by the ally, added to the ally's capital
-				[NEWLINE][ICON_BULLET]The ally may spend a large amount of [ICON_PEACE] Faith to purchase one belief of their choice and add it to the religion led by the ally (once per ally)
+				[NEWLINE][ICON_BULLET]The ally may spend a large amount of [ICON_PEACE] Faith to purchase one belief of their choice and add it to the religion led by the ally (up to 4 times per ally; each purchase costs 10 times the previous one)
 				[NEWLINE][ICON_BULLET]When this religion is cleansed from a city by an Inquisitor or Great Prophet, 40% of its followers are retained; the ally's [ICON_INQUISITOR]Inquisitors may also be used in any city-state city
 				[NEWLINE]
 				[NEWLINE]Friend effect:
@@ -19706,7 +19706,7 @@
 			<Text>
 				Ally effect:
 				[NEWLINE][ICON_BULLET]+1%[ICON_PEACE] Faith per city in the world following a religion led by the ally, added to the ally's capital
-				[NEWLINE][ICON_BULLET]The ally may spend a large amount of [ICON_PEACE] Faith to purchase one belief of their choice and add it to the religion led by the ally (once per ally)
+				[NEWLINE][ICON_BULLET]The ally may spend a large amount of [ICON_PEACE] Faith to purchase one belief of their choice and add it to the religion led by the ally (up to 4 times per ally; each purchase costs 10 times the previous one)
 				[NEWLINE][ICON_BULLET]When this religion is cleansed from a city by an Inquisitor or Great Prophet, 40% of its followers are retained; the ally's [ICON_INQUISITOR]Inquisitors may also be used in any city-state city
 			</Text>
 		</Row>
@@ -19720,7 +19720,7 @@
 			<Text>Purchase a Belief</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_BELIEF_PURCHASE_TT">
-			<Text>As an ally of Wittenberg, you may spend {1_Num}[ICON_PEACE] Faith to purchase a belief of your choice and add it to the religion led by the ally (once per ally; the belief's effect applies in full).</Text>
+			<Text>As an ally of Wittenberg, you may spend {1_Num}[ICON_PEACE] Faith to purchase a belief of your choice and add it to the religion led by the ally (up to 4 times per ally; each purchase costs 10 times the previous one; the belief's effect applies in full).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CHOOSE_BELIEF_TITLE">
 			<Text>Purchase a Belief</Text>
