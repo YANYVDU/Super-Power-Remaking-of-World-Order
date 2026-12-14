@@ -17971,7 +17971,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]每有1座城市信仰盟友為領袖的宗教，盟友首都+1%[ICON_PEACE]信仰
-				[NEWLINE][ICON_BULLET]盟友可花費高額[ICON_PEACE]信仰，為其領導的宗教購買1個自選信條（每盟友限1次）
+				[NEWLINE][ICON_BULLET]盟友可花費高額[ICON_PEACE]信仰，為其領導的宗教購買1個自選信條（每盟友最多4次，每次價格是上一次的10倍）
 				[NEWLINE][ICON_BULLET]該宗教的城市被審判官或大先知清除宗教時，保留40%信眾，盟友的[ICON_INQUISITOR]宗教裁判官可以對任意城邦城市使用
 				[NEWLINE]
 				[NEWLINE]朋友效果：
@@ -17982,7 +17982,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]每有1座城市信仰盟友為領袖的宗教，盟友首都+1%[ICON_PEACE]信仰
-				[NEWLINE][ICON_BULLET]盟友可花費高額[ICON_PEACE]信仰，為其領導的宗教購買1個自選信條（每盟友限1次）
+				[NEWLINE][ICON_BULLET]盟友可花費高額[ICON_PEACE]信仰，為其領導的宗教購買1個自選信條（每盟友最多4次，每次價格是上一次的10倍）
 				[NEWLINE][ICON_BULLET]該宗教的城市被審判官或大先知清除宗教時，保留40%信眾，盟友的[ICON_INQUISITOR]宗教裁判官可以對任意城邦城市使用
 			</Text>
 		</Row>
@@ -17996,7 +17996,7 @@
 			<Text>購買信條</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_BELIEF_PURCHASE_TT">
-			<Text>作為維滕貝格的盟友，你可花費{1_Num}[ICON_PEACE]信仰，為其領導的宗教購買1個自選信條（每盟友限1次，信條效果完整生效）。</Text>
+			<Text>作為維滕貝格的盟友，你可花費{1_Num}[ICON_PEACE]信仰，為其領導的宗教購買1個自選信條（每盟友最多4次，每次價格是上一次的10倍，信條效果完整生效）。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CHOOSE_BELIEF_TITLE">
 			<Text>購買信條</Text>
