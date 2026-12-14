@@ -8,7 +8,7 @@
     <ModVersion>11</ModVersion>
     <Stability>Beta</Stability>
     <Teaser>[COLOR_YELLOW]A Total Conversion Mod for a better late game experience and realistic modern warfare[/COLOR]</Teaser>
-    <Description>[V11 beta.4]A Total Conversion Mod of Sid Meier's Civilization V for a better late game experience and realistic modern warfare.  
+    <Description>[V11.0]A Total Conversion Mod of Sid Meier's Civilization V for a better late game experience and realistic modern warfare.  
 [NEWLINE][NEWLINE]Require CIV5 BNW 1.0.3.279[NEWLINE][NEWLINE]This MOD includes a modified version of whoward69's DLLVMC v97 for some Lua events support and multiplayer support. Source is released on https://github.com/Apeiria01/CIV5MPDLL
 [NEWLINE][NEWLINE]Special Thanks:
 [NEWLINE]
@@ -18,6 +18,8 @@
 [ICON_BULLET]Coding Reference: whoward69, Gedemon, Barathor, Maximus, Machiavelli24, Ninakoru, FramedArchitect, Redox, Coban, far_away_land, Hulfgar, bc1, lemmy101, JFD, Tokata, CaptainCWB, Apeiria01, catgrep, Qingyin, rogcore.
 [NEWLINE]
 [ICON_BULLET]UI Elements: Tokata, CaptainCWB, catgrep, Qingyin
+[NEWLINE]
+[ICON_BULLET]64bit:catgrep, Qingyin, 杜炎宇
 [NEWLINE]
 [ICON_BULLET]Models: Wolfdog, Snafusmith, Danrell, Ekmek, asioasioasio, KnelRivendare, Jinzor, bernie14,  Barathor, Snafusmith(Smitty), JTitan,Deliverator, Walter Hawkwood, Refar, Patum333, hangman, Deliverator,  BouncyMischa, Smitty, Civitar  
 [NEWLINE]
@@ -47,7 +49,7 @@ Some Imgaes and Visual Elements are from the game: ACE Combat (published by Namc
         <Type>Mod</Type>
         <Name>(1)CIV5MPDLL</Name>
         <Id>a2969a0a-e4da-41cc-9e0b-19b29aa971d8</Id>
-        <MinVersion>69</MinVersion>
+        <MinVersion>70</MinVersion>
         <MaxVersion>999</MaxVersion>
       </Association>
     </ModReferences>
@@ -583,7 +585,7 @@ Some Imgaes and Visual Elements are from the game: ACE Combat (published by Namc
         <Type>Mod</Type>
         <Name>(1)CIV5MPDLL</Name>
         <Id>a2969a0a-e4da-41cc-9e0b-19b29aa971d8</Id>
-        <MinVersion>69</MinVersion>
+        <MinVersion>70</MinVersion>
         <MaxVersion>999</MaxVersion>
       </Association>
     </ModDependencies>
