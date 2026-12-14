@@ -1142,11 +1142,20 @@
 		<Replace Tag="TXT_KEY_BUILDING_MUGHAL_FORT_STRATEGY">
 			<Text>莫臥兒城塞是印度文明的特有建築，替代神廟。它不僅提升城市的[ICON_PEACE]信仰值、[ICON_CULTURE]文化值和[ICON_TOURISM]旅遊業績產出，同時還能提高城市的防禦力。城市必須先擁有神祠。</Text>
 		</Replace>
+		<Row Tag="TXT_KEY_BUILDING_CATHEDRAL_HELP">
+			<Text>黃金時代長度+3%。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_PAGODA_HELP">
+			<Text>本城市因階級分化產生的本地不滿-40%。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_MOSQUE_HELP">
+			<Text>本城市因族裔衝突產生的本地不滿-50%。</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_BUILDING_MONASTERY_HELP">
-			<Text>本城市+25%[ICON_GREAT_PEOPLE]偉人點數積累。+1[ICON_HAPPINESS_1]幸福度。</Text>
+			<Text>本城市[ICON_GREAT_PEOPLE]偉人點數+25%，本城市每名藝術家+1[ICON_PEACE]信仰。</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_INQUISITION_HELP">
-			<Text>城中的每種宗教+2[ICON_PEACE]信仰、+2[ICON_GOLD]金錢。城市+1[ICON_HAPPINESS_1]幸福度。只能在存在非主流宗教的城市中建造。</Text>
+			<Text>城市中的每種宗教+2[ICON_PEACE]信仰；本城市因宗教動盪產生的不滿減半。只能在存在非主流異教的城市中建造。</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BUILDINGS_INQUISITION_TEXT">
 			<Text>宗教裁判所是13～19世紀基督教會偵察和審判異端的機構。又譯宗教裁判所審判所、宗教法庭。旨在消滅壹切反教會的異端以及有異端思想的人。[NEWLINE][NEWLINE]宗教裁判所是從13世紀上半葉建立的。教皇英諾森三世為鎮壓法國南部阿爾比派異端，曾建立教會的偵察和審判機構，是為宗教裁判所的發端。</Text>
@@ -2466,7 +2475,13 @@
 		<!-- Culture Buildings Change -->
 
 		<Replace Tag="TXT_KEY_BELIEF_CATHEDRALS">
-			<Text>允許使用[ICON_PEACE]信仰值購買大教堂（+1[ICON_PEACE]信仰值，+2[ICON_CULTURE]文化值，+2[ICON_HAPPINESS_1]幸福度，一個藝術家席位。）</Text>
+			<Text>允許使用[ICON_PEACE]信仰值購買大教堂（+1[ICON_PEACE]信仰值、+1[ICON_CULTURE]文化值、+1[ICON_HAPPINESS_1]幸福度，一個藝術家席位；黃金時代長度+3%）</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_PAGODAS">
+			<Text>允許使用[ICON_PEACE]信仰值購買佛塔（+1[ICON_PEACE]信仰值、+1[ICON_CULTURE]文化值、+1[ICON_HAPPINESS_1]幸福度；本城市因階級分化產生的本地不滿-40%）</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_MOSQUES">
+			<Text>允許使用[ICON_PEACE]信仰值購買清真寺（+1[ICON_PEACE]信仰值、+1[ICON_CULTURE]文化值、+1[ICON_HAPPINESS_1]幸福度；本城市因族裔衝突產生的本地不滿-50%）</Text>
 		</Replace>
 
 		<!-- *******************************Move Capital*************************************-->
@@ -8270,7 +8285,7 @@
 			<Text>每2個該宗教的信徒貢獻1[ICON_GOLD]金錢</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MONASTERIES">
-			<Text>允許使用[ICON_PEACE]信仰購買修道院（+2[ICON_PEACE]信仰、+1[ICON_CULTURE]文化，城市[ICON_GREAT_PEOPLE]偉人誕生速度+25%）</Text>
+			<Text>允許使用[ICON_PEACE]信仰購買修道院（+1[ICON_PEACE]信仰、+1[ICON_CULTURE]文化、+1[ICON_HAPPINESS_1]幸福度；本城市[ICON_GREAT_PEOPLE]偉人點數+25%，本城市每名藝術家+1[ICON_PEACE]信仰）</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_RELIGIOUS_ART">
 			<Text>聖索菲亞、傑內大清真寺、吳哥窟、婆羅浮屠、西斯廷教堂、聖母院+2[ICON_TOURISM]魅力</Text>
@@ -8458,7 +8473,7 @@
 			<Text>異端審判</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_INQUISITION">
-			<Text>允許使用[ICON_PEACE]信仰購買宗教裁判所（+1[ICON_HAPPINESS_1]快樂，城市中的每種宗教+2[ICON_PEACE]信仰、+2[ICON_GOLD]金錢。只能在存在非主流異教的城市中購買）</Text>
+			<Text>允許使用[ICON_PEACE]信仰購買宗教裁判所（+1[ICON_PEACE]信仰、+1[ICON_CULTURE]文化、+1[ICON_HAPPINESS_1]幸福度；城市中的每種宗教+2[ICON_PEACE]信仰，本城市因宗教動盪產生的不滿減半。只能在存在非主流異教的城市中購買）</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_RELIGION_PRESSURE_SHORT">
 			<Text>神聖殿堂</Text>

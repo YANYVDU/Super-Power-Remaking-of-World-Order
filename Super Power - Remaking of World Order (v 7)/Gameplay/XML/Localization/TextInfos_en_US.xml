@@ -3700,11 +3700,20 @@
 		<Replace Tag="TXT_KEY_BUILDING_MUGHAL_FORT_STRATEGY">
 			<Text>The Mughal is an unique to the Indian civilization, replacing the Temple. it not only increases the city's faith and culture output but also improves both the city's defensive strength. What's more, The Mughal will greatly improve the [ICON_TOURISM] Tourism Output in the city. The city must have a shrine to build this building.</Text>
 		</Replace>
+		<Row Tag="TXT_KEY_BUILDING_CATHEDRAL_HELP">
+			<Text>Golden Age length +3%.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_PAGODA_HELP">
+			<Text>-40% local unhappiness from Class Division in this City.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_BUILDING_MOSQUE_HELP">
+			<Text>-50% local unhappiness from Ethnic Conflict in this City.</Text>
+		</Row>
 		<Replace Tag="TXT_KEY_BUILDING_MONASTERY_HELP">
-			<Text>+25% [ICON_GREAT_PEOPLE] Great People generation in this City. +2 [ICON_PEACE] Faith, +2 [ICON_CULTURE] Culture and +1 [ICON_HAPPINESS_1] Local Happiness. </Text>
+			<Text>+25% [ICON_GREAT_PEOPLE] Great People points in this City. Each Artist specialist in this City +1 [ICON_PEACE] Faith.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BUILDING_INQUISITION_HELP">
-			<Text>+2 [ICON_PEACE] Faith and +2 [ICON_GOLD] Gold for each religion. +1 [ICON_HAPPINESS_1] Happiness. Can only be built in cities with minority religions. </Text>
+			<Text>+2 [ICON_PEACE] Faith for each Religion in this City. Local unhappiness from Religious Unrest in this City -50%. Can only be built in cities with minority religions.</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_CIV5_BUILDINGS_INQUISITION_TEXT">
 			<Text>The Inquisition, in historical ecclesiastical terminology also referred to as the "Holy Inquisition", was a group of institutions within the Catholic Church whose aim was to combat heresy. Torture and violence were used by the Inquisition for eliciting confessions from heretics. The Inquisition started in 12th-century France to combat religious dissent, particularly among the Cathars and the Waldensians. The inquisitorial courts from this time until the mid-15th century are together known as the Medieval Inquisition. Other groups investigated during the Medieval Inquisition, which primarily took place in France and Italy, including the Spiritual Franciscans, the Hussites (followers of Jan Hus), and the Beguines. Beginning in the 1250s, inquisitors were generally chosen from members of the Dominican Order, replacing the earlier practice of using local clergy as judges.[NEWLINE][NEWLINE]During the Late Middle Ages and the early Renaissance, the scope of the Inquisition grew significantly in response to the Protestant Reformation and the Catholic Counter-Reformation. It expanded to other European countries, resulting in the Spanish Inquisition and the Portuguese Inquisition. The Spanish and Portuguese Inquisitions focused particularly on the anusim (people who were forced to abandon Judaism against their will) and on Muslim converts to Catholicism. The scale of the persecution of converted Muslims and converted Jews in Spain and Portugal was the result of suspicions that they had secretly reverted to their previous religions, although both minority groups were also more numerous on the Iberian Peninsula than in other parts of Europe.[NEWLINE][NEWLINE]During this time, Spain and Portugal operated inquisitorial courts not only in Europe, but also throughout their empires in Africa, Asia, and the Americas. This resulted in the Goa Inquisition, the Peruvian Inquisition, and the Mexican Inquisition, among others.[NEWLINE][NEWLINE]With the exception of the Papal States, the institution of the Inquisition was abolished in the early 19th century, after the Napoleonic Wars in Europe and the Spanish American wars of independence in the Americas. The institution survived as part of the Roman Curia, but in 1908 it was renamed the "Supreme Sacred Congregation of the Holy Office". In 1965 it became the Congregation for the Doctrine of the Faith. </Text>
@@ -5167,7 +5176,13 @@
 
 		
 		<Replace Tag="TXT_KEY_BELIEF_CATHEDRALS">
-			<Text>Use [ICON_PEACE] Faith to purchase Cathedrals (+1 [ICON_PEACE] Faith, +2 [ICON_CULTURE] Culture, +2 [ICON_HAPPINESS_1] Happiness. One artist slot).</Text>
+			<Text>Use [ICON_PEACE] Faith to purchase Cathedrals (+1 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness, one artist slot; +3% Golden Age length).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_PAGODAS">
+			<Text>Use [ICON_PEACE] Faith to purchase Pagodas (+1 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness; -40% local unhappiness from Class Division in this City).</Text>
+		</Replace>
+		<Replace Tag="TXT_KEY_BELIEF_MOSQUES">
+			<Text>Use [ICON_PEACE] Faith to purchase Mosques (+1 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Happiness; -50% local unhappiness from Ethnic Conflict in this City).</Text>
 		</Replace>
 
 		
@@ -9180,7 +9195,7 @@
 			<Text>Gain [ICON_PEACE] Faith if you win a battle within 6 tiles if your city, Barracks and Armony provides +2 [ICON_PEACE] Faith in city</Text>
 		</Replace>
 		<Replace Tag="TXT_KEY_BELIEF_MONASTERIES">
-			<Text>Use [ICON_PEACE] Faith to purchase Monasteries (+2 [ICON_PEACE] Faith, +2 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Local Happiness, +25% [ICON_GREAT_PEOPLE] Great People generation in this City)</Text>
+			<Text>Use [ICON_PEACE] Faith to purchase Monasteries (+1 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Local Happiness; +25% [ICON_GREAT_PEOPLE] Great People points in this City, and each Artist specialist in this City +1 [ICON_PEACE] Faith).</Text>
 		</Replace>
 
 
@@ -9397,7 +9412,7 @@
 			<Text>Inquisition</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_INQUISITION">
-			<Text>Use [ICON_PEACE] Faith to purchase Inquisition (+1 [ICON_HAPPINESS_1] Local Happiness, +2 [ICON_PEACE] Faith and +2 [ICON_GOLD] Gold for each Religion, Can only be purchased in cities with minority religions)</Text>
+			<Text>Use [ICON_PEACE] Faith to purchase Inquisition (+1 [ICON_PEACE] Faith, +1 [ICON_CULTURE] Culture, +1 [ICON_HAPPINESS_1] Local Happiness; +2 [ICON_PEACE] Faith for each Religion in this City, and local unhappiness from Religious Unrest is halved. Can only be purchased in cities with minority religions).</Text>
 		</Row>
 		<Row Tag="TXT_KEY_BELIEF_RELIGION_PRESSURE_SHORT">
 			<Text>The Sacred Palace</Text>
