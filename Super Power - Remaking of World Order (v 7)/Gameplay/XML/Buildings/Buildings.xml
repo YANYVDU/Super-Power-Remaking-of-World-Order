@@ -2004,12 +2004,14 @@
 			<Description>TXT_KEY_BUILDING_CATHEDRAL</Description>
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_CATHEDRAL_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SP_CITY_BASIC_BUILDINGS_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_CATHEDRAL_HELP</Help>
 			<SpecialistType>SPECIALIST_ARTIST</SpecialistType>
 			<SpecialistCount>1</SpecialistCount>
 			<ConquestProb>100</ConquestProb>
 			<ArtDefineTag>TEMPLE</ArtDefineTag>
 			<MinAreaSize>-1</MinAreaSize>
-			<Happiness>2</Happiness>
+			<Happiness>1</Happiness>
+			<GoldenAgeModifier>3</GoldenAgeModifier>
 			<IconAtlas>EXPANSION_BW_ATLAS_1</IconAtlas>
 			<PortraitIndex>2</PortraitIndex>
 		</Row>
@@ -2017,14 +2019,16 @@
 			<Type>BUILDING_MOSQUE</Type>
 			<BuildingClass>BUILDINGCLASS_MOSQUE</BuildingClass>
 			<Cost>-1</Cost>
-			<FaithCost>150</FaithCost>
+			<FaithCost>200</FaithCost>
 			<UnlockedByBelief>true</UnlockedByBelief>
 			<Description>TXT_KEY_BUILDING_MOSQUE</Description>
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_MOSQUE_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SP_CITY_BASIC_BUILDINGS_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_MOSQUE_HELP</Help>
 			<ArtDefineTag>TEMPLE</ArtDefineTag>
 			<MinAreaSize>-1</MinAreaSize>
 			<Happiness>1</Happiness>
+			<EthnicConflictUnrestModifier>-50</EthnicConflictUnrestModifier>
 			<IconAtlas>EXPANSION_BW_ATLAS_1</IconAtlas>
 			<PortraitIndex>5</PortraitIndex>
 			<ConquestProb>100</ConquestProb>
@@ -2038,9 +2042,11 @@
 			<Description>TXT_KEY_BUILDING_PAGODA</Description>
 			<Civilopedia>TXT_KEY_CIV5_BUILDINGS_PAGODA_TEXT</Civilopedia>
 			<Strategy>TXT_KEY_BUILDING_SP_CITY_BASIC_BUILDINGS_STRATEGY</Strategy>
+			<Help>TXT_KEY_BUILDING_PAGODA_HELP</Help>
 			<ArtDefineTag>TEMPLE</ArtDefineTag>
 			<MinAreaSize>-1</MinAreaSize>
-			<Happiness>2</Happiness>
+			<Happiness>1</Happiness>
+			<ClassDivideUnrestModifier>-40</ClassDivideUnrestModifier>
 			<IconAtlas>EXPANSION_BW_ATLAS_1</IconAtlas>
 			<PortraitIndex>6</PortraitIndex>
 			<ConquestProb>100</ConquestProb>
@@ -2078,6 +2084,7 @@
 			<IconAtlas>SP_BUILDING_ATLAS_DLC_07</IconAtlas>
 			<PortraitIndex>5</PortraitIndex>
 			<Happiness>1</Happiness>
+			<ReligiousUnrestModifier>-50</ReligiousUnrestModifier>
 			<ConquestProb>100</ConquestProb>
 			<MinNumReligions>2</MinNumReligions>
 		</Row>
