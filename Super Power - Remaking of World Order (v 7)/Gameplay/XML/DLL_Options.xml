@@ -594,6 +594,13 @@
 			<Description>TXT_KEY_GAME_OPTION_PROJECT_CAPTURE</Description>
 			<Help>TXT_KEY_GAME_OPTION_PROJECT_CAPTURE_HELP</Help>
 		</Row>
+		<Row>
+			<Type>GAMEOPTION_SP_NAVAL_FORT</Type>
+			<Description>TXT_KEY_GAME_OPTION_SP_NAVAL_FORT</Description>
+			<Help>TXT_KEY_GAME_OPTION_SP_NAVAL_FORT_HELP</Help>
+			<Default>0</Default>
+			<Visible>1</Visible>
+		</Row>
 
 		<Update>
 			<Where Type="GAMEOPTION_POLICY_SAVING"/>
