@@ -15311,6 +15311,13 @@
 			</Text>
 		</Row>
 
+		<Row Tag="TXT_KEY_GAME_OPTION_SP_NAVAL_FORT">
+			<Text>SP-拓展 [COLOR_GREY]軍港造艦[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SP_NAVAL_FORT_HELP">
+			<Text>內陸城市中心兩格內若有己方未被劫掠的沿海軍港，即可修建碼頭和船塢，並按原有條件建造或購買軍艦。新艦在最近的可用軍港下水。沿海城市仍在市中心出艦。</Text>
+		</Row>
+
 		<Row Tag="TXT_KEY_GAME_OPTION_PROJECT_CAPTURE">
 			<Text>
 				SP-拓展 [COLOR_GREY]精英工程獲取[ENDCOLOR]

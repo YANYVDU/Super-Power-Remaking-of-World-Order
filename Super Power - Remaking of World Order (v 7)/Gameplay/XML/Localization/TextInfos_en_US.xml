@@ -17054,6 +17054,13 @@
 			</Text>
 		</Row>
 
+		<Row Tag="TXT_KEY_GAME_OPTION_SP_NAVAL_FORT">
+			<Text>SP - [COLOR_GREY]Naval Port Shipbuilding[ENDCOLOR]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SP_NAVAL_FORT_HELP">
+			<Text>Inland cities within two tiles of an unpillaged Naval Port you own can build Wood Docks and Shipyards. Warships built or purchased there launch at the nearest available port. Normal requirements still apply. Coastal cities continue to launch ships in the city center.</Text>
+		</Row>
+
 		<Row Tag="TXT_KEY_GAME_OPTION_PROJECT_CAPTURE">
 			<Text>
 				SP - [COLOR_GREY]Elite Project Capture[ENDCOLOR]
