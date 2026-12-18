@@ -28,12 +28,24 @@ local g_SVStrikeIM = InstanceManager:new("SVRangeStrikeButton", "Anchor", Contro
 --       size: default 45. Callbacks receive (cityID, playerID).
 --     announce changes with: LuaEvents.SP_CityBanner_RefreshMarks()
 --   A provider is called on every banner refresh; keep it cheap (table lookup).
+--
+--   Icon-row variant (22px icons in the banner's IconsStack):
+--     LuaEvents.SP_CityBanner_AddIconProvider("HAN_DUHU", fn)
+--     fn(cityID, playerID) -> tIcons
+--     each icon = { texture = "Xxx22.dds", tooltip = "...",
+--                   onClick = f, onEnter = f, onExit = f }
+--       texture is a vertical state strip sized to the icon (normal, hover,
+--       pressed, disabled). Callbacks receive (cityID, playerID).
+--     RefreshMarks also refreshes icon providers.
 -----------------------------------------------------------------
 
 local g_ExtProviders = {}
 local g_ExtOrder = {}
 local g_ExtRefreshAll = nil -- assigned to OnCityUpdate (defined later in this file)
 local g_ExtBad = {} -- providers that have thrown; logged once
+local g_ExtIconProviders = {}
+local g_ExtIconOrder = {}
+local g_ExtIconBad = {} -- icon providers that have thrown; logged once
 
 -- One lazily-built pool per banner: controls are created once and hidden, not
 -- destroyed (banner instances themselves are pooled by InstanceManager)
@@ -145,6 +157,94 @@ function ApplyExtMarks(cityBanner)
 	end
 end
 
+-- One lazily-built icon pool per banner, parented to IconsStack
+local function ExtIconEnsure(controls, i)
+	controls.ExtIconPool = controls.ExtIconPool or {}
+	local t = controls.ExtIconPool[i]
+	if t ~= nil then
+		return t
+	end
+	if controls.IconsStack == nil then
+		return nil
+	end
+	t = {}
+	ContextPtr:BuildInstanceForControl("ExtIcon", t, controls.IconsStack)
+	local btn = t.ExtIconButton
+	if btn == nil then
+		return nil
+	end
+	btn:RegisterCallback(Mouse.eLClick, function()
+		local ic = t.__icon
+		if ic ~= nil and type(ic.onClick) == "function" then
+			ic.onClick(t.__cityID, t.__playerID)
+		end
+	end)
+	btn:RegisterCallback(Mouse.eMouseEnter, function()
+		local ic = t.__icon
+		if ic ~= nil and type(ic.onEnter) == "function" then
+			ic.onEnter(t.__cityID, t.__playerID)
+		end
+	end)
+	btn:RegisterCallback(Mouse.eMouseExit, function()
+		local ic = t.__icon
+		if ic ~= nil and type(ic.onExit) == "function" then
+			ic.onExit(t.__cityID, t.__playerID)
+		end
+	end)
+	controls.ExtIconPool[i] = t
+	return t
+end
+
+-- Called for every banner refresh (before IconsStack is laid out)
+function ApplyExtIcons(cityBanner)
+	local controls = cityBanner.SubControls
+	if controls == nil or controls.IconsStack == nil then
+		return
+	end
+
+	local iCount = 0
+	for _, sKey in ipairs(g_ExtIconOrder) do
+		local fn = g_ExtIconProviders[sKey]
+		if fn ~= nil then
+			local ok, tIcons = pcall(fn, cityBanner.cityID, cityBanner.playerID)
+			if not ok then
+				if not g_ExtIconBad[sKey] then
+					g_ExtIconBad[sKey] = true
+					print("[SP] CityBanner icon provider failed: " .. tostring(sKey) .. " -> " .. tostring(tIcons))
+				end
+			elseif type(tIcons) == "table" then
+				for k = 1, #tIcons do
+					local ic = tIcons[k]
+					if type(ic) == "table" and ic.texture ~= nil then
+						local t = ExtIconEnsure(controls, iCount + 1)
+						if t == nil then
+							break
+						end
+						iCount = iCount + 1
+						local btn = t.ExtIconButton
+						t.__icon = ic
+						t.__cityID = cityBanner.cityID
+						t.__playerID = cityBanner.playerID
+						local iSize = ic.size or 22
+						btn:SetSizeVal(iSize, iSize)
+						btn:SetTexture(ic.texture)
+						btn:SetToolTipString(ic.tooltip or "")
+						btn:SetHide(false)
+					end
+				end
+			end
+		end
+	end
+
+	local pool = controls.ExtIconPool
+	if pool ~= nil then
+		for i = iCount + 1, #pool do
+			pool[i].__icon = nil
+			pool[i].ExtIconButton:SetHide(true)
+		end
+	end
+end
+
 -- Register / manual refresh
 local function ExtAddProvider(sKey, fn)
 	if type(sKey) ~= "string" or type(fn) ~= "function" then
@@ -160,6 +260,21 @@ local function ExtAddProvider(sKey, fn)
 	end
 end
 LuaEvents.SP_CityBanner_AddMarkProvider.Add(ExtAddProvider)
+
+local function ExtAddIconProvider(sKey, fn)
+	if type(sKey) ~= "string" or type(fn) ~= "function" then
+		return
+	end
+	if g_ExtIconProviders[sKey] == nil then
+		g_ExtIconOrder[#g_ExtIconOrder + 1] = sKey
+	end
+	g_ExtIconProviders[sKey] = fn
+	g_ExtIconBad[sKey] = nil
+	if g_ExtRefreshAll ~= nil then
+		g_ExtRefreshAll()
+	end
+end
+LuaEvents.SP_CityBanner_AddIconProvider.Add(ExtAddIconProvider)
 
 LuaEvents.SP_CityBanner_RefreshMarks.Add(function()
 	if g_ExtRefreshAll ~= nil then
@@ -1113,11 +1228,14 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 		controls.NameStack:ReprocessAnchoring()
 	end
 
+	-- Icon-row marks must be added before IconsStack is laid out
+	ApplyExtIcons(cityBanner)
+
 	controls.IconsStack:CalculateSize()
 	controls.IconsStack:ReprocessAnchoring()
 
-	-- External marks (Han Duhu etc.): positions depend on the DoResizeBanner /
-	-- NameStack results above, so this must stay at the end of the function
+	-- Right-side external marks (Han Duhu etc.): positions depend on the
+	-- DoResizeBanner / NameStack results above, so this must stay at the end
 	ApplyExtMarks(cityBanner)
 end
 
