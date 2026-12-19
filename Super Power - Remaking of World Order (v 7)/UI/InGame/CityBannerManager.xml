@@ -226,4 +226,12 @@
 	<Instance Name="ExtMark">
 		<Button ID="ExtMarkButton" Anchor="C,C" Size="45,45" Hidden="1" ConsumeMouse="1"/>
 	</Instance>
+	<!--   =========================================================== External icon template (ExtIcon API) ===========================================================
+	    Other mods register a provider via LuaEvents.SP_CityBanner_AddIconProvider;
+	    CityBannerManager.lua builds ExtIcon instances into each banner's IconsStack.
+	    The texture is a vertical state strip; size defaults to 22 so it matches the
+	    existing icon row. -->
+	<Instance Name="ExtIcon">
+		<Button ID="ExtIconButton" Anchor="C,C" Size="22,22" Hidden="1" ConsumeMouse="1"/>
+	</Instance>
 </Context>
