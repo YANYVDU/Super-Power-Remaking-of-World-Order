@@ -11,6 +11,162 @@ local g_TeamIM = InstanceManager:new("TeamCityBanner", "Anchor", Controls.CityBa
 local g_OtherIM = InstanceManager:new("OtherCityBanner", "Anchor", Controls.CityBanners)
 local g_SVStrikeIM = InstanceManager:new("SVRangeStrikeButton", "Anchor", Controls.StrategicViewStrikeButtons)
 
+-----------------------------------------------------------------
+-- External mark interface (ExtMark API v1)
+--
+--   Purpose: let other mods (e.g. Han Duhu) hand their small city-banner
+--   badges to the banner so it renders them itself.
+--
+--   Caller side (any Context, registered through LuaEvents):
+--     LuaEvents.SP_CityBanner_AddMarkProvider("HAN_DUHU", fn)
+--     fn(cityID, playerID) -> tMarks
+--     each mark = { texture = "Xxx.dds", offsetX = 26, offsetY = 0,
+--                   size = 45, tooltip = "...",
+--                   onClick = f, onEnter = f, onExit = f }
+--       offsetX/offsetY: centre of the mark relative to the banner's visible
+--                        right edge; the caller decides the gap.
+--       size: default 45. Callbacks receive (cityID, playerID).
+--     announce changes with: LuaEvents.SP_CityBanner_RefreshMarks()
+--   A provider is called on every banner refresh; keep it cheap (table lookup).
+-----------------------------------------------------------------
+
+local g_ExtProviders = {}
+local g_ExtOrder = {}
+local g_ExtRefreshAll = nil -- assigned to OnCityUpdate (defined later in this file)
+local g_ExtBad = {} -- providers that have thrown; logged once
+
+-- One lazily-built pool per banner: controls are created once and hidden, not
+-- destroyed (banner instances themselves are pooled by InstanceManager)
+local function ExtMarkEnsure(controls, i)
+	controls.ExtMarkPool = controls.ExtMarkPool or {}
+	local t = controls.ExtMarkPool[i]
+	if t ~= nil then
+		return t
+	end
+	local container = controls.ExtMarks
+	if container == nil then
+		return nil
+	end
+	t = {}
+	ContextPtr:BuildInstanceForControl("ExtMark", t, container)
+	local btn = t.ExtMarkButton
+	if btn == nil then
+		return nil
+	end
+	-- Callbacks are registered once; each refresh only replaces t.__mark,
+	-- which the callbacks read at call time to avoid stale closures
+	btn:RegisterCallback(Mouse.eLClick, function()
+		local mk = t.__mark
+		if mk ~= nil and type(mk.onClick) == "function" then
+			mk.onClick(t.__cityID, t.__playerID)
+		end
+	end)
+	btn:RegisterCallback(Mouse.eMouseEnter, function()
+		local mk = t.__mark
+		if mk ~= nil and type(mk.onEnter) == "function" then
+			mk.onEnter(t.__cityID, t.__playerID)
+		end
+	end)
+	btn:RegisterCallback(Mouse.eMouseExit, function()
+		local mk = t.__mark
+		if mk ~= nil and type(mk.onExit) == "function" then
+			mk.onExit(t.__cityID, t.__playerID)
+		end
+	end)
+	controls.ExtMarkPool[i] = t
+	return t
+end
+
+-- Called for every banner refresh (end of RefreshCityBanner); cheap when no
+-- provider is registered
+function ApplyExtMarks(cityBanner)
+	local controls = cityBanner.SubControls
+	if controls == nil or controls.ExtMarks == nil then
+		return
+	end
+
+	local iCount = 0
+	if #g_ExtOrder > 0 then
+		local iAnchorX = 0
+		if controls.BannerButton ~= nil and controls.BannerButton.GetSizeX ~= nil then
+			-- Anchor at the banner's visible right edge. The right background cap
+			-- sits just outside the BannerButton (TeamCityBanner: CityBannerLeftBackground,
+			-- OtherCityBanner: RightBackground); read its width from the control.
+			local rightCap = controls.CityBannerLeftBackground or controls.RightBackground
+			local iCap = 0
+			if rightCap ~= nil and rightCap.GetSizeX ~= nil then
+				iCap = rightCap:GetSizeX() or 0
+			end
+			iAnchorX = math.floor((controls.BannerButton:GetSizeX() or 0) / 2 + iCap)
+		end
+
+		for _, sKey in ipairs(g_ExtOrder) do
+			local fn = g_ExtProviders[sKey]
+			if fn ~= nil then
+				local ok, tMarks = pcall(fn, cityBanner.cityID, cityBanner.playerID)
+				if not ok then
+					if not g_ExtBad[sKey] then
+						g_ExtBad[sKey] = true
+						print("[SP] CityBanner ext provider failed: " .. tostring(sKey) .. " -> " .. tostring(tMarks))
+					end
+				elseif type(tMarks) == "table" then
+					for k = 1, #tMarks do
+						local mk = tMarks[k]
+						if type(mk) == "table" and mk.texture ~= nil then
+							local t = ExtMarkEnsure(controls, iCount + 1)
+							if t == nil then
+								break
+							end
+							iCount = iCount + 1
+							local btn = t.ExtMarkButton
+							t.__mark = mk
+							t.__cityID = cityBanner.cityID
+							t.__playerID = cityBanner.playerID
+							local iSize = mk.size or 45
+							btn:SetSize(iSize, iSize)
+							btn:SetTexture(mk.texture)
+							btn:SetToolTipString(mk.tooltip or "")
+							btn:SetOffsetVal(iAnchorX + (mk.offsetX or 0), mk.offsetY or 0)
+							btn:SetHide(false)
+						end
+					end
+				end
+			end
+		end
+	end
+
+	-- Hide unused slots (keep them for reuse)
+	local pool = controls.ExtMarkPool
+	if pool ~= nil then
+		for i = iCount + 1, #pool do
+			pool[i].__mark = nil
+			pool[i].ExtMarkButton:SetHide(true)
+		end
+	end
+end
+
+-- Register / manual refresh
+local function ExtAddProvider(sKey, fn)
+	if type(sKey) ~= "string" or type(fn) ~= "function" then
+		return
+	end
+	if g_ExtProviders[sKey] == nil then
+		g_ExtOrder[#g_ExtOrder + 1] = sKey
+	end
+	g_ExtProviders[sKey] = fn
+	g_ExtBad[sKey] = nil
+	if g_ExtRefreshAll ~= nil then
+		g_ExtRefreshAll()
+	end
+end
+LuaEvents.SP_CityBanner_AddMarkProvider.Add(ExtAddProvider)
+
+LuaEvents.SP_CityBanner_RefreshMarks.Add(function()
+	if g_ExtRefreshAll ~= nil then
+		g_ExtRefreshAll()
+	end
+end)
+
 -- Globals
 local Instances = {}
 local SVInstances = {}
@@ -959,6 +1115,10 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 
 	controls.IconsStack:CalculateSize()
 	controls.IconsStack:ReprocessAnchoring()
+
+	-- External marks (Han Duhu etc.): positions depend on the DoResizeBanner /
+	-- NameStack results above, so this must stay at the end of the function
+	ApplyExtMarks(cityBanner)
 end
 
 ----------------------------------------------------------------
@@ -1206,6 +1366,9 @@ function OnCityUpdate()
 	end
 end
 Events.SerialEventCityInfoDirty.Add(OnCityUpdate)
+
+-- ExtMark API: callers can trigger a full refresh from this point on
+g_ExtRefreshAll = OnCityUpdate
 
 -------------------------------------------------
 -- On City Destroyed
