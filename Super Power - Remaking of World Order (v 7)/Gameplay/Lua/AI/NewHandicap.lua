@@ -493,13 +493,19 @@ function AICityCaptured(oldPlayerID, iCapital, iX, iY, newPlayerID, bConquest, i
                 DistanceToCapital = Map.PlotDistance(iX, iY, OldPlayerCapital:GetX(), OldPlayerCapital:GetY());
             end
             if not PlayerAtWarWithHuman(OldPlayer) and pCity:GetPopulation() >= math.max(OldPlayerCurrentEra, 3) and DistanceToCapital <= 16 then
+                -- Headless comparisons can opt out without changing capture reinforcements.
+                local disableCityLossPurge = rawget(_G, "SP_DISABLE_AI_CITY_LOSS_PURGE") == true
                 for unit in OldPlayer:Units() do
                     if unit ~= nil then
                         local plot = unit:GetPlot()
                         if plot ~= nil then
                             if not PlotIsVisibleToHuman(plot) then
-                                unit:Kill()
-                                print("Kill Weak AI's units to let AI's war go faster!")
+                                if disableCityLossPurge then
+                                    print("SP city-loss purge skipped", oldPlayerID, unit:GetID())
+                                else
+                                    unit:Kill()
+                                    print("Kill Weak AI's units to let AI's war go faster!")
+                                end
                             end
                         end
                     end
