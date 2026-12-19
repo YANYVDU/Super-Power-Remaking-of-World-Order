@@ -52,7 +52,10 @@ function NewUnitCreationRules(playerID)
 	if player:IsBarbarian() then
 		-- Auto Upgrade for Barbarian
 		for unit in player:Units() do
-			DoUnitForceUpgrade(player, unit)
+			-- Barbarian Kings stay who they are
+			if unit:GetUnitClassType() ~= GameInfoTypes.UNITCLASS_BARBARIAN_KING then
+				DoUnitForceUpgrade(player, unit)
+			end
 		end
 		return;
 	end

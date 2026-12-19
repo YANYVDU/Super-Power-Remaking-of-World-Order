@@ -15323,6 +15323,87 @@
 			</Text>
 		</Row>
 
+		<!-- Barbarian Kings -->
+		<Row Tag="TXT_KEY_GAME_OPTION_SP_BARBARIAN_KING">
+			<Text>
+				SP-拓展 [COLOR_GREY]蠻族之王[ENDCOLOR]
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SP_BARBARIAN_KING_HELP">
+			<Text>
+				勾選後，從第40回合起（標準速度），蠻族營地每回合都有機率變為蠻族城市。每座蠻族城市都由一位獨一無二的蠻族之王統治，只訓練軍事單位，且不需要資源。
+				[NEWLINE]在戰鬥中擊敗蠻族之王，即可將其俘獲並獲得他的城市；攻占蠻族城市，也會直接俘獲蠻王。每位蠻王每局最多出現一次。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNITCLASS_BARBARIAN_KING">
+			<Text>
+				蠻族之王
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_BARBARIAN_KING_STRATEGY">
+			<Text>
+				蠻族之王無法訓練。勾選開局選項「蠻族之王」後，他會隨蠻族城市一同出現，戰鬥力等同於蠻族已掌握的同類最強單位。由蠻族控制時，他擁有+50%[ICON_STRENGTH]戰鬥力，並守在自己的城市附近。擊敗他或攻占他的城市，即可將其收服。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_BARBARIAN_KING_FRITIGERN">
+			<Text>
+				弗里迪蓋倫
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_UNIT_BARBARIAN_KING_FRITIGERN_TEXT">
+			<Text>
+				公元376年，匈人將哥特人逼至多瑙河畔，弗里迪蓋倫率領族人渡河進入羅馬帝國。羅馬官員的盤剝與饑荒很快激起了哥特人的反抗。378年8月9日，東羅馬皇帝瓦倫斯不等援軍到達，便在阿德里安堡附近進攻哥特人的營地。激戰之中，哥特騎兵及時趕回，猛擊羅馬軍側翼，一舉決定了戰局。瓦倫斯與三分之二的羅馬軍隊一同戰死。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_BARBARIAN_KING">
+			<Text>
+				蠻族之王
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_BARBARIAN_KING_HELP">
+			<Text>
+				由蠻族控制時，+50%[ICON_STRENGTH]戰鬥力。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_KING_FRITIGERN">
+			<Text>
+				阿德里安堡鐵騎
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PROMOTION_KING_FRITIGERN_HELP">
+			<Text>
+				[ICON_BULLET]+1[ICON_MOVES]移動力。
+				[NEWLINE][ICON_BULLET]每回合可額外攻擊一次，且可攻擊後移動。
+				[NEWLINE][ICON_BULLET]劫掠不消耗[ICON_MOVES]移動力。
+				[NEWLINE][ICON_BULLET]攻擊城市不會失去所有[ICON_MOVES]移動力。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_BARBARIAN_KING">
+			<Text>
+				{1_King:textkey}統一了蠻族各部，並在{2_City:textkey}城稱王。擊敗他或攻占他的城市，二者都將歸你所有。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_BARBARIAN_KING">
+			<Text>
+				蠻族之王崛起！
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_BARBARIAN_KING_SURRENDERED">
+			<Text>
+				你擊敗了{1_King:textkey}！他從此為你而戰，他的城市{2_City:textkey}也歸你所有。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_BARBARIAN_KING_CAPTURED">
+			<Text>
+				你攻占了{1_King:textkey}的城市，他從此為你而戰。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_BARBARIAN_KING_CAPTURED">
+			<Text>
+				蠻族之王歸降！
+			</Text>
+		</Row>
+
 		<Row Tag="TXT_KEY_GAME_OPTION_ABLE_GIFT_MILITIA">
 			<Text>
 				SP-拓展 [COLOR_GREY]贈送民兵單位[ENDCOLOR]

@@ -595,6 +595,12 @@
 			<Help>TXT_KEY_GAME_OPTION_PROJECT_CAPTURE_HELP</Help>
 		</Row>
 
+		<Row>
+			<Type>GAMEOPTION_SP_BARBARIAN_KING</Type>
+			<Description>TXT_KEY_GAME_OPTION_SP_BARBARIAN_KING</Description>
+			<Help>TXT_KEY_GAME_OPTION_SP_BARBARIAN_KING_HELP</Help>
+		</Row>
+
 		<Update>
 			<Where Type="GAMEOPTION_POLICY_SAVING"/>
 			<Set Default="1"/>
