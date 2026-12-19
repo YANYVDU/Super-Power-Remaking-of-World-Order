@@ -123,7 +123,7 @@ function ApplyExtMarks(cityBanner)
 							t.__cityID = cityBanner.cityID
 							t.__playerID = cityBanner.playerID
 							local iSize = mk.size or 45
-							btn:SetSize(iSize, iSize)
+							btn:SetSizeVal(iSize, iSize)
 							btn:SetTexture(mk.texture)
 							btn:SetToolTipString(mk.tooltip or "")
 							btn:SetOffsetVal(iAnchorX + (mk.offsetX or 0), mk.offsetY or 0)
