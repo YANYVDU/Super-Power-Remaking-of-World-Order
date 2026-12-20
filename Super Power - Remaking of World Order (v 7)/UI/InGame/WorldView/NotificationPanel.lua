@@ -228,6 +228,11 @@ g_NameTable[ NotificationTypes.NOTIFICATION_CITY_REVOLT ]						= "Generic";
 g_NameTable[ NotificationTypes.NOTIFICATION_LEAGUE_PROJECT_COMPLETE ]					= "LeagueProjectComplete";
 g_NameTable[ NotificationTypes.NOTIFICATION_LEAGUE_PROJECT_PROGRESS ]					= "LeagueProjectProgress";
 
+-- Super Power V11: city-state alliance threshold ramp
+if NotificationTypes.NOTIFICATION_SP_INDEPENDENCE_WAVE ~= nil then
+	g_NameTable[ NotificationTypes.NOTIFICATION_SP_INDEPENDENCE_WAVE ]				= "IndependenceWave";
+end
+
 ------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------
 --- Actual new notification entry point
@@ -467,6 +472,8 @@ function OnNotificationAdded( Id, type, toolTip, strSummary, iGameValue, iExtraG
 			else
 				CivIconHookup( 64, 45, instance.CivIcon, instance.CivIconBG, instance.CivIconShadow, false, true );
 			end
+		elseif type == NotificationTypes.NOTIFICATION_SP_INDEPENDENCE_WAVE then
+			IconHookup( 0, 80, "SPV11_ICON_ATLAS", instance.IndependenceWaveImage );
 		end
        
     end
