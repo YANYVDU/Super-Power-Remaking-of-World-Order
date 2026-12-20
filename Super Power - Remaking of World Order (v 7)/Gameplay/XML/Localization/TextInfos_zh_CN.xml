@@ -19420,7 +19420,7 @@
 			<Text>以城邦名义谴责</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_DENOUNCE_TT">
-			<Text>消耗 {1_Num} [ICON_AID_POINT]援建点数，让该城邦谴责一个你已经谴责的文明。[NEWLINE][ICON_BULLET]目标对所有城邦的影响力下降{2_Num}%[NEWLINE][ICON_BULLET]只能用在你已经公开谴责的文明上</Text>
+			<Text>让该城邦谴责一个你已经谴责的文明。消耗的[ICON_AID_POINT]援建点数取决于目标与该城邦的[ICON_INFLUENCE]影响力：目标影响力高于你时加价，低于你时减价（与现有折扣叠加后，总修正幅度在-50%到+100%之间）。[NEWLINE][ICON_BULLET]目标对所有城邦的影响力下降{2_Num}%[NEWLINE][ICON_BULLET]只能用在你已经公开谴责的文明上</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_PEACE">
 			<Text>请城邦斡旋协议停战</Text>
@@ -19442,6 +19442,15 @@
 		</Row>
 		<Row Tag="TXT_KEY_AID_CHOICE_DENOUNCE_TITLE">
 			<Text>选择谴责目标</Text>
+		</Row>
+		<Row Tag="TXT_KEY_AID_CHOICE_DENOUNCE_COST_HINT">
+			<Text>实际花费取决于目标与该城邦的影响力，见各文明后的标注</Text>
+		</Row>
+		<Row Tag="TXT_KEY_AID_CHOICE_DENOUNCE_COST_ITEM">
+			<Text>{1_Str}（{2_Num}[ICON_AID_POINT]）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_AID_CHOICE_DENOUNCE_INSUFFICIENT">
+			<Text>需要 {1_Num} [ICON_AID_POINT]援建点数，你只有 {2_Num} 点</Text>
 		</Row>
 		<Row Tag="TXT_KEY_AID_CHOICE_PEACE_TITLE">
 			<Text>选择协议停战对象</Text>
