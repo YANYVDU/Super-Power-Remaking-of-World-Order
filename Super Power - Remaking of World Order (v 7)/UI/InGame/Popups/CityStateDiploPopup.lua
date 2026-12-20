@@ -975,6 +975,12 @@ local function GetAidSpendRow(action, pPlayer, pActivePlayer, iActivePlayer, iPo
 			end
 		end
 		bVisible = (bVisible and bAny)
+		-- The influence loss is era-scaled: keep the action tooltip in sync with the current share.
+		local iLossPercent = 5
+		if Game.GetMinorCivDenounceInfluenceLossPercent ~= nil then
+			iLossPercent = Game.GetMinorCivDenounceInfluenceLossPercent()
+		end
+		sTT = Locale.Lookup(action.HelpTag, iCost, iLossPercent)
 	elseif (sType == "AID_POINT_ACTION_PEACE") then
 		local bAny = false
 		local iMinorTeam = pPlayer:GetTeam()

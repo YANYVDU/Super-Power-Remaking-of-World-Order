@@ -20919,7 +20919,7 @@
 			<Text>Denounce in the City-State's Name</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_DENOUNCE_TT">
-			<Text>Spend {1_Num} [ICON_AID_POINT]Aid Points to have this city-state denounce a civilization you have already denounced.[NEWLINE][ICON_BULLET]The target loses 5% of its influence with every city-state[NEWLINE][ICON_BULLET]Only available for a civilization you have publicly denounced</Text>
+			<Text>Spend {1_Num} [ICON_AID_POINT]Aid Points to have this city-state denounce a civilization you have already denounced.[NEWLINE][ICON_BULLET]The target loses {2_Num}% of its influence with every city-state[NEWLINE][ICON_BULLET]Only available for a civilization you have publicly denounced</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_PEACE">
 			<Text>Ask the City-State to Broker a Ceasefire</Text>
@@ -20944,27 +20944,6 @@
 		</Row>
 		<Row Tag="TXT_KEY_AID_CHOICE_PEACE_TITLE">
 			<Text>Choose a Ceasefire Target</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED">
-			<Text>{1} has denounced you. Your international influence has fallen sharply.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED">
-			<Text>Denounced by a City-State</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_ACTOR">
-			<Text>You had {1} denounce {2}. {2}'s influence with every city-state has fallen by 5%.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_ACTOR">
-			<Text>City-State Denouncement</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_THIRD">
-			<Text>{1} has denounced {2}. {2}'s influence with every city-state has fallen by 5%.</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_THIRD">
-			<Text>City-State Denouncement</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_SPY">
-			<Text>[NEWLINE]Intelligence analysis indicates that {1} forced this denouncement.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_PERMANENT_VOTE">
 			<Text>You bought a permanent World Congress seat at {1}; your United Nations vote is permanently +1.</Text>

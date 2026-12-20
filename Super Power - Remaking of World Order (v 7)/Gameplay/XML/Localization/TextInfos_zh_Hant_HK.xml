@@ -19190,7 +19190,7 @@
 			<Text>以城邦名義譴責</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_DENOUNCE_TT">
-			<Text>消耗 {1_Num} [ICON_AID_POINT]援建點數，讓該城邦譴責一個你已經譴責的文明。[NEWLINE][ICON_BULLET]目標對所有城邦的影響力下降5%[NEWLINE][ICON_BULLET]只能用在你已經公開譴責的文明上</Text>
+			<Text>消耗 {1_Num} [ICON_AID_POINT]援建點數，讓該城邦譴責一個你已經譴責的文明。[NEWLINE][ICON_BULLET]目標對所有城邦的影響力下降{2_Num}%[NEWLINE][ICON_BULLET]只能用在你已經公開譴責的文明上</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_PEACE">
 			<Text>請城邦斡旋協議停戰</Text>
@@ -19215,27 +19215,6 @@
 		</Row>
 		<Row Tag="TXT_KEY_AID_CHOICE_PEACE_TITLE">
 			<Text>選擇協議停戰對象</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED">
-			<Text>{1}對你進行了譴責，你的國際影響力大幅下降了。</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED">
-			<Text>被城邦譴責</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_ACTOR">
-			<Text>你讓{1}譴責了{2}，{2}對所有城邦的影響力下降了5%。</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_ACTOR">
-			<Text>城邦譴責</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_THIRD">
-			<Text>{1}譴責了{2}，{2}對所有城邦的影響力下降了5%。</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_SUMMARY_CITY_STATE_DENOUNCED_THIRD">
-			<Text>城邦譴責</Text>
-		</Row>
-		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_DENOUNCED_SPY">
-			<Text>[NEWLINE]根據情報分析，此次譴責是受了{1}的脅迫。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_CITY_STATE_PERMANENT_VOTE">
 			<Text>你在{1}購買了一個永久世界議會席位，聯合國投票永久 +1。</Text>
