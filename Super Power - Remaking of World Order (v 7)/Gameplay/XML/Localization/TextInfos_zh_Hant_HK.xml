@@ -16372,6 +16372,42 @@
 		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER">
 			<Text>我們不妨簽訂一份互不侵犯協定，以換取邊境的安寧。</Text>
 		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_AFRAID_1">
+			<Text>偉大領袖，你的軍隊已在邊境陳兵，我不願對此視而不見。為了避免不必要的摩擦，我提議建立一份明確的互不侵犯協定——這能確保我們的邊界清晰，讓每一項行動都能在預期的軌道上運行。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_AFRAID_2">
+			<Text>坦白說，與你為敵的代價對我而言是巨大的。因此，我主動提出這份協議：與其在誤解中走向戰爭，不如先把規則攤開來說清楚。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_AFRAID_3">
+			<Text>你的實力令人印象深刻，而我不願用自己的安全去盲目試探你的耐心。簽署這份協定是我能想到的最務實的方案——它不僅是邊界的劃分，更是我對你實力的尊重與承認。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_FRIENDLY_1">
+			<Text>我們已建立了深厚的信任，而我希望將其轉化為具體的承諾。一份互不侵犯協定能讓我們的邊境繼續寧靜，好讓我們能把全部精力投向更廣闊的建設。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_FRIENDLY_2">
+			<Text>真正的朋友不需要時刻用刀劍來對話。提議簽署這份協議，是為了讓彼此的邊界成為安穩的保障，而非猜疑的源頭。這是我對我們關係的信心。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_FRIENDLY_3">
+			<Text>我們的交往始終建立在善意之上，而協定則是讓這份善意更加穩固的基石。我不希望任何微小的誤判去損耗我們已建立的友誼，讓世界見證我們的合作吧。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_NEUTRAL_1">
+			<Text>雖然我們尚未有深厚的交情，但並無必須兵戎相見的理由。這份協定能讓雙方的行為變得高度可預測——你守住你的領地，我守護我的疆域。這是最純粹的務實選擇。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_NEUTRAL_2">
+			<Text>邊境的不確定性對任何一方都不是利好。我提議透過一份協議把規則固定下來：它不強求我們成為摯友，只要求我們在行動前有一層清晰的約束。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_NEUTRAL_3">
+			<Text>我不打算做出超出必要的承諾。互不侵犯協定——僅此而已：大家都不主動進攻、不越境挑釁。如果你認為這符合你的戰略目標，我們可以繼續細化條款。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_HOSTILE_1">
+			<Text>我不信任你，這一點你很清楚。但同時應對多個方向並不明智，因此這份暫時的、有條件的協定正符合我當下的利益。別把它誤認為友誼，它只是一筆精密的政治賬。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_HOSTILE_2">
+			<Text>我並非因為改觀了才主動尋求共識。互不侵犯協定能讓我們暫時停止在邊境上的無謂消耗。簽或不簽隨你，但別指望我會因此就放下警惕。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_HOSTILE_3">
+			<Text>我的立場並未改變。但一個冷靜的對手懂得：此刻把力量浪費在彼此身上是低效的。這是一份冷冰冰的、隨時可重估的停火安排。你要不要給個痛快話？</Text>
+		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_DEAL_EXPIRED_NON_AGGRESSION_PACT_FROM_US">
 			<Text>我方與{1_CivName:textkey}簽訂的互不侵犯協定已到期。</Text>
 		</Row>
@@ -19974,6 +20010,42 @@
 		</Replace>
 		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER">
 			<Text>我們兩國之間的貿易還有很大潛力。簽下這份貿易協定，雙方的國際商路都能獲得更多金錢。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_AFRAID_1">
+			<Text>軍事對抗並非唯一的溝通語言。我提議建立一份貿易協定：穩定的商路與可預期的關稅，能為我們創造雙贏的交換。坦白說，維持經濟上的聯繫也是我尋求安全感的一種方式。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_AFRAID_2">
+			<Text>你的強大賦予了你極高的選擇權。而我所做的，是提供一份體面的貿易方案——它能建立起一條非軍事的紐帶。這對我的生存至關重要，對你的繁榮亦有裨益。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_AFRAID_3">
+			<Text>我不願讓我們的關係僅僅局限於軍備競賽。一份公平且長期的貿易協定，讓我們能在無需兵戎相見的前提下各取所需。請務必認真考慮這份方案。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_FRIENDLY_1">
+			<Text>友誼不應只停留在言辭中，更應體現在實實在在的成果裡。一份貿易協定能讓兩國的商人和工匠都從中獲益——那是我們共同未來的具體藍圖。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_FRIENDLY_2">
+			<Text>朋友之間最好的互動是彼此成就。我提議：你的資源對接我的市場，你的技藝融入我的渠道。讓繁榮成為我們關係的基石，而非僅僅是美好的祝願。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_FRIENDLY_3">
+			<Text>為了讓我們的合作更進一步，貿易協定正是最佳的答案。它讓兩國的利益深度交織，使和平不再僅僅是一種選擇，而變成了一種必然的需求。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_NEUTRAL_1">
+			<Text>這是一份標準的、互惠的貿易協定。你有我需要的，我有你渴求的。將交換固定下來對雙方來說都是更高效的做法。若有興趣，我們可以進入具體條款。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_NEUTRAL_2">
+			<Text>我不打算把這份協議包裝成複雜的友誼象徵。它只是為了降低壁壘、穩定商路並確保雙贏——這對我們兩國都有好處。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_NEUTRAL_3">
+			<Text>貿易往往比對抗更具性價比。我提議簽署這份協定，將商業關係建立在明確的規則之上。不需要額外的熱情，只需要雙方嚴格遵守條款。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_HOSTILE_1">
+			<Text>我不喜歡你，但你的市場極具價值。這份貿易協定嚴格限定在商業範疇內，不帶任何政治暗示——它能讓雙方拿到所需物資。這不是和解，只是一筆雙贏的賬。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_HOSTILE_2">
+			<Text>打壓與貿易並不矛盾。我提議一份條款清晰、邊界明確的協議：誰也別想從中讀出友誼的意味。你拿走你的，我拿走我的。剩下的，我們繼續各懷戒心。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_HOSTILE_3">
+			<Text>別誤會：提出貿易協定並非因為我對你放鬆了警惕。恰恰相反，我認為將經濟聯繫擺在明面上，比讓走私和猜忌填補空白要高效得多。</Text>
 		</Row>
 		<Row Tag="TXT_KEY_MISC_PLAYERS_SIGN_TRADE_AGREEMENT">
 			<Text>{1}與{2}簽訂了貿易協定！</Text>
