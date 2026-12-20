@@ -323,10 +323,14 @@ local function UnrestLineText(strTag, iTimes100)
 	return "[COLOR:255:130:130:255][ICON_BULLET]" .. Locale.ConvertTextKey(strTag) .. " +" .. FormatHundredths(iTimes100) .. "[ICON_HAPPINESS_4][/COLOR]"
 end
 
-local function GetLocalHappinessTooltip(city)
+local function GetLocalHappinessTooltip(city, iKnownLocalHappiness)
 	local iCap = city:GetLocalHappinessCap()
+	local iLocalHappiness = iKnownLocalHappiness
+	if iLocalHappiness == nil then
+		iLocalHappiness = city:GetLocalHappiness()
+	end
 
-	local strTooltip = Locale.ConvertTextKey("TXT_KEY_SP_LOCAL_HAPPINESS_SUMMARY", city:GetLocalHappiness(), iCap) .. "[NEWLINE][NEWLINE]"
+	local strTooltip = Locale.ConvertTextKey("TXT_KEY_SP_LOCAL_HAPPINESS_SUMMARY", iLocalHappiness, iCap) .. "[NEWLINE][NEWLINE]"
 
 	-- 1 buildings, 2 garrison, 3 belief per city, 4 belief buildings, 5 policy per religion,
 	-- 6 policy buildings, 7 policy improvements, 8 UA buildings, 9 UA improvements,
@@ -403,6 +407,41 @@ local function GetLocalHappinessTooltip(city)
 	end
 
 	return strTooltip
+end
+
+local function RefreshLocalHappinessBanner(cityBanner, city, controls, bWithTooltip)
+	if controls == nil or controls.HappinessIcon == nil or city.GetLocalHappiness == nil then
+		return
+	end
+	-- Local happiness belongs to the active player's own city banners only.
+	if cityBanner == nil or cityBanner.playerID ~= Game.GetActivePlayer() then
+		return
+	end
+	local iLocalHappiness = city:GetLocalHappiness()
+	local strHappinessColor = "[COLOR:90:245:90:255]"
+	if iLocalHappiness <= 0 then
+		strHappinessColor = "[COLOR:255:120:120:255]"
+	end
+	controls.HappinessIcon:SetHide(false)
+	controls.HappinessIcon:SetText("[ICON_HAPPINESS_1]" .. strHappinessColor .. tostring(iLocalHappiness) .. "[/COLOR]")
+	if bWithTooltip then
+		controls.HappinessIcon:SetToolTipString(GetLocalHappinessTooltip(city, iLocalHappiness))
+	end
+	cityBanner.LocalHappinessTurn = Game.GetGameTurn()
+	cityBanner.LocalHappinessControls = controls.HappinessIcon
+end
+
+local function OnCityBannerMouseEnter(cityBanner)
+	-- Hovering a foreign city must not reveal (or re-show) our local happiness UI.
+	if cityBanner == nil or cityBanner.playerID ~= Game.GetActivePlayer() then
+		return
+	end
+	local controls = cityBanner.SubControls
+	local player = Players[cityBanner.playerID]
+	local city = player and player:GetCityByID(cityBanner.cityID)
+	if city ~= nil then
+		RefreshLocalHappinessBanner(cityBanner, city, controls, true)
+	end
 end
 
 
@@ -860,14 +899,13 @@ function RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 				end
 				-- Local happiness for SP11: icon plus a breakdown tooltip
 				if controls.HappinessIcon ~= nil and city.GetLocalHappiness ~= nil then
-					local iLocalHappiness = city:GetLocalHappiness()
-					local strHappinessColor = "[COLOR:90:245:90:255]"
-					if iLocalHappiness <= 0 then
-						strHappinessColor = "[COLOR:255:120:120:255]"
-					end
 					controls.HappinessIcon:SetHide(false)
-					controls.HappinessIcon:SetText("[ICON_HAPPINESS_1]" .. strHappinessColor .. tostring(iLocalHappiness) .. "[/COLOR]")
-					controls.HappinessIcon:SetToolTipString(GetLocalHappinessTooltip(city))
+					if
+						cityBanner.LocalHappinessTurn ~= Game.GetGameTurn()
+						or cityBanner.LocalHappinessControls ~= controls.HappinessIcon
+					then
+						RefreshLocalHappinessBanner(cityBanner, city, controls, false)
+					end
 				end
 				-- City Focus for SP6
 				local sCityFocusIcon = nil
@@ -1337,6 +1375,9 @@ function OnCityCreated(hexPos, playerID, cityID, cultureType, eraType, continent
 
 	local HexPos = HexToWorld(hexPos)
 	controlTable.Anchor:SetWorldPosition(VecAdd(HexPos, WorldPositionOffset))
+	controlTable.BannerButton:RegisterCallback(Mouse.eMouseEnter, function()
+		OnCityBannerMouseEnter(cityBanner)
+	end)
 
 	RefreshCityBanner(cityBanner, iActiveTeam, iActivePlayer)
 
@@ -1429,6 +1470,9 @@ function CheckCityBannerRebuild(instance, iActiveTeam, iActivePlayer)
 		-- Set the new active type flag
 		instance.IsActiveType = bWantActive
 
+		controlTable.BannerButton:RegisterCallback(Mouse.eMouseEnter, function()
+			OnCityBannerMouseEnter(instance)
+		end)
 		RefreshCityBanner(instance, iActiveTeam, iActivePlayer)
 
 		-- Keep the hidden state
@@ -2026,6 +2070,11 @@ function OnActivePlayerTurnStart()
 					local pBannerInstance = playerTable[pCity:GetID()]
 					if pBannerInstance ~= nil then
 						UpdateRangeStrikeIcon(pBannerInstance)
+						local controls = pBannerInstance.SubControls
+						if controls ~= nil then
+							local bHovered = controls.BannerButton ~= nil and controls.BannerButton:HasMouseOver()
+							RefreshLocalHappinessBanner(pBannerInstance, pCity, controls, bHovered)
+						end
 					end
 				end
 			end
