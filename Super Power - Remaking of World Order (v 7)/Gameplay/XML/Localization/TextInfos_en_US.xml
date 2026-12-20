@@ -20944,7 +20944,7 @@
 			<Text>Denounce in the City-State's Name</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_DENOUNCE_TT">
-			<Text>Spend {1_Num} [ICON_AID_POINT]Aid Points to have this city-state denounce a civilization you have already denounced.[NEWLINE][ICON_BULLET]The target loses {2_Num}% of its influence with every city-state[NEWLINE][ICON_BULLET]Only available for a civilization you have publicly denounced</Text>
+			<Text>Have this city-state denounce a civilization you have already denounced. The [ICON_AID_POINT]Aid Point cost depends on the target's [ICON_INFLUENCE]Influence with this city-state relative to yours: it costs more when the target has more Influence and less when the target has less (added to existing discounts, the total modifier is capped between -50% and +100%).[NEWLINE][ICON_BULLET]The target loses {2_Num}% of its influence with every city-state[NEWLINE][ICON_BULLET]Only available for a civilization you have publicly denounced</Text>
 		</Row>
 		<Row Tag="TXT_KEY_POP_CSTATE_AID_PEACE">
 			<Text>Ask the City-State to Broker a Ceasefire</Text>
@@ -20966,6 +20966,15 @@
 		</Row>
 		<Row Tag="TXT_KEY_AID_CHOICE_DENOUNCE_TITLE">
 			<Text>Choose a Denouncement Target</Text>
+		</Row>
+		<Row Tag="TXT_KEY_AID_CHOICE_DENOUNCE_COST_HINT">
+			<Text>The actual cost depends on the target's Influence with this City-State; see the amount shown after each civilization.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_AID_CHOICE_DENOUNCE_COST_ITEM">
+			<Text>{1_Str} ({2_Num}[ICON_AID_POINT])</Text>
+		</Row>
+		<Row Tag="TXT_KEY_AID_CHOICE_DENOUNCE_INSUFFICIENT">
+			<Text>Requires {1_Num} [ICON_AID_POINT]Aid Points; you have {2_Num}.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_AID_CHOICE_PEACE_TITLE">
 			<Text>Choose a Ceasefire Target</Text>
