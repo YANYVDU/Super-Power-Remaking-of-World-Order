@@ -18923,7 +18923,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]All cities gain +1[ICON_GREAT_MERCHANT]Great Merchant Point. [ICON_GOLD] Market, [ICON_GOLD] Bank, [ICON_GOLD] Stock Exchange and [ICON_GOLD] Finance Company each provide +1[ICON_GREAT_MERCHANT]Great Merchant Point
-				[NEWLINE][ICON_BULLET]For every 1[ICON_GREAT_PEOPLE]Great Merchant born, [ICON_GREAT_MERCHANT]Merchants +2[ICON_GOLD]Gold. Minimum [ICON_INFLUENCE] Influence required for alliance reduced by 1% (max -50%)
+				[NEWLINE][ICON_BULLET]For every 1[ICON_GREAT_PEOPLE]Great Merchant born, [ICON_GREAT_MERCHANT]Merchants +1[ICON_GOLD]Gold. Minimum [ICON_INFLUENCE] Influence required for alliance reduced by 1% (max -50%)
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
 				[NEWLINE][ICON_BULLET][ICON_GOLD] Market and [ICON_GOLD] Bank provide +1[ICON_GREAT_MERCHANT]Great Merchant Point in friend cities
@@ -18933,7 +18933,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]All cities gain +1 Great Merchant Point. [ICON_GOLD] Market, [ICON_GOLD] Bank, [ICON_GOLD] Stock Exchange and [ICON_GOLD] Finance Company each provide +1 Great Merchant Point
-				[NEWLINE][ICON_BULLET]For every 1 Great Merchant born, Merchants +2 Gold. Minimum [ICON_INFLUENCE] Influence required for alliance reduced by 1% (max -50%)
+				[NEWLINE][ICON_BULLET]For every 1 Great Merchant born, Merchants +1 Gold. Minimum [ICON_INFLUENCE] Influence required for alliance reduced by 1% (max -50%)
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_ANTWERP_FRIEND_HELP">
@@ -20138,7 +20138,7 @@
 				Ally effect:
 				[NEWLINE][ICON_BULLET]Each Customs House worked by an ally city provides +20% [ICON_GOLD] Gold in that city
 				[NEWLINE][ICON_BULLET]The ally receives an additional 20 [ICON_RES_OIL] Oil
-				[NEWLINE][ICON_BULLET]Each unit of surplus [ICON_RES_OIL] Oil provides +1% Gold from international trade routes
+				[NEWLINE][ICON_BULLET]For every 2 units of surplus [ICON_RES_OIL] Oil, the ally gains +1% Gold from international trade routes (Oil purchased from other players is not counted)
 				[NEWLINE]
 				[NEWLINE]Friend effect:
 				[NEWLINE][ICON_BULLET]Each Customs House worked by a friend city provides +8% [ICON_GOLD] Gold in that city
@@ -20149,7 +20149,7 @@
 				Ally effect:
 				[NEWLINE][ICON_BULLET]Each Customs House worked by an ally city provides +20% [ICON_GOLD] Gold in that city
 				[NEWLINE][ICON_BULLET]The ally receives an additional 20 [ICON_RES_OIL] Oil
-				[NEWLINE][ICON_BULLET]Each unit of surplus [ICON_RES_OIL] Oil provides +1% Gold from international trade routes
+				[NEWLINE][ICON_BULLET]For every 2 units of surplus [ICON_RES_OIL] Oil, the ally gains +1% Gold from international trade routes (Oil purchased from other players is not counted)
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_HORMUZ_FRIEND_HELP">
@@ -20513,18 +20513,18 @@
 		<Row Tag="TXT_KEY_CSUA_UR_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]For each World Wonder the ally owns, the nation gains +2 global [ICON_HAPPINESS_1]Happiness
+				[NEWLINE][ICON_BULLET]For each World Wonder the ally owns, the nation gains +2 global [ICON_HAPPINESS_1]Happiness (up to +50)
 				[NEWLINE][ICON_BULLET]For each Great Work or Artifact the ally owns, the nation gains +2% [ICON_CULTURE]Culture
 				[NEWLINE][ICON_BULLET]National Wonders owned by the ally provide +5% [ICON_PRODUCTION]Production and +5% [ICON_RESEARCH]Science to the city holding them
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
-				[NEWLINE][ICON_BULLET]For each World Wonder the friend owns, the nation gains +1 global [ICON_HAPPINESS_1]Happiness
+				[NEWLINE][ICON_BULLET]For each World Wonder the friend owns, the nation gains +1 global [ICON_HAPPINESS_1]Happiness (up to +50)
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_UR_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]For each World Wonder the ally owns, the nation gains +2 global [ICON_HAPPINESS_1]Happiness
+				[NEWLINE][ICON_BULLET]For each World Wonder the ally owns, the nation gains +2 global [ICON_HAPPINESS_1]Happiness (up to +50)
 				[NEWLINE][ICON_BULLET]For each Great Work or Artifact the ally owns, the nation gains +2% [ICON_CULTURE]Culture
 				[NEWLINE][ICON_BULLET]National Wonders owned by the ally provide +5% [ICON_PRODUCTION]Production and +5% [ICON_RESEARCH]Science to the city holding them
 			</Text>
@@ -20532,7 +20532,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_UR_FRIEND_HELP">
 			<Text>
 				Friend Effects:
-				[NEWLINE][ICON_BULLET]For each World Wonder the friend owns, the nation gains +1 global [ICON_HAPPINESS_1]Happiness
+				[NEWLINE][ICON_BULLET]For each World Wonder the friend owns, the nation gains +1 global [ICON_HAPPINESS_1]Happiness (up to +50)
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_UI_ALLY">
@@ -20574,7 +20574,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Each [ICON_INTERNATIONAL_TRADE]international trade route the ally sends to a city-state grants +5% [ICON_GOLD]Gold nation-wide
-				[NEWLINE][ICON_BULLET]Each of the ally's cities that sends out an [ICON_INTERNATIONAL_TRADE]international trade route converts 20% of its [ICON_GOLD]Gold into [ICON_CULTURE]Culture
+				[NEWLINE][ICON_BULLET]Each of the ally's cities that sends out an [ICON_INTERNATIONAL_TRADE]international trade route converts 5% of its [ICON_GOLD]Gold into [ICON_CULTURE]Culture
 				[NEWLINE][ICON_BULLET]If the ally's research agreement is broken because the other side declared war, the ally gains a bonus equal to 2x the reward its accumulated research contribution would yield
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
@@ -20585,7 +20585,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Each [ICON_INTERNATIONAL_TRADE]international trade route the ally sends to a city-state grants +5% [ICON_GOLD]Gold nation-wide
-				[NEWLINE][ICON_BULLET]Each of the ally's cities that sends out an [ICON_INTERNATIONAL_TRADE]international trade route converts 20% of its [ICON_GOLD]Gold into [ICON_CULTURE]Culture
+				[NEWLINE][ICON_BULLET]Each of the ally's cities that sends out an [ICON_INTERNATIONAL_TRADE]international trade route converts 5% of its [ICON_GOLD]Gold into [ICON_CULTURE]Culture
 				[NEWLINE][ICON_BULLET]If the ally's research agreement is broken because the other side declared war, the ally gains a bonus equal to 2x the reward its accumulated research contribution would yield
 			</Text>
 		</Row>
@@ -20781,7 +20781,7 @@
 		<Row Tag="TXT_KEY_CSUA_MILAN_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]For every 2 [ICON_HAPPINESS_1]Happiness from [ICON_GOLD]Luxury Resources the ally has, +1% [ICON_TOURISM]Tourism and [ICON_GOLD]Gold nationwide
+				[NEWLINE][ICON_BULLET]For every 2 [ICON_HAPPINESS_1]Happiness from [ICON_GOLD]Luxury Resources the ally has, +1% [ICON_TOURISM]Tourism and [ICON_GOLD]Gold nationwide (up to +100%)
 				[NEWLINE][ICON_BULLET]Ally units take 25% less damage when fighting enemies that have not researched Rifling
 				[NEWLINE][ICON_BULLET]Ally Workshops additionally provide +15% [ICON_GOLD]Gold to the city
 				[NEWLINE]
@@ -20792,7 +20792,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MILAN_ALLY_HELP">
 			<Text>
 				Ally Effects:
-				[NEWLINE][ICON_BULLET]For every 2 [ICON_HAPPINESS_1]Happiness from [ICON_GOLD]Luxury Resources the ally has, +1% [ICON_TOURISM]Tourism and [ICON_GOLD]Gold nationwide
+				[NEWLINE][ICON_BULLET]For every 2 [ICON_HAPPINESS_1]Happiness from [ICON_GOLD]Luxury Resources the ally has, +1% [ICON_TOURISM]Tourism and [ICON_GOLD]Gold nationwide (up to +100%)
 				[NEWLINE][ICON_BULLET]Ally units take 25% less damage when fighting enemies that have not researched Rifling
 				[NEWLINE][ICON_BULLET]Ally Workshops additionally provide +15% [ICON_GOLD]Gold to the city
 			</Text>
@@ -20834,8 +20834,8 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Each trade route slot the ally has grants +10% land trade route distance
-				[NEWLINE][ICON_BULLET]The ally's [ICON_INTERNATIONAL_TRADE]trade routes to non-neighbor nations gain +100% [ICON_GOLD]Gold
-				[NEWLINE][ICON_BULLET]Each of the ally's cities that neither sends nor receives an [ICON_INTERNATIONAL_TRADE]international trade route gains +20% [ICON_CULTURE]Culture and [ICON_PEACE]Faith
+				[NEWLINE][ICON_BULLET]The ally's [ICON_INTERNATIONAL_TRADE]trade routes to non-neighbor nations gain +50% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET]Each of the ally's cities that neither sends nor receives an [ICON_INTERNATIONAL_TRADE]international trade route gains +10% [ICON_CULTURE]Culture and [ICON_PEACE]Faith
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
 				[NEWLINE][ICON_BULLET]Each trade route slot the friend has grants +4% land trade route distance
@@ -20845,8 +20845,8 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Each trade route slot the ally has grants +10% land trade route distance
-				[NEWLINE][ICON_BULLET]The ally's [ICON_INTERNATIONAL_TRADE]trade routes to non-neighbor nations gain +100% [ICON_GOLD]Gold
-				[NEWLINE][ICON_BULLET]Each of the ally's cities that neither sends nor receives an [ICON_INTERNATIONAL_TRADE]international trade route gains +20% [ICON_CULTURE]Culture and [ICON_PEACE]Faith
+				[NEWLINE][ICON_BULLET]The ally's [ICON_INTERNATIONAL_TRADE]trade routes to non-neighbor nations gain +50% [ICON_GOLD]Gold
+				[NEWLINE][ICON_BULLET]Each of the ally's cities that neither sends nor receives an [ICON_INTERNATIONAL_TRADE]international trade route gains +10% [ICON_CULTURE]Culture and [ICON_PEACE]Faith
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_KYZYL_FRIEND_HELP">

@@ -17194,7 +17194,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友的城市+1[ICON_GREAT_MERCHANT]大商業家點數，城市的[ICON_GOLD]市場、[ICON_GOLD]銀行、[ICON_GOLD]證券交易所、[ICON_GOLD]金融公司額外+1[ICON_GREAT_MERCHANT]大商業家點數
-				[NEWLINE][ICON_BULLET]盟友每誕生過1位[ICON_GREAT_PEOPLE]大商業家，[ICON_GREAT_MERCHANT]商業家+2[ICON_GOLD]金錢，成為城邦盟友的所需最低[ICON_INFLUENCE]影響力降低1%(至多-50%)
+				[NEWLINE][ICON_BULLET]盟友每誕生過1位[ICON_GREAT_PEOPLE]大商業家，[ICON_GREAT_MERCHANT]商業家+1[ICON_GOLD]金錢，成為城邦盟友的所需最低[ICON_INFLUENCE]影響力降低1%(至多-50%)
 				[NEWLINE]
 				[NEWLINE]朋友效果：
 				[NEWLINE][ICON_BULLET]朋友城市的[ICON_GOLD]市場和[ICON_GOLD]銀行+1[ICON_GREAT_MERCHANT]大商業家點數
@@ -17204,7 +17204,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友的城市+1[ICON_GREAT_MERCHANT]大商業家點數，城市的[ICON_GOLD]市場、[ICON_GOLD]銀行、[ICON_GOLD]證券交易所、[ICON_GOLD]金融公司額外+1[ICON_GREAT_MERCHANT]大商業家點數
-				[NEWLINE][ICON_BULLET]盟友每誕生過1位[ICON_GREAT_PEOPLE]大商業家，[ICON_GREAT_MERCHANT]商業家+2[ICON_GOLD]金錢，成為城邦盟友的所需最低[ICON_INFLUENCE]影響力降低1%(至多-50%)
+				[NEWLINE][ICON_BULLET]盟友每誕生過1位[ICON_GREAT_PEOPLE]大商業家，[ICON_GREAT_MERCHANT]商業家+1[ICON_GOLD]金錢，成為城邦盟友的所需最低[ICON_INFLUENCE]影響力降低1%(至多-50%)
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_ANTWERP_FRIEND_HELP">
@@ -18409,7 +18409,7 @@
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友城市每處有人工作的海關提高20%[ICON_GOLD]金錢產出
 				[NEWLINE][ICON_BULLET]額外為盟友提供20[ICON_RES_OIL]石油
-				[NEWLINE][ICON_BULLET]每單位富餘[ICON_RES_OIL]石油提高1%國際商路[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]盟友的每2單位富餘[ICON_RES_OIL]石油提高1%國際商路[ICON_GOLD]金錢（從其他玩家購買的石油不計入）
 				[NEWLINE]
 				[NEWLINE]朋友效果：
 				[NEWLINE][ICON_BULLET]朋友城市每處有人工作的海關提高8%[ICON_GOLD]金錢產出
@@ -18420,7 +18420,7 @@
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友城市每處有人工作的海關提高20%[ICON_GOLD]金錢產出
 				[NEWLINE][ICON_BULLET]額外為盟友提供20[ICON_RES_OIL]石油
-				[NEWLINE][ICON_BULLET]每單位富餘[ICON_RES_OIL]石油提高1%國際商路[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]盟友的每2單位富餘[ICON_RES_OIL]石油提高1%國際商路[ICON_GOLD]金錢（從其他玩家購買的石油不計入）
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_HORMUZ_FRIEND_HELP">
@@ -18784,18 +18784,18 @@
 		<Row Tag="TXT_KEY_CSUA_UR_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友每擁有1座世界奇觀，全局[ICON_HAPPINESS_1]快樂+2
+				[NEWLINE][ICON_BULLET]盟友每擁有1座世界奇觀，全局[ICON_HAPPINESS_1]快樂+2（上限50）
 				[NEWLINE][ICON_BULLET]盟友每擁有1件傑作或文物，全國[ICON_CULTURE]文化+2%
 				[NEWLINE][ICON_BULLET]盟友的國家奇觀將為所在城市提供5%[ICON_PRODUCTION]產能與[ICON_RESEARCH]科研加成
 				[NEWLINE]
 				[NEWLINE]朋友效果：
-				[NEWLINE][ICON_BULLET]朋友每擁有1座世界奇觀，全局[ICON_HAPPINESS_1]快樂+1
+				[NEWLINE][ICON_BULLET]朋友每擁有1座世界奇觀，全局[ICON_HAPPINESS_1]快樂+1（上限50）
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_UR_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友每擁有1座世界奇觀，全局[ICON_HAPPINESS_1]快樂+2
+				[NEWLINE][ICON_BULLET]盟友每擁有1座世界奇觀，全局[ICON_HAPPINESS_1]快樂+2（上限50）
 				[NEWLINE][ICON_BULLET]盟友每擁有1件傑作或文物，全國[ICON_CULTURE]文化+2%
 				[NEWLINE][ICON_BULLET]盟友的國家奇觀將為所在城市提供5%[ICON_PRODUCTION]產能與[ICON_RESEARCH]科研加成
 			</Text>
@@ -18803,7 +18803,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_UR_FRIEND_HELP">
 			<Text>
 				朋友效果：
-				[NEWLINE][ICON_BULLET]朋友每擁有1座世界奇觀，全局[ICON_HAPPINESS_1]快樂+1
+				[NEWLINE][ICON_BULLET]朋友每擁有1座世界奇觀，全局[ICON_HAPPINESS_1]快樂+1（上限50）
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_CSUA_UI_ALLY">
@@ -18845,7 +18845,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友每有一條通往城邦的[ICON_INTERNATIONAL_TRADE]國際商路，全國+5%[ICON_GOLD]金錢
-				[NEWLINE][ICON_BULLET]盟友發出[ICON_INTERNATIONAL_TRADE]國際商路的城市，其20%的[ICON_GOLD]金錢將轉化為[ICON_CULTURE]文化
+				[NEWLINE][ICON_BULLET]盟友發出[ICON_INTERNATIONAL_TRADE]國際商路的城市，其5%的[ICON_GOLD]金錢將轉化為[ICON_CULTURE]文化
 				[NEWLINE][ICON_BULLET]盟友的科研協定若因對方宣戰而中斷，將按其已投入的科研量獲得2倍獎勵
 				[NEWLINE]
 				[NEWLINE]朋友效果：
@@ -18856,7 +18856,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友每有一條通往城邦的[ICON_INTERNATIONAL_TRADE]國際商路，全國+5%[ICON_GOLD]金錢
-				[NEWLINE][ICON_BULLET]盟友發出[ICON_INTERNATIONAL_TRADE]國際商路的城市，其20%的[ICON_GOLD]金錢將轉化為[ICON_CULTURE]文化
+				[NEWLINE][ICON_BULLET]盟友發出[ICON_INTERNATIONAL_TRADE]國際商路的城市，其5%的[ICON_GOLD]金錢將轉化為[ICON_CULTURE]文化
 				[NEWLINE][ICON_BULLET]盟友的科研協定若因對方宣戰而中斷，將按其已投入的科研量獲得2倍獎勵
 			</Text>
 		</Row>
@@ -19052,7 +19052,7 @@
 		<Row Tag="TXT_KEY_CSUA_MILAN_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友每有2點來自[ICON_GOLD]奢侈品的[ICON_HAPPINESS_1]快樂，全國[ICON_TOURISM]魅力和[ICON_GOLD]金錢+1%
+				[NEWLINE][ICON_BULLET]盟友每有2點來自[ICON_GOLD]奢侈品的[ICON_HAPPINESS_1]快樂，全國[ICON_TOURISM]魅力和[ICON_GOLD]金錢+1%（上限+100%）
 				[NEWLINE][ICON_BULLET]盟友的單位對抗沒有膛線科技的敵人時，受到傷害-25%
 				[NEWLINE][ICON_BULLET]盟友的工坊額外為城市提供+15%[ICON_GOLD]金錢
 				[NEWLINE]
@@ -19063,7 +19063,7 @@
 		<Row Tag="TXT_KEY_EFFECT_CSUA_MILAN_ALLY_HELP">
 			<Text>
 				盟友效果：
-				[NEWLINE][ICON_BULLET]盟友每有2點來自[ICON_GOLD]奢侈品的[ICON_HAPPINESS_1]快樂，全國[ICON_TOURISM]魅力和[ICON_GOLD]金錢+1%
+				[NEWLINE][ICON_BULLET]盟友每有2點來自[ICON_GOLD]奢侈品的[ICON_HAPPINESS_1]快樂，全國[ICON_TOURISM]魅力和[ICON_GOLD]金錢+1%（上限+100%）
 				[NEWLINE][ICON_BULLET]盟友的單位對抗沒有膛線科技的敵人時，受到傷害-25%
 				[NEWLINE][ICON_BULLET]盟友的工坊額外為城市提供+15%[ICON_GOLD]金錢
 			</Text>
@@ -19105,8 +19105,8 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友每有1[ICON_INTERNATIONAL_TRADE]商路上限，陸地商路距離+10%
-				[NEWLINE][ICON_BULLET]盟友通往非鄰國的[ICON_INTERNATIONAL_TRADE]商路，+100%[ICON_GOLD]金錢
-				[NEWLINE][ICON_BULLET]盟友既未發出也未接收[ICON_INTERNATIONAL_TRADE]國際商路的城市，+20%[ICON_CULTURE]文化、[ICON_PEACE]信仰
+				[NEWLINE][ICON_BULLET]盟友通往非鄰國的[ICON_INTERNATIONAL_TRADE]商路，+50%[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]盟友既未發出也未接收[ICON_INTERNATIONAL_TRADE]國際商路的城市，+10%[ICON_CULTURE]文化、[ICON_PEACE]信仰
 				[NEWLINE]
 				[NEWLINE]朋友效果：
 				[NEWLINE][ICON_BULLET]朋友每有1[ICON_INTERNATIONAL_TRADE]商路上限，陸地商路距離+4%
@@ -19116,8 +19116,8 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]盟友每有1[ICON_INTERNATIONAL_TRADE]商路上限，陸地商路距離+10%
-				[NEWLINE][ICON_BULLET]盟友通往非鄰國的[ICON_INTERNATIONAL_TRADE]商路，+100%[ICON_GOLD]金錢
-				[NEWLINE][ICON_BULLET]盟友既未發出也未接收[ICON_INTERNATIONAL_TRADE]國際商路的城市，+20%[ICON_CULTURE]文化、[ICON_PEACE]信仰
+				[NEWLINE][ICON_BULLET]盟友通往非鄰國的[ICON_INTERNATIONAL_TRADE]商路，+50%[ICON_GOLD]金錢
+				[NEWLINE][ICON_BULLET]盟友既未發出也未接收[ICON_INTERNATIONAL_TRADE]國際商路的城市，+10%[ICON_CULTURE]文化、[ICON_PEACE]信仰
 			</Text>
 		</Row>
 		<Row Tag="TXT_KEY_EFFECT_CSUA_KYZYL_FRIEND_HELP">

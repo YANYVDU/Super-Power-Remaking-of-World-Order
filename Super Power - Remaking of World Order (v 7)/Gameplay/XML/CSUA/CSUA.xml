@@ -427,11 +427,13 @@
 		<Row>
 			<Type>EFFECT_CSUA_UR_ALLY</Type>
 			<WorldWonderHappiness>200</WorldWonderHappiness>
+			<WorldWonderHappinessCap>50</WorldWonderHappinessCap>
 			<Help>TXT_KEY_EFFECT_CSUA_UR_ALLY_HELP</Help>
 		</Row>
 		<Row>
 			<Type>EFFECT_CSUA_UR_FRIEND</Type>
 			<WorldWonderHappiness>100</WorldWonderHappiness>
+			<WorldWonderHappinessCap>50</WorldWonderHappinessCap>
 			<Help>TXT_KEY_EFFECT_CSUA_UR_FRIEND_HELP</Help>
 		</Row>
 		<Row>
@@ -545,7 +547,7 @@
 		<Row>
 			<Type>EFFECT_CSUA_KYZYL_ALLY</Type>
 			<LandTradeRouteDistancePerTradeSlot>10</LandTradeRouteDistancePerTradeSlot>
-			<TradeRouteGoldPercentNonNeighbor>100</TradeRouteGoldPercentNonNeighbor>
+			<TradeRouteGoldPercentNonNeighbor>50</TradeRouteGoldPercentNonNeighbor>
 			<Help>TXT_KEY_EFFECT_CSUA_KYZYL_ALLY_HELP</Help>
 		</Row>
 		<Row>
@@ -613,7 +615,7 @@
 			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
 			<UnitClassType>UNITCLASS_MERCHANT</UnitClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>200</YieldMod>
+			<YieldMod>100</YieldMod>
 		</Row>
 	 </CityStateUAEffect_BornGreatPersonSpecialistYield>
 	 <CityStateUAEffect_BornGreatPersonAllyInfluenceMod>
@@ -2164,6 +2166,7 @@
 			<EffectType>EFFECT_CSUA_HORMUZ_ALLY</EffectType>
 			<ResourceType>RESOURCE_OIL</ResourceType>
 			<Modifier>100</Modifier>
+			<ResourceUnitsPerStep>2</ResourceUnitsPerStep>
 		</Row>
 	 </CityStateUAEffect_TradeRouteGoldPerSurplusResource>
 	 <CityStateUAEffect_HappinessYieldModifiers>
@@ -2592,13 +2595,13 @@
 			<EffectType>EFFECT_CSUA_KYZYL_ALLY</EffectType>
 			<SpecialCityType>SPECIAL_CITY_NO_INTERNATIONAL_TR</SpecialCityType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldMod>20</YieldMod>
+			<YieldMod>10</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_KYZYL_ALLY</EffectType>
 			<SpecialCityType>SPECIAL_CITY_NO_INTERNATIONAL_TR</SpecialCityType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldMod>20</YieldMod>
+			<YieldMod>10</YieldMod>
 		</Row>
 	 </CityStateUAEffect_SpecialCityYieldModifiers>
 	 <CityStateUAEffect_SpecialCityCountYieldModifiers>
@@ -2779,7 +2782,7 @@
 			<EffectType>EFFECT_CSUA_MOGADISHU_ALLY</EffectType>
 			<InYieldType>YIELD_GOLD</InYieldType>
 			<OutYieldType>YIELD_CULTURE</OutYieldType>
-			<Percent>20</Percent>
+			<Percent>5</Percent>
 			<RequireRouteToThisCS>0</RequireRouteToThisCS>
 		</Row>
 	 </CityStateUAEffect_YieldToYieldViaTRToUCS>
@@ -2938,11 +2941,13 @@
 			<EffectType>EFFECT_CSUA_MILAN_ALLY</EffectType>
 			<YieldType>YIELD_TOURISM</YieldType>
 			<YieldMod>50</YieldMod>
+			<Cap>100</Cap>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MILAN_ALLY</EffectType>
 			<YieldType>YIELD_GOLD</YieldType>
 			<YieldMod>50</YieldMod>
+			<Cap>100</Cap>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MILAN_FRIEND</EffectType>
