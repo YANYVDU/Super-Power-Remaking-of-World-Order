@@ -18112,6 +18112,42 @@
 		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER">
 			<Text>Let us sign a Non-Aggression Pact and secure our borders.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_AFRAID_1">
+			<Text>Great leader, your armies are massing at our border, and I will not pretend not to see it. To avoid needless friction, I propose a clear Non-Aggression Pact—one that makes our borders clear and lets every action proceed along a course we can foresee.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_AFRAID_2">
+			<Text>Frankly, the cost of making an enemy of you would be immense for me. So I put this agreement forward myself: rather than stumble into war through misunderstanding, let us first lay the rules open between us.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_AFRAID_3">
+			<Text>Your strength is impressive, and I will not wager my safety on blindly testing your patience. Signing this pact is the most practical course I can think of—it draws a border, yes, but it also acknowledges your power with the respect it is due.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_FRIENDLY_1">
+			<Text>We have built a deep trust, and I wish to turn it into a concrete pledge. A Non-Aggression Pact would keep our borders peaceful, leaving us both free to turn our full strength toward greater works.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_FRIENDLY_2">
+			<Text>True friends need not speak with blades drawn. I propose this pact so that our border becomes a guarantee of security, not a source of suspicion. That is my confidence in what we share.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_FRIENDLY_3">
+			<Text>Our friendship has always rested on goodwill; this pact would give that goodwill a firmer foundation. I would not let some trifling misjudgment erode the friendship we have built. Let the world witness our cooperation.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_NEUTRAL_1">
+			<Text>We are not yet bound by deep ties, but neither is there any cause for us to take up arms. This pact would make our conduct highly predictable—you guard your lands, I guard mine. It is the purest practical choice.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_NEUTRAL_2">
+			<Text>An uncertain border benefits neither side. Let us fix the rules in an agreement: it does not demand that we become fast friends, only that we place a clear restraint on our actions before we act.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_NEUTRAL_3">
+			<Text>I do not intend to promise more than necessary. A Non-Aggression Pact—nothing more: no one attacks first, no one provokes across the border. If this suits your strategic aims, we can work out the details.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_HOSTILE_1">
+			<Text>You know well that I do not trust you. But fighting on every front at once is unwise, so a temporary, conditional pact serves my interests for now. Do not mistake it for friendship; it is merely a precise piece of political accounting.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_HOSTILE_2">
+			<Text>I do not seek common ground because my opinion of you has changed. A Non-Aggression Pact would merely stop our pointless bloodletting on the border for a while. Sign it or do not, but do not expect me to drop my guard.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_NON_AGGRESSION_PACT_OFFER_HOSTILE_3">
+			<Text>My position has not changed. But a cool-headed adversary knows that wasting our strength on each other now is inefficient. This is a cold ceasefire arrangement, open to re-evaluation at any time. Will you give me a straight answer?</Text>
+		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_DEAL_EXPIRED_NON_AGGRESSION_PACT_FROM_US">
 			<Text>Our Non-Aggression Pact with {1_CivName:textkey} has expired.</Text>
 		</Row>
@@ -21709,6 +21745,42 @@
 		</Replace>
 		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER">
 			<Text>There is more to be gained from our trade. Let us sign a Trade Agreement, and both our international routes will earn more Gold.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_AFRAID_1">
+			<Text>Military confrontation is not the only language we might speak. I propose a Trade Agreement: steady routes and predictable tariffs would create a mutually beneficial exchange. Frankly, keeping our economies tied together is one way I seek a measure of security.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_AFRAID_2">
+			<Text>Your strength gives you great freedom of choice. What I offer is a dignified trade arrangement—a bond that is not built of arms. It is vital to my survival, and it would serve your prosperity as well.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_AFRAID_3">
+			<Text>I would not have our relations limited to an arms race. A fair, long-term Trade Agreement would let each of us gain what we need without turning to war. I ask you to consider this proposal seriously.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_FRIENDLY_1">
+			<Text>Friendship should not live in words alone, but in tangible results. A Trade Agreement would let the merchants and craftsmen of both our nations prosper—a concrete plan for the future we share.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_FRIENDLY_2">
+			<Text>The finest thing friends can do is help each other flourish. I propose this: your resources meet my markets, your crafts flow through my channels. Let prosperity be the foundation of our bond, not merely a pleasant wish.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_FRIENDLY_3">
+			<Text>To take our cooperation further, a Trade Agreement is the surest answer. It binds our interests deeply together, so that peace is no longer merely a choice, but a necessity.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_NEUTRAL_1">
+			<Text>This is a standard, reciprocal Trade Agreement. You have what I need, and I have what you want. Fixing the exchange in writing would be the more efficient course for both of us. If it interests you, we can move on to the specific terms.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_NEUTRAL_2">
+			<Text>I do not intend to dress this arrangement up as some elaborate symbol of friendship. It is simply meant to lower barriers, steady the trade routes, and secure a mutual gain—that would benefit us both.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_NEUTRAL_3">
+			<Text>Trade is often more worthwhile than confrontation. I propose we sign this agreement and put our commercial relations on clear rules. No extra warmth is required—only that both sides keep strictly to the terms.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_HOSTILE_1">
+			<Text>I do not like you, but your market is valuable. This Trade Agreement is strictly a commercial matter, with no political implication—it gets each of us the goods we need. This is not reconciliation, only a mutually profitable account.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_HOSTILE_2">
+			<Text>Pressure and trade need not be at odds. I propose a pact with clear terms and firm boundaries: let no one read friendship into it. You take yours, I take mine, and for the rest we keep our guard up.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESPONSE_TRADE_AGREEMENT_OFFER_HOSTILE_3">
+			<Text>Make no mistake: I do not propose this Trade Agreement because I have lowered my guard. Quite the opposite: I believe putting our economic ties out in the open is far more efficient than leaving smuggling and suspicion to fill the gap.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_MISC_PLAYERS_SIGN_TRADE_AGREEMENT">
 			<Text>{1} and {2} signed a Trade Agreement!</Text>
