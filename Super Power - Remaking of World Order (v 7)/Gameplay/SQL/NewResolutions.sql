@@ -32,3 +32,7 @@ SELECT 'RESOLUTION_WHO', 'TXT_KEY_RESOLUTION_WHO', 'TXT_KEY_RESOLUTION_WHO_HELP'
 -- and city-states, barbarians and below-average civs may not plunder them even at war.
 INSERT INTO Resolutions(Type, Description, Help, VoterDecision, ProposerDecision, TechPrereqAnyMember, IMOOceanRouteGoldModifier, IMOForbidWeakPlunder)
 SELECT 'RESOLUTION_IMO', 'TXT_KEY_RESOLUTION_IMO', 'TXT_KEY_RESOLUTION_IMO_HELP', 'RESOLUTION_DECISION_YES_OR_NO', 'RESOLUTION_DECISION_NONE', 'TECH_RADIO', 20, 1;
+
+-- Non-Aligned Movement: ally threshold +30% for all city-states and influence decay +25% for all players.
+INSERT INTO Resolutions(Type, Description, Help, VoterDecision, ProposerDecision, NonAlignedMovementAlliesThresholdModifier, NonAlignedMovementInfluenceDecayModifier)
+SELECT 'RESOLUTION_NON_ALIGNED_MOVEMENT', 'TXT_KEY_RESOLUTION_NON_ALIGNED_MOVEMENT', 'TXT_KEY_RESOLUTION_NON_ALIGNED_MOVEMENT_HELP', 'RESOLUTION_DECISION_YES_OR_NO', 'RESOLUTION_DECISION_NONE', 30, 25;

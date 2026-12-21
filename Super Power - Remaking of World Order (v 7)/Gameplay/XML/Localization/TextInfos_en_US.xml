@@ -21299,6 +21299,12 @@
 		<Row Tag="TXT_KEY_RESOLUTION_IMO_HELP">
 			<Text>Ocean international trade routes yield an additional 20% [ICON_GOLD]Gold, stacking with the existing sea route bonus. City-states, barbarians and civilizations below the average score cannot plunder trade routes, even at war.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_RESOLUTION_NON_ALIGNED_MOVEMENT">
+			<Text>Non-Aligned Movement</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESOLUTION_NON_ALIGNED_MOVEMENT_HELP">
+			<Text>The Non-Aligned Movement calls on nations to avoid military blocs and resist being drawn into great-power rivalry.[NEWLINE][NEWLINE]If passed, the [ICON_INFLUENCE]Influence threshold required to become allied with any city-state is increased by 30%, and the rate at which all civilizations' [ICON_INFLUENCE]Influence with city-states decays is increased by 25%.[NEWLINE][NEWLINE]These effects end if the resolution is repealed.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_WORLD_BANK_INTEREST">
 			<Text>The World Bank paid [ICON_GOLD]+{1_Num} in treasury interest.</Text>
 		</Row>
