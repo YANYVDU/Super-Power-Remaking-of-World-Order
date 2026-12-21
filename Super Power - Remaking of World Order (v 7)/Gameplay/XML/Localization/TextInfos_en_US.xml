@@ -21294,6 +21294,12 @@
 		<Row Tag="TXT_KEY_RESOLUTION_NON_ALIGNED_MOVEMENT_HELP">
 			<Text>The Non-Aligned Movement calls on nations to avoid military blocs and resist being drawn into great-power rivalry.[NEWLINE][NEWLINE]If passed, the [ICON_INFLUENCE]Influence threshold required to become allied with any city-state is increased by 30%, and the rate at which all civilizations' [ICON_INFLUENCE]Influence with city-states decays is increased by 25%.[NEWLINE][NEWLINE]These effects end if the resolution is repealed.</Text>
 		</Row>
+		<Row Tag="TXT_KEY_RESOLUTION_DIPLOMATIC_ISOLATION">
+			<Text>Diplomatic Isolation</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESOLUTION_DIPLOMATIC_ISOLATION_HELP">
+			<Text>Targets a major civilization. While this resolution is active, whenever that civilization is denounced by a city-state its [ICON_INFLUENCE]Influence loss is increased by an additional 2 percentage points (for example, 3% becomes 5%). Its [ICON_INFLUENCE]Influence threshold required to become allied with a city-state is increased by 10%.[NEWLINE][NEWLINE]These effects end if the resolution is repealed.</Text>
+		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_WORLD_BANK_INTEREST">
 			<Text>The World Bank paid [ICON_GOLD]+{1_Num} in treasury interest.</Text>
 		</Row>
