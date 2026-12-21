@@ -36,3 +36,9 @@ SELECT 'RESOLUTION_IMO', 'TXT_KEY_RESOLUTION_IMO', 'TXT_KEY_RESOLUTION_IMO_HELP'
 -- Non-Aligned Movement: ally threshold +30% for all city-states and influence decay +25% for all players.
 INSERT INTO Resolutions(Type, Description, Help, VoterDecision, ProposerDecision, NonAlignedMovementAlliesThresholdModifier, NonAlignedMovementInfluenceDecayModifier)
 SELECT 'RESOLUTION_NON_ALIGNED_MOVEMENT', 'TXT_KEY_RESOLUTION_NON_ALIGNED_MOVEMENT', 'TXT_KEY_RESOLUTION_NON_ALIGNED_MOVEMENT_HELP', 'RESOLUTION_DECISION_YES_OR_NO', 'RESOLUTION_DECISION_NONE', 30, 25;
+
+-- Diplomatic Isolation: target a major civilization; its city-state denouncements hurt more
+-- and its ally threshold is raised while the resolution is active.
+INSERT INTO Resolutions(Type, Description, Help, VoterDecision, ProposerDecision, DiplomaticIsolationDenounceInfluenceLossBonus, DiplomaticIsolationAlliesThresholdModifier)
+SELECT 'RESOLUTION_DIPLOMATIC_ISOLATION', 'TXT_KEY_RESOLUTION_DIPLOMATIC_ISOLATION', 'TXT_KEY_RESOLUTION_DIPLOMATIC_ISOLATION_HELP', 'RESOLUTION_DECISION_YES_OR_NO', 'RESOLUTION_DECISION_OTHER_MAJOR_CIV_MEMBER', 2, 10;
+

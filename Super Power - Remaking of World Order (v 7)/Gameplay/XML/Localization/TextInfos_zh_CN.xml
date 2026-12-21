@@ -19770,6 +19770,12 @@
 		<Row Tag="TXT_KEY_RESOLUTION_NON_ALIGNED_MOVEMENT_HELP">
 			<Text>不结盟运动主张各国不加入任何军事集团，拒绝被大国裹挟。[NEWLINE][NEWLINE]如果决议通过，所有城邦成为盟友所需的[ICON_INFLUENCE]影响力下限提高30%；所有文明对城邦的[ICON_INFLUENCE]影响力下降速度提高25%。[NEWLINE][NEWLINE]废除该决议后，上述效果消失。</Text>
 		</Row>
+		<Row Tag="TXT_KEY_RESOLUTION_DIPLOMATIC_ISOLATION">
+			<Text>外交孤立</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESOLUTION_DIPLOMATIC_ISOLATION_HELP">
+			<Text>针对一个主要文明。决议生效期间，该文明每次被城邦谴责时，其[ICON_INFLUENCE]影响力损失比例额外提高2个百分点（例如3%变为5%）；该文明成为城邦盟友所需的[ICON_INFLUENCE]影响力阈值提高10%。[NEWLINE][NEWLINE]废除该决议后，上述效果消失。</Text>
+		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_WORLD_BANK_INTEREST">
 			<Text>世界银行支付了 [ICON_GOLD]+{1_Num} 的国库利息。</Text>
 		</Row>

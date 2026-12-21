@@ -19576,6 +19576,12 @@
 		<Row Tag="TXT_KEY_RESOLUTION_NON_ALIGNED_MOVEMENT_HELP">
 			<Text>不結盟運動主張各國不加入任何軍事集團，拒絕被大國裹挾。[NEWLINE][NEWLINE]如果決議通過，所有城邦成為盟友所需的[ICON_INFLUENCE]影響力下限提高30%；所有文明對城邦的[ICON_INFLUENCE]影響力下降速度提高25%。[NEWLINE][NEWLINE]廢除該決議後，上述效果消失。</Text>
 		</Row>
+		<Row Tag="TXT_KEY_RESOLUTION_DIPLOMATIC_ISOLATION">
+			<Text>外交孤立</Text>
+		</Row>
+		<Row Tag="TXT_KEY_RESOLUTION_DIPLOMATIC_ISOLATION_HELP">
+			<Text>針對一個主要文明。決議生效期間，該文明每次被城邦譴責時，其[ICON_INFLUENCE]影響力損失比例額外提高2個百分點（例如3%變為5%）；該文明成為城邦盟友所需的[ICON_INFLUENCE]影響力門檻提高10%。[NEWLINE][NEWLINE]廢除該決議後，上述效果消失。</Text>
+		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_WORLD_BANK_INTEREST">
 			<Text>世界銀行支付了 [ICON_GOLD]+{1_Num} 的國庫利息。</Text>
 		</Row>
