@@ -642,6 +642,7 @@ function OnDisplay()
 	local iBuyoutCost = pPlayer:GetBuyoutCost(iActivePlayer);
 	local iAnnexAidCost = pActivePlayer:GetAidPointCost(AidPointActionTypes.AID_POINT_ACTION_ANNEX_CITY_STATE);
 	local iAnnexAidPoints = pPlayer:GetEconomicAidPoints(iActivePlayer);
+	local bAnnexAidShort = iAnnexAidCost > 0 and iAnnexAidPoints < iAnnexAidCost
 	local strButtonLabel = Locale.ConvertTextKey( "TXT_KEY_POP_CSTATE_BUYOUT");
 	local strToolTip = Locale.ConvertTextKey( "TXT_KEY_POP_CSTATE_BUYOUT_TT", iBuyoutCost, iAnnexAidCost );
 	if (pPlayer:CanMajorBuyout(iActivePlayer) and not bWar) then
@@ -653,12 +654,18 @@ function OnDisplay()
 			strToolTip = Locale.ConvertTextKey("TXT_KEY_POP_CSTATE_BUYOUT_DISABLED_TT", GameDefines.MINOR_CIV_BUYOUT_TURNS, iBuyoutCost);
 		elseif (pPlayer:GetAlliedTurns() < GameDefines.MINOR_CIV_BUYOUT_TURNS) then
 			strToolTip = Locale.ConvertTextKey("TXT_KEY_POP_CSTATE_BUYOUT_DISABLED_ALLY_TT", GameDefines.MINOR_CIV_BUYOUT_TURNS, pPlayer:GetAlliedTurns(), iBuyoutCost);
-		elseif (iAnnexAidCost > 0 and iAnnexAidPoints < iAnnexAidCost) then
+		elseif bAnnexAidShort then
 			-- Everything else is satisfied and only the aid points are short: say exactly that,
 			-- instead of falling through to the generic "must be allied for N turns" text.
 			strToolTip = Locale.ConvertTextKey("TXT_KEY_POP_CSTATE_BUYOUT_DISABLED_AID_TT", iBuyoutCost, iAnnexAidCost, iAnnexAidPoints);
 		else
 			strToolTip = Locale.ConvertTextKey("TXT_KEY_POP_CSTATE_BUYOUT_DISABLED_TT", GameDefines.MINOR_CIV_BUYOUT_TURNS, iBuyoutCost);
+		end
+		-- The base-game disabled tooltips only talk about alliance turns and Gold. When the
+		-- button is locked by one of those, still state the additional aid-point shortfall.
+		if (bAnnexAidShort and (pPlayer:GetAlly() ~= iActivePlayer
+			or pPlayer:GetAlliedTurns() < GameDefines.MINOR_CIV_BUYOUT_TURNS)) then
+			strToolTip = strToolTip .. Locale.ConvertTextKey("TXT_KEY_POP_CSTATE_BUYOUT_DISABLED_AID_REQUIRED_TT", iAnnexAidCost, iAnnexAidPoints);
 		end
 		--antonjs: todo: disable button entirely, in case bWar doesn't update in time for the callback to disallow buyout in wartime
 		Controls.BuyoutButton:SetHide(false);
