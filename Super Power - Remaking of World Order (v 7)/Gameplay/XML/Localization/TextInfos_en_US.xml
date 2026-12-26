@@ -19904,7 +19904,7 @@
 			<Text>
 				Ally effect:
 				[NEWLINE][ICON_BULLET]Gain "World Recognition" for the religion the ally leads: +1 [ICON_DIPLOMATIC_PRESTIGE] Diplomatic Prestige per 2 major civilizations whose majority religion is that religion
-				[NEWLINE][ICON_BULLET]+1 [ICON_INFLUENCE] Influence per turn with every met city-state for every 5 cities following that religion
+				[NEWLINE][ICON_BULLET]+1 [ICON_INFLUENCE] Influence per turn with every met city-state for every 8 cities following that religion
 				[NEWLINE][ICON_BULLET]Whenever the ally spawns a [ICON_PROPHET] Great Prophet, gain [ICON_GOLD] Gold equal to twice their Influence with Geneva
 				[NEWLINE]
 				[NEWLINE]Friend effect:
@@ -19915,7 +19915,7 @@
 			<Text>
 				Ally effect:
 				[NEWLINE][ICON_BULLET]Gain "World Recognition" for the religion the ally leads: +1 [ICON_DIPLOMATIC_PRESTIGE] Diplomatic Prestige per 2 major civilizations whose majority religion is that religion
-				[NEWLINE][ICON_BULLET]+1 [ICON_INFLUENCE] Influence per turn with every met city-state for every 5 cities following that religion
+				[NEWLINE][ICON_BULLET]+1 [ICON_INFLUENCE] Influence per turn with every met city-state for every 8 cities following that religion
 				[NEWLINE][ICON_BULLET]Whenever the ally spawns a [ICON_PROPHET] Great Prophet, gain [ICON_GOLD] Gold equal to twice their Influence with Geneva
 			</Text>
 		</Row>
@@ -20410,7 +20410,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Every Large City (26) grants the nation +5% [ICON_GOLD]Gold and +5% [ICON_RESEARCH]Science
-				[NEWLINE][ICON_BULLET]Every XL City (40) grants the nation +10% [ICON_PRODUCTION]Production
+				[NEWLINE][ICON_BULLET]Every XXL City (60) grants the nation +10% [ICON_PRODUCTION]Production
 				[NEWLINE][ICON_BULLET]Every [ICON_CITYBANNER_CITY_LV1]Lv1 City lowers the extra [ICON_RESEARCH]Science cost from city count by 1%
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
@@ -20421,7 +20421,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Every Large City (26) grants the nation +5% [ICON_GOLD]Gold and +5% [ICON_RESEARCH]Science
-				[NEWLINE][ICON_BULLET]Every XL City (40) grants the nation +10% [ICON_PRODUCTION]Production
+				[NEWLINE][ICON_BULLET]Every XXL City (60) grants the nation +10% [ICON_PRODUCTION]Production
 				[NEWLINE][ICON_BULLET]Every [ICON_CITYBANNER_CITY_LV1]Lv1 City lowers the extra [ICON_RESEARCH]Science cost from city count by 1%
 			</Text>
 		</Row>
@@ -21266,6 +21266,9 @@
 		<Row Tag="TXT_KEY_POP_CSTATE_BUYOUT_DISABLED_AID_TT">
 			<Text>You may spend {1_BuyoutCost} [ICON_GOLD] Gold and {2_AidPoints} [ICON_AID_POINT]Aid Points to acquire this City-State through diplomatic marriage, making it and all of its units part of your empire.  This will not incur the diplomatic penalties or the Unhappiness penalties of conquering the City-State.  The bonuses and World Congress delegates you receive from friendship with this City-State, however, will be lost.[NEWLINE][NEWLINE][COLOR_WARNING_TEXT]You need {2_AidPoints} [ICON_AID_POINT]Aid Points banked with this City-State to annex it; you have {3_HavePoints}.[ENDCOLOR]</Text>
 		</Row>
+		<Row Tag="TXT_KEY_POP_CSTATE_BUYOUT_DISABLED_AID_REQUIRED_TT">
+			<Text>[NEWLINE][COLOR_WARNING_TEXT]You also need {1_AidPoints} [ICON_AID_POINT]Aid Points banked with this City-State to annex it; you have {2_HavePoints}.[ENDCOLOR]</Text>
+		</Row>
 		<Row Tag="TXT_KEY_DEMOGRAPHICS_FULL_RANK_BUTTON">
 			<Text>Full Rank</Text>
 		</Row>
@@ -21379,6 +21382,12 @@
 		</Row>
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_8_HELP">
 			<Text>2026.12.14 SPv11.0[NEWLINE]I. Bug Fixes[NEWLINE]1. Fixed save corruption caused by repeated save loading/SL.[NEWLINE]2. After a Militaristic City-State is designated to gift an elite unit, other Militaristic City-States will no longer gift that unit without rewards ahead of time.[NEWLINE]3. Fixed bugs where some text appeared in English.[NEWLINE]4. Fixed an issue on some graphics cards where the Ancient Ruins model remained after the ruins were explored, and where terrain textures did not update when a city removed a feature.[NEWLINE]5. Fixed abnormal starting options in some derived mods.[NEWLINE]6. Fixed cases of incorrect tile value estimation.[NEWLINE]II. Happiness System Changes[NEWLINE]1. Added a city local happiness details panel below the city name bar.[NEWLINE]2. Added several sources of local unhappiness, greatly increasing late-game local happiness pressure:[NEWLINE]a. Religious Unrest: generated only in cities with a majority religion; the value is the number of followers of non-majority religions x the number of non-majority religions x 15%.[NEWLINE]b. Class Division: generated only in directly controlled cities that have both assigned-tile population and specialist population; the value is non-specialist population x non-unemployed specialist population / total population x era x 10%.[NEWLINE]c. Lack of Jobs: each unemployed citizen gives +1 local unhappiness.[NEWLINE]d. Ethnic Conflict: generated only in directly controlled cities that have received international immigrants; within 15 turns of international immigrants entering the city, it increases the city's local unhappiness by the currently active number of international immigrants x total city population x 10%.[NEWLINE]III. Religious Building Overhaul[NEWLINE]1. All religious buildings now have a unified initial cost of 200 Faith and unified base yields of 1 Happiness, 1 Faith and 1 Culture.[NEWLINE]2. Monastery additional effect: +25% Great People points in this city; Artists in this city +1 Faith.[NEWLINE]3. Inquisition additional effect: +2 Faith for each Religion in this city; local unhappiness from Religious Unrest in this city is halved.[NEWLINE]4. Pagoda additional effect: local unhappiness from Class Division in this city -40%.[NEWLINE]5. Cathedral additional effect: Golden Age length +3%.[NEWLINE]6. Mosque additional effect: local unhappiness from Ethnic Conflict in this city -50%.[NEWLINE]IV. Miscellaneous Changes[NEWLINE]1. New Pantheon belief: Mother River. Cities on a river gain +1 Food and +1 Faith; river tiles gain +1 Gold.[NEWLINE]2. New Pantheon belief: Mountain Shrine Grove. Forest tiles gain +1 Faith; Lumber Mills gain -1 Faith and +2 Gold.[NEWLINE]3. Wittenberg UA strengthened: maximum belief purchases increased to 4; each purchase costs x10 as much.[NEWLINE]4. Improved game performance with the 64-bit patch enabled.[NEWLINE]V. sp64helper Update[NEWLINE]1. Added an Advanced Settings button and a log toggle button.[NEWLINE]2. The default 64-bit patch installation no longer continuously writes large log storage files.[NEWLINE]3. Before updating, it is recommended to completely delete Logs, SP64, and both cache folders.[NEWLINE]4. Before launching, open sp64helper and confirm the patch status is on or off, not partially on.[NEWLINE]5. Partially fixed the issue where sp64helper could be disabled by certain antivirus programs.</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_9">
+			<Text>V11.1 Update Notes</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_9_HELP">
+			<Text>2026.12.26 SPv11.1[NEWLINE]I. City-State UA Nerfs[NEWLINE]Numeric City-State UAs have been significantly weakened. For yield-conversion City-State UAs, their input yields no longer include percentage modifiers from City-State UAs.[NEWLINE]II. AI City-State Strategy Improvements[NEWLINE]Adjusted AI resource-spending priorities: the AI now competes for City-States more actively and denounces less often. The Aid Point cost of City-State denunciation has been raised to 25.[NEWLINE]III. Reducing the Weight of Patronage Policies[NEWLINE]Global per-turn Influence sources have been added to reduce Patronage's dominance as a per-turn Influence source, as detailed below:[NEWLINE]1. Mercantile City-States: Civilizations with a trade route to the City-State gain +1 Influence per turn with it.[NEWLINE]2. Maritime City-States: Within 10 turns of founding a new city, gain +1 Influence per turn with the City-State. (Only the turn counter is refreshed; neither Influence nor the number of turns accumulates.)[NEWLINE]3. Religious City-States: Civilizations whose majority religion matches that of the City-State gain +1 Influence per turn with it.[NEWLINE]4. Militaristic City-States: Civilizations feared by the City-State gain +1 Influence per turn with it.[NEWLINE]5. Cultured City-States: Within 5 turns of unlocking a new policy, gain +1 Influence per turn with the City-State.[NEWLINE]IV. Re-enabled the City-States Quests Added in Newer Versions[NEWLINE]V. Bug Fixes[NEWLINE]1. Fixed some UI and text errors.[NEWLINE]2. Improved compatibility with non-wrapping maps.[NEWLINE]3. Fixed cases where the Roman and Austrian UAs stopped working.[NEWLINE]4. Fixed a crash that could occur when liberating a City-State.</Text>
 		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_QUEST_CONTEST_WORLD_WONDERS">
 			<Text>The citizens of {3_MinorCivName:textkey} dream of witnessing monuments that define the greatness of a civilization. Whoever completes the most [ICON_GOLDEN_AGE] World Wonders in a period of {2_TurnsDuration} turns will gain [ICON_INFLUENCE] Influence with them and a handsome sum of gold. [COLOR_POSITIVE_TEXT]{1_TurnsRemaining} turns remaining.[ENDCOLOR]</Text>

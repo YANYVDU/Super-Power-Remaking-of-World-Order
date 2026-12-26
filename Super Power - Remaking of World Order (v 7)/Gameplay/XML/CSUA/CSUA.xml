@@ -285,7 +285,7 @@
 			<Type>EFFECT_CSUA_GENEVA_ALLY</Type>
 			<DiplomaticPrestigePerMajorityCiv>50</DiplomaticPrestigePerMajorityCiv>
 			<InfluencePerTurnPerFollowCityMod>100</InfluencePerTurnPerFollowCityMod>
-			<FollowingCityDivisor>5</FollowingCityDivisor>
+			<FollowingCityDivisor>8</FollowingCityDivisor>
 			<Help>TXT_KEY_EFFECT_CSUA_GENEVA_ALLY_HELP</Help>
 		</Row>
 		<Row>
@@ -2088,10 +2088,12 @@
 		<Row>
 			<MinorCivType>MINOR_CIV_ALMATY</MinorCivType>
 			<BuildingClassType>BUILDINGCLASS_CSUA</BuildingClassType>
+			<BuildingType>BUILDING_CSUA_ALMATY</BuildingType>
 		</Row>
 		<Row>
 			<MinorCivType>MINOR_CIV_ORMUS</MinorCivType>
-			<BuildingClassType>BUILDINGCLASS_CSUA_HORMUZ</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_CSUA</BuildingClassType>
+			<BuildingType>BUILDING_CSUA_HORMUZ</BuildingType>
 		</Row>
 	</MinorCivilization_FreeBuildingClasses>
 	<Building_ResourceQuantity>
@@ -2729,7 +2731,7 @@
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_SINGAPORE_ALLY</EffectType>
-			<BuildingClassType>BUILDINGCLASS_CITY_SIZE_XL</BuildingClassType>
+			<BuildingClassType>BUILDINGCLASS_CITY_SIZE_XXL</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldMod>10</YieldMod>
 		</Row>
