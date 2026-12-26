@@ -105,13 +105,13 @@
 		</Row>
 		<Row>
 			<Type>EFFECT_CSUA_ANTANANARIVO_ALLY</Type>
-			<CoastalCityGrowthThresholdModifier>-20</CoastalCityGrowthThresholdModifier>
+			<CoastalCityGrowthThresholdModifier>-15</CoastalCityGrowthThresholdModifier>
 			<DiplomaticPrestigePerCity>10</DiplomaticPrestigePerCity>
 			<Help>TXT_KEY_EFFECT_CSUA_ANTANANARIVO_ALLY_HELP</Help>
 		</Row>
 		<Row>
 			<Type>EFFECT_CSUA_ANTANANARIVO_FRIEND</Type>
-			<CoastalCityGrowthThresholdModifier>-10</CoastalCityGrowthThresholdModifier>
+			<CoastalCityGrowthThresholdModifier>-5</CoastalCityGrowthThresholdModifier>
 			<Help>TXT_KEY_EFFECT_CSUA_ANTANANARIVO_FRIEND_HELP</Help>
 		</Row>
 		<Row>
@@ -263,17 +263,17 @@
 		<Row>
 			<Type>EFFECT_CSUA_LAVENTA_ALLY</Type>
 			<FaithPantheonPurchase>true</FaithPantheonPurchase>
-			<GreatPersonRateModifierPerGreatWork>4</GreatPersonRateModifierPerGreatWork>
+			<GreatPersonRateModifierPerGreatWork>3</GreatPersonRateModifierPerGreatWork>
 			<Help>TXT_KEY_EFFECT_CSUA_LAVENTA_ALLY_HELP</Help>
 		</Row>
 		<Row>
 			<Type>EFFECT_CSUA_LAVENTA_FRIEND</Type>
-			<GreatPersonRateModifierPerGreatWork>2</GreatPersonRateModifierPerGreatWork>
+			<GreatPersonRateModifierPerGreatWork>1</GreatPersonRateModifierPerGreatWork>
 			<Help>TXT_KEY_EFFECT_CSUA_LAVENTA_FRIEND_HELP</Help>
 		</Row>
 		<Row>
 			<Type>EFFECT_CSUA_KATHMANDU_ALLY</Type>
-			<FaithRefundPerDonationPercent>50</FaithRefundPerDonationPercent>
+			<FaithRefundPerDonationPercent>33</FaithRefundPerDonationPercent>
 			<Help>TXT_KEY_EFFECT_CSUA_KATHMANDU_ALLY_HELP</Help>
 			<GoldGiftTooltip>TXT_KEY_CSUA_KATHMANDU_DONATION_TT</GoldGiftTooltip>
 		</Row>
@@ -310,7 +310,7 @@
 		</Row>
 		<Row>
 			<Type>EFFECT_CSUA_VANCOUVER_ALLY</Type>
-			<CoastalCityHappiness>300</CoastalCityHappiness>
+			<CoastalCityHappiness>200</CoastalCityHappiness>
 			<Help>TXT_KEY_EFFECT_CSUA_VANCOUVER_ALLY_HELP</Help>
 		</Row>
 		<Row>
@@ -329,7 +329,7 @@
 		</Row>
 		<Row>
 			<Type>EFFECT_CSUA_YEREVAN_ALLY</Type>
-			<HolySiteHappiness>300</HolySiteHappiness>
+			<HolySiteHappiness>200</HolySiteHappiness>
 			<Help>TXT_KEY_EFFECT_CSUA_YEREVAN_ALLY_HELP</Help>
 		</Row>
 		<Row>
@@ -427,11 +427,13 @@
 		<Row>
 			<Type>EFFECT_CSUA_UR_ALLY</Type>
 			<WorldWonderHappiness>200</WorldWonderHappiness>
+			<WorldWonderHappinessCap>50</WorldWonderHappinessCap>
 			<Help>TXT_KEY_EFFECT_CSUA_UR_ALLY_HELP</Help>
 		</Row>
 		<Row>
 			<Type>EFFECT_CSUA_UR_FRIEND</Type>
 			<WorldWonderHappiness>100</WorldWonderHappiness>
+			<WorldWonderHappinessCap>50</WorldWonderHappinessCap>
 			<Help>TXT_KEY_EFFECT_CSUA_UR_FRIEND_HELP</Help>
 		</Row>
 		<Row>
@@ -497,13 +499,13 @@
 		</Row>
 		<Row>
 			<Type>EFFECT_CSUA_MBANZA_KONGO_ALLY</Type>
-			<UnitProductionModifierPerCity>10</UnitProductionModifierPerCity>
+			<UnitProductionModifierPerCity>5</UnitProductionModifierPerCity>
 			<CombatBonusPerTechDifference>10</CombatBonusPerTechDifference>
 			<Help>TXT_KEY_EFFECT_CSUA_MBANZA_KONGO_ALLY_HELP</Help>
 		</Row>
 		<Row>
 			<Type>EFFECT_CSUA_MBANZA_KONGO_FRIEND</Type>
-			<UnitProductionModifierPerCity>4</UnitProductionModifierPerCity>
+			<UnitProductionModifierPerCity>2</UnitProductionModifierPerCity>
 			<Help>TXT_KEY_EFFECT_CSUA_MBANZA_KONGO_FRIEND_HELP</Help>
 		</Row>
 		<Row>
@@ -545,7 +547,7 @@
 		<Row>
 			<Type>EFFECT_CSUA_KYZYL_ALLY</Type>
 			<LandTradeRouteDistancePerTradeSlot>10</LandTradeRouteDistancePerTradeSlot>
-			<TradeRouteGoldPercentNonNeighbor>100</TradeRouteGoldPercentNonNeighbor>
+			<TradeRouteGoldPercentNonNeighbor>50</TradeRouteGoldPercentNonNeighbor>
 			<Help>TXT_KEY_EFFECT_CSUA_KYZYL_ALLY_HELP</Help>
 		</Row>
 		<Row>
@@ -613,7 +615,7 @@
 			<SpecialistType>SPECIALIST_MERCHANT</SpecialistType>
 			<UnitClassType>UNITCLASS_MERCHANT</UnitClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>200</YieldMod>
+			<YieldMod>100</YieldMod>
 		</Row>
 	 </CityStateUAEffect_BornGreatPersonSpecialistYield>
 	 <CityStateUAEffect_BornGreatPersonAllyInfluenceMod>
@@ -755,32 +757,32 @@
 		<Row>
 			<EffectType>EFFECT_CSUA_BRUSSELS_ALLY</EffectType>
 			<SpecialistType>SPECIALIST_ARTIST</SpecialistType>
-			<Rate>40</Rate>
+			<Rate>30</Rate>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRUSSELS_ALLY</EffectType>
 			<SpecialistType>SPECIALIST_WRITER</SpecialistType>
-			<Rate>40</Rate>
+			<Rate>30</Rate>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRUSSELS_ALLY</EffectType>
 			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType>
-			<Rate>40</Rate>
+			<Rate>30</Rate>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRUSSELS_FRIEND</EffectType>
 			<SpecialistType>SPECIALIST_ARTIST</SpecialistType>
-			<Rate>15</Rate>
+			<Rate>10</Rate>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRUSSELS_FRIEND</EffectType>
 			<SpecialistType>SPECIALIST_WRITER</SpecialistType>
-			<Rate>15</Rate>
+			<Rate>10</Rate>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRUSSELS_FRIEND</EffectType>
 			<SpecialistType>SPECIALIST_MUSICIAN</SpecialistType>
-			<Rate>15</Rate>
+			<Rate>10</Rate>
 		</Row>
 	 </CityStateUAEffect_SpecialistPointRate>
 	 <CityStateUAEffect_GreatWorkGreatPersonPoints>
@@ -1114,145 +1116,145 @@
 			<EffectType>EFFECT_CSUA_MELBOURNE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_CIRCUS</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MELBOURNE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_CIRCUS</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MELBOURNE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_RACECOURSE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MELBOURNE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_RACECOURSE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MELBOURNE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MELBOURNE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_THEATRE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MELBOURNE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_AMUSEMENT_PARK</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MELBOURNE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_AMUSEMENT_PARK</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MELBOURNE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_THEME_PARK</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MELBOURNE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_THEME_PARK</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MELBOURNE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_STADIUM</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MELBOURNE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_STADIUM</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MELBOURNE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_WILDLIFE_PRESERVE</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MELBOURNE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_WILDLIFE_PRESERVE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MELBOURNE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_JEWELER</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MELBOURNE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_JEWELER</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MELBOURNE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_VIDEO_GAME_COMPANY</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MELBOURNE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_VIDEO_GAME_COMPANY</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_PRAGUE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_PRAGUE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_PRAGUE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_ARSENAL</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_PRAGUE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_MILITARY_BASE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_PRAGUE_FRIEND</EffectType>
 			<BuildingClassType>BUILDINGCLASS_WALLS</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_PRAGUE_FRIEND</EffectType>
 			<BuildingClassType>BUILDINGCLASS_CASTLE</BuildingClassType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_CAHOKIA_ALLY</EffectType>
@@ -1285,49 +1287,49 @@
 			<EffectType>EFFECT_CSUA_ANTANANARIVO_ALLY</EffectType>
 			<ImprovementType>IMPROVEMENT_MINE</ImprovementType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>3</YieldMod>
+			<YieldMod>2</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_CAHOKIA_ALLY</EffectType>
 			<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>5</YieldMod>
+			<YieldMod>2</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_CAHOKIA_FRIEND</EffectType>
 			<ImprovementType>IMPROVEMENT_FARM</ImprovementType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>2</YieldMod>
+			<YieldMod>1</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_SAMARKAND_ALLY</EffectType>
 			<ImprovementType>IMPROVEMENT_TRADING_POST</ImprovementType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>8</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_SAMARKAND_ALLY</EffectType>
 			<ImprovementType>IMPROVEMENT_TRADING_POST</ImprovementType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>4</YieldMod>
+			<YieldMod>3</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_SAMARKAND_FRIEND</EffectType>
 			<ImprovementType>IMPROVEMENT_TRADING_POST</ImprovementType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>3</YieldMod>
+			<YieldMod>2</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_ZANZIBAR_ALLY</EffectType>
 			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>5</YieldMod>
+			<YieldMod>4</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_ZANZIBAR_ALLY</EffectType>
 			<ImprovementType>IMPROVEMENT_PLANTATION</ImprovementType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldMod>5</YieldMod>
+			<YieldMod>4</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_ZANZIBAR_FRIEND</EffectType>
@@ -1348,43 +1350,43 @@
 			<EffectType>EFFECT_CSUA_BYBLOS_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>8</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BYBLOS_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_ACADEMY</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>8</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BYBLOS_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_UNIVERSITY</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>8</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BYBLOS_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_PUBLIC_SCHOOL</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>8</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BYBLOS_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_LABORATORY</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>8</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BYBLOS_FRIEND</EffectType>
 			<BuildingClassType>BUILDINGCLASS_LIBRARY</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>8</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BYBLOS_FRIEND</EffectType>
 			<BuildingClassType>BUILDINGCLASS_ACADEMY</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>8</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 	 </CityStateUAEffect_BuildingClassYieldModifiers>
 	 <CityStateUAEffect_YieldToYieldViaTRToUCS>
@@ -1474,7 +1476,7 @@
 			<EffectType>EFFECT_CSUA_CAPE_TOWN_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_LIGHTHOUSE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_CAPE_TOWN_ALLY</EffectType>
@@ -1486,7 +1488,7 @@
 			<EffectType>EFFECT_CSUA_CAPE_TOWN_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_HARBOR</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_CAPE_TOWN_ALLY</EffectType>
@@ -1498,7 +1500,7 @@
 			<EffectType>EFFECT_CSUA_CAPE_TOWN_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_SEAPORT</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_CAPE_TOWN_ALLY</EffectType>
@@ -1510,7 +1512,7 @@
 			<EffectType>EFFECT_CSUA_CAPE_TOWN_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_INTERNATIONAL_SEAPORT</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_CAPE_TOWN_ALLY</EffectType>
@@ -1524,37 +1526,37 @@
 			<EffectType>EFFECT_CSUA_GENOA_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>20</YieldMod>
+			<YieldMod>10</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_GENOA_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>20</YieldMod>
+			<YieldMod>10</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_GENOA_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_FINANCE_COMPANY</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>20</YieldMod>
+			<YieldMod>10</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_GENOA_FRIEND</EffectType>
 			<BuildingClassType>BUILDINGCLASS_BANK</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>8</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_GENOA_FRIEND</EffectType>
 			<BuildingClassType>BUILDINGCLASS_STOCK_EXCHANGE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>8</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_GENOA_FRIEND</EffectType>
 			<BuildingClassType>BUILDINGCLASS_FINANCE_COMPANY</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>8</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_KATHMANDU_ALLY</EffectType>
@@ -1635,7 +1637,7 @@
 		<Row>
 			<EffectType>EFFECT_CSUA_VILNIUS_ALLY</EffectType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>200</YieldMod>
+			<YieldMod>100</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_VILNIUS_ALLY</EffectType>
@@ -1645,7 +1647,7 @@
 		<Row>
 			<EffectType>EFFECT_CSUA_VILNIUS_FRIEND</EffectType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 	 </CityStateUAEffect_PolicyYieldModifiers>
 	 <CityStateUAEffect_CapitalYieldModifierPerFollowingCity>
@@ -2164,6 +2166,7 @@
 			<EffectType>EFFECT_CSUA_HORMUZ_ALLY</EffectType>
 			<ResourceType>RESOURCE_OIL</ResourceType>
 			<Modifier>100</Modifier>
+			<ResourceUnitsPerStep>2</ResourceUnitsPerStep>
 		</Row>
 	 </CityStateUAEffect_TradeRouteGoldPerSurplusResource>
 	 <CityStateUAEffect_HappinessYieldModifiers>
@@ -2255,12 +2258,12 @@
 		<Row>
 			<EffectType>EFFECT_CSUA_YEREVAN_ALLY</EffectType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_YEREVAN_FRIEND</EffectType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>50</YieldMod>
+			<YieldMod>25</YieldMod>
 		</Row>
 	 </CityStateUAEffect_LiteracyYieldModifiers>
 	 <CityStateUAEffect_BornGreatPersonYieldModifiers>
@@ -2274,109 +2277,109 @@
 			<EffectType>EFFECT_CSUA_BRATISLAVA_ALLY</EffectType>
 			<UnitClassType>UNITCLASS_SCIENTIST</UnitClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRATISLAVA_ALLY</EffectType>
 			<UnitClassType>UNITCLASS_SCIENTIST</UnitClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRATISLAVA_ALLY</EffectType>
 			<UnitClassType>UNITCLASS_ENGINEER</UnitClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRATISLAVA_ALLY</EffectType>
 			<UnitClassType>UNITCLASS_ENGINEER</UnitClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRATISLAVA_ALLY</EffectType>
 			<UnitClassType>UNITCLASS_MERCHANT</UnitClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRATISLAVA_ALLY</EffectType>
 			<UnitClassType>UNITCLASS_MERCHANT</UnitClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRATISLAVA_ALLY</EffectType>
 			<UnitClassType>UNITCLASS_ARTIST</UnitClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRATISLAVA_ALLY</EffectType>
 			<UnitClassType>UNITCLASS_ARTIST</UnitClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRATISLAVA_ALLY</EffectType>
 			<UnitClassType>UNITCLASS_WRITER</UnitClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRATISLAVA_ALLY</EffectType>
 			<UnitClassType>UNITCLASS_WRITER</UnitClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRATISLAVA_ALLY</EffectType>
 			<UnitClassType>UNITCLASS_MUSICIAN</UnitClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRATISLAVA_ALLY</EffectType>
 			<UnitClassType>UNITCLASS_MUSICIAN</UnitClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRATISLAVA_ALLY</EffectType>
 			<UnitClassType>UNITCLASS_PROPHET</UnitClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRATISLAVA_ALLY</EffectType>
 			<UnitClassType>UNITCLASS_PROPHET</UnitClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRATISLAVA_ALLY</EffectType>
 			<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRATISLAVA_ALLY</EffectType>
 			<UnitClassType>UNITCLASS_GREAT_GENERAL</UnitClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRATISLAVA_ALLY</EffectType>
 			<UnitClassType>UNITCLASS_GREAT_ADMIRAL</UnitClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BRATISLAVA_ALLY</EffectType>
 			<UnitClassType>UNITCLASS_GREAT_ADMIRAL</UnitClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>100</YieldMod>
+			<YieldMod>50</YieldMod>
 		</Row>
 	 </CityStateUAEffect_BornGreatPersonYieldModifiers>
 	 <CityStateUAEffect_SpecialCityTypes>
@@ -2592,13 +2595,13 @@
 			<EffectType>EFFECT_CSUA_KYZYL_ALLY</EffectType>
 			<SpecialCityType>SPECIAL_CITY_NO_INTERNATIONAL_TR</SpecialCityType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldMod>20</YieldMod>
+			<YieldMod>10</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_KYZYL_ALLY</EffectType>
 			<SpecialCityType>SPECIAL_CITY_NO_INTERNATIONAL_TR</SpecialCityType>
 			<YieldType>YIELD_FAITH</YieldType>
-			<YieldMod>20</YieldMod>
+			<YieldMod>10</YieldMod>
 		</Row>
 	 </CityStateUAEffect_SpecialCityYieldModifiers>
 	 <CityStateUAEffect_SpecialCityCountYieldModifiers>
@@ -2618,38 +2621,38 @@
 			<EffectType>EFFECT_CSUA_MOMBASA_ALLY</EffectType>
 			<SpecialCityType>SPECIAL_CITY_COASTAL</SpecialCityType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>3</YieldMod>
+			<YieldMod>2</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MOMBASA_ALLY</EffectType>
 			<SpecialCityType>SPECIAL_CITY_COASTAL</SpecialCityType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>3</YieldMod>
+			<YieldMod>2</YieldMod>
 		</Row>
 	 </CityStateUAEffect_SpecialCityCountYieldModifiers>
 	 <CityStateUAEffect_WorldWonderYieldModifiers>
 		<Row>
 			<EffectType>EFFECT_CSUA_BUCHAREST_ALLY</EffectType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldMod>4</YieldMod>
+			<YieldMod>2</YieldMod>
 			<Cap>0</Cap>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BUCHAREST_ALLY</EffectType>
 			<YieldType>YIELD_TOURISM</YieldType>
-			<YieldMod>4</YieldMod>
+			<YieldMod>2</YieldMod>
 			<Cap>0</Cap>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BUCHAREST_FRIEND</EffectType>
 			<YieldType>YIELD_CULTURE</YieldType>
-			<YieldMod>2</YieldMod>
+			<YieldMod>1</YieldMod>
 			<Cap>0</Cap>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_BUCHAREST_FRIEND</EffectType>
 			<YieldType>YIELD_TOURISM</YieldType>
-			<YieldMod>2</YieldMod>
+			<YieldMod>1</YieldMod>
 			<Cap>0</Cap>
 		</Row>
 	 </CityStateUAEffect_WorldWonderYieldModifiers>
@@ -2672,13 +2675,13 @@
 			<EffectType>EFFECT_CSUA_QUEBEC_ALLY</EffectType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
 			<YieldMod>3</YieldMod>
-			<Cap>40</Cap>
+			<Cap>25</Cap>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_QUEBEC_ALLY</EffectType>
 			<YieldType>YIELD_FOOD</YieldType>
 			<YieldMod>3</YieldMod>
-			<Cap>40</Cap>
+			<Cap>25</Cap>
 		</Row>
 	 </CityStateUAEffect_UnknownInfluenceYieldModifiers>
 	 <CityStateUAEffect_LeagueVoteYieldModifiers>
@@ -2716,62 +2719,62 @@
 			<EffectType>EFFECT_CSUA_SINGAPORE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_CITY_SIZE_LARGE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_SINGAPORE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_CITY_SIZE_LARGE</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>10</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_SINGAPORE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_CITY_SIZE_XL</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>20</YieldMod>
+			<YieldMod>10</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_SINGAPORE_FRIEND</EffectType>
 			<BuildingClassType>BUILDINGCLASS_CITY_SIZE_LARGE</BuildingClassType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>4</YieldMod>
+			<YieldMod>2</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_SINGAPORE_FRIEND</EffectType>
 			<BuildingClassType>BUILDINGCLASS_CITY_SIZE_LARGE</BuildingClassType>
 			<YieldType>YIELD_SCIENCE</YieldType>
-			<YieldMod>4</YieldMod>
+			<YieldMod>2</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_TYRE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_WOOD_DOCK</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>4</YieldMod>
+			<YieldMod>3</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_TYRE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_SHIPYARD</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>4</YieldMod>
+			<YieldMod>3</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_TYRE_FRIEND</EffectType>
 			<BuildingClassType>BUILDINGCLASS_WOOD_DOCK</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>2</YieldMod>
+			<YieldMod>1</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_TYRE_FRIEND</EffectType>
 			<BuildingClassType>BUILDINGCLASS_SHIPYARD</BuildingClassType>
 			<YieldType>YIELD_PRODUCTION</YieldType>
-			<YieldMod>2</YieldMod>
+			<YieldMod>1</YieldMod>
 		</Row>
 	 </CityStateUAEffect_BuildingClassGlobalYieldModifiers>
 	 <CityStateUAEffect_BuildingClassTechCostModifiers>
 		<Row>
 			<EffectType>EFFECT_CSUA_SINGAPORE_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_CITY_HALL_LV1</BuildingClassType>
-			<TechCostMod>2</TechCostMod>
+			<TechCostMod>1</TechCostMod>
 		</Row>
 	 </CityStateUAEffect_BuildingClassTechCostModifiers>
 	 <CityStateUAEffect_YieldToYieldViaTRToUCS>
@@ -2779,7 +2782,7 @@
 			<EffectType>EFFECT_CSUA_MOGADISHU_ALLY</EffectType>
 			<InYieldType>YIELD_GOLD</InYieldType>
 			<OutYieldType>YIELD_CULTURE</OutYieldType>
-			<Percent>20</Percent>
+			<Percent>5</Percent>
 			<RequireRouteToThisCS>0</RequireRouteToThisCS>
 		</Row>
 	 </CityStateUAEffect_YieldToYieldViaTRToUCS>
@@ -2800,73 +2803,73 @@
 			<EffectType>EFFECT_CSUA_RAGUSA_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_CISTERN</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>8</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_RAGUSA_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>8</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_RAGUSA_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_TAP_WATER_SUPPLY</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>8</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_RAGUSA_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_HOSPITAL</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>8</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_RAGUSA_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_WATER_TREATMENT_FACTORY</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>8</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_RAGUSA_ALLY</EffectType>
 			<BuildingClassType>BUILDINGCLASS_MEDICAL_LAB</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>8</YieldMod>
+			<YieldMod>5</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_RAGUSA_FRIEND</EffectType>
 			<BuildingClassType>BUILDINGCLASS_CISTERN</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>3</YieldMod>
+			<YieldMod>2</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_RAGUSA_FRIEND</EffectType>
 			<BuildingClassType>BUILDINGCLASS_AQUEDUCT</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>3</YieldMod>
+			<YieldMod>2</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_RAGUSA_FRIEND</EffectType>
 			<BuildingClassType>BUILDINGCLASS_TAP_WATER_SUPPLY</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>3</YieldMod>
+			<YieldMod>2</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_RAGUSA_FRIEND</EffectType>
 			<BuildingClassType>BUILDINGCLASS_HOSPITAL</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>3</YieldMod>
+			<YieldMod>2</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_RAGUSA_FRIEND</EffectType>
 			<BuildingClassType>BUILDINGCLASS_WATER_TREATMENT_FACTORY</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>3</YieldMod>
+			<YieldMod>2</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_RAGUSA_FRIEND</EffectType>
 			<BuildingClassType>BUILDINGCLASS_MEDICAL_LAB</BuildingClassType>
 			<YieldType>YIELD_FOOD</YieldType>
-			<YieldMod>3</YieldMod>
+			<YieldMod>2</YieldMod>
 		</Row>
 	 </CityStateUAEffect_BuildingClassYieldModifiers>
 	 <CityStateUAEffect_BuildingClassHappiness>
@@ -2904,13 +2907,13 @@
 	 <CityStateUAEffect_LandTradeRouteGoldModifier>
 		<Row>
 			<EffectType>EFFECT_CSUA_KABUL_ALLY</EffectType>
-			<YieldMod>50</YieldMod>
-			<HillsBonus>50</HillsBonus>
+			<YieldMod>40</YieldMod>
+			<HillsBonus>40</HillsBonus>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_KABUL_FRIEND</EffectType>
-			<YieldMod>20</YieldMod>
-			<HillsBonus>20</HillsBonus>
+			<YieldMod>15</YieldMod>
+			<HillsBonus>15</HillsBonus>
 		</Row>
 	 </CityStateUAEffect_LandTradeRouteGoldModifier>
 	 <CityStateUAEffect_InternationalLandTradeRouteYieldPerEra>
@@ -2937,22 +2940,24 @@
 		<Row>
 			<EffectType>EFFECT_CSUA_MILAN_ALLY</EffectType>
 			<YieldType>YIELD_TOURISM</YieldType>
-			<YieldMod>50</YieldMod>
+			<YieldMod>34</YieldMod>
+			<Cap>100</Cap>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MILAN_ALLY</EffectType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>50</YieldMod>
+			<YieldMod>34</YieldMod>
+			<Cap>100</Cap>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MILAN_FRIEND</EffectType>
 			<YieldType>YIELD_TOURISM</YieldType>
-			<YieldMod>25</YieldMod>
+			<YieldMod>20</YieldMod>
 		</Row>
 		<Row>
 			<EffectType>EFFECT_CSUA_MILAN_FRIEND</EffectType>
 			<YieldType>YIELD_GOLD</YieldType>
-			<YieldMod>25</YieldMod>
+			<YieldMod>20</YieldMod>
 		</Row>
 	 </CityStateUAEffect_LuxuryHappinessYieldModifiers>
 	 <CityStateUAEffect_CombatDamageReductionVsNoTech>

@@ -92,15 +92,40 @@ function RefreshList()
 			end
 		end
 	end
-	Controls.CostLabel:SetText(Locale.Lookup("TXT_KEY_AID_CHOICE_COST", params.Cost));
+	if (params.Mode == "denounce") then
+		-- The price varies with the target's influence ratio, so the header carries no fixed number.
+		Controls.CostLabel:SetText(Locale.Lookup("TXT_KEY_AID_CHOICE_DENOUNCE_COST_HINT"));
+	else
+		Controls.CostLabel:SetText(Locale.Lookup("TXT_KEY_AID_CHOICE_COST", params.Cost));
+	end
 
 	if (bCivMode) then
+		local iPoints = 0;
+		if (params.Mode == "denounce") then
+			iPoints = Players[params.MinorID]:GetEconomicAidPoints(iActivePlayer);
+		end
 		for _, iPlayer in ipairs(tCivs) do
 			local iSelectedPlayer = iPlayer;
 			local sName = Locale.ConvertTextKey(Players[iSelectedPlayer]:GetCivilizationShortDescriptionKey());
+			local sItemName = sName;
+			local iTargetCost = 0;
+			local bUnaffordable = false;
+			if (params.Mode == "denounce") then
+				-- Same DLL query the purchase deducts with, so the shown amount is the charged amount.
+				iTargetCost = Game.GetMinorCivDenounceAidPointCost(iActivePlayer, params.MinorID, iSelectedPlayer);
+				sItemName = Locale.Lookup("TXT_KEY_AID_CHOICE_DENOUNCE_COST_ITEM", sName, iTargetCost);
+				bUnaffordable = (iTargetCost > iPoints);
+				if (bUnaffordable) then
+					sItemName = "[COLOR_WARNING_TEXT]" .. sItemName .. "[ENDCOLOR]";
+				end
+			end
 			local item = g_ItemManager:GetInstance();
-			item.Name:SetText(sName);
-			item.Button:RegisterCallback( Mouse.eLClick, function() OnItemClicked(iSelectedPlayer, sName); end );
+			item.Name:SetText(sItemName);
+			if (bUnaffordable) then
+				item.Button:SetDisabled(true);
+				item.Button:SetToolTipString(Locale.Lookup("TXT_KEY_AID_CHOICE_DENOUNCE_INSUFFICIENT", iTargetCost, iPoints));
+			end
+			item.Button:RegisterCallback( Mouse.eLClick, function() OnItemClicked(iSelectedPlayer, sItemName); end );
 		end
 	else
 		-- Strongest first so the better picks are visible without scrolling

@@ -963,6 +963,7 @@ local function GetAidSpendRow(action, pPlayer, pActivePlayer, iActivePlayer, iPo
 		sTT = Locale.Lookup(action.HelpTag, iCost, iTurns)
 	elseif (sType == "AID_POINT_ACTION_DENOUNCE") then
 		local bAny = false
+		local bAffordable = false
 		local iMinorTeam = pPlayer:GetTeam()
 		for i = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
 			if (i ~= iActivePlayer and Players[i]:IsAlive() and pActivePlayer:IsDenouncedPlayer(i)
@@ -971,10 +972,23 @@ local function GetAidSpendRow(action, pPlayer, pActivePlayer, iActivePlayer, iPo
 				-- Skip targets still on the (target, city-state) cooldown
 				and Game.CanMinorCivDenounceWithAidPoints(iActivePlayer, g_iMinorCivID, i)) then
 				bAny = true
-				break
+				-- The price depends on the target's influence relative to ours: check every candidate.
+				if (iPoints >= Game.GetMinorCivDenounceAidPointCost(iActivePlayer, g_iMinorCivID, i)) then
+					bAffordable = true
+					break
+				end
 			end
 		end
 		bVisible = (bVisible and bAny)
+		bEnabled = bAffordable
+		-- No single price on the row: the actual cost is target-dependent and shown in the picker.
+		sText = Locale.Lookup(action.TextTag)
+		-- The influence loss is era-scaled: keep the action tooltip in sync with the current share.
+		local iLossPercent = 5
+		if Game.GetMinorCivDenounceInfluenceLossPercent ~= nil then
+			iLossPercent = Game.GetMinorCivDenounceInfluenceLossPercent()
+		end
+		sTT = Locale.Lookup(action.HelpTag, iCost, iLossPercent)
 	elseif (sType == "AID_POINT_ACTION_PEACE") then
 		local bAny = false
 		local iMinorTeam = pPlayer:GetTeam()

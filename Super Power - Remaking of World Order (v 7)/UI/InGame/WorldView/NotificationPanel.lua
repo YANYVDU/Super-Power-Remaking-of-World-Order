@@ -228,6 +228,39 @@ g_NameTable[ NotificationTypes.NOTIFICATION_CITY_REVOLT ]						= "Generic";
 g_NameTable[ NotificationTypes.NOTIFICATION_LEAGUE_PROJECT_COMPLETE ]					= "LeagueProjectComplete";
 g_NameTable[ NotificationTypes.NOTIFICATION_LEAGUE_PROJECT_PROGRESS ]					= "LeagueProjectProgress";
 
+-- Super Power V11: city-state alliance threshold ramp
+if NotificationTypes.NOTIFICATION_SP_INDEPENDENCE_WAVE ~= nil then
+	g_NameTable[ NotificationTypes.NOTIFICATION_SP_INDEPENDENCE_WAVE ]				= "IndependenceWave";
+end
+
+-- Super Power V11: city-state denouncement notices. All six types share one panel item;
+-- g_CityStateDenounceIcon picks the SPV11_ICON_ATLAS tile (1-6) for the era tier and role.
+local g_CityStateDenounceIcon = {};
+if NotificationTypes.NOTIFICATION_SP_CITY_STATE_DENOUNCE_EARLY_OTHERS ~= nil then
+	g_NameTable[ NotificationTypes.NOTIFICATION_SP_CITY_STATE_DENOUNCE_EARLY_OTHERS ] = "CityStateDenounce";
+	g_CityStateDenounceIcon[ NotificationTypes.NOTIFICATION_SP_CITY_STATE_DENOUNCE_EARLY_OTHERS ] = 1;
+end
+if NotificationTypes.NOTIFICATION_SP_CITY_STATE_DENOUNCE_EARLY_SELF ~= nil then
+	g_NameTable[ NotificationTypes.NOTIFICATION_SP_CITY_STATE_DENOUNCE_EARLY_SELF ] = "CityStateDenounce";
+	g_CityStateDenounceIcon[ NotificationTypes.NOTIFICATION_SP_CITY_STATE_DENOUNCE_EARLY_SELF ] = 2;
+end
+if NotificationTypes.NOTIFICATION_SP_CITY_STATE_DENOUNCE_MID_OTHERS ~= nil then
+	g_NameTable[ NotificationTypes.NOTIFICATION_SP_CITY_STATE_DENOUNCE_MID_OTHERS ] = "CityStateDenounce";
+	g_CityStateDenounceIcon[ NotificationTypes.NOTIFICATION_SP_CITY_STATE_DENOUNCE_MID_OTHERS ] = 3;
+end
+if NotificationTypes.NOTIFICATION_SP_CITY_STATE_DENOUNCE_MID_SELF ~= nil then
+	g_NameTable[ NotificationTypes.NOTIFICATION_SP_CITY_STATE_DENOUNCE_MID_SELF ] = "CityStateDenounce";
+	g_CityStateDenounceIcon[ NotificationTypes.NOTIFICATION_SP_CITY_STATE_DENOUNCE_MID_SELF ] = 4;
+end
+if NotificationTypes.NOTIFICATION_SP_CITY_STATE_DENOUNCE_LATE_OTHERS ~= nil then
+	g_NameTable[ NotificationTypes.NOTIFICATION_SP_CITY_STATE_DENOUNCE_LATE_OTHERS ] = "CityStateDenounce";
+	g_CityStateDenounceIcon[ NotificationTypes.NOTIFICATION_SP_CITY_STATE_DENOUNCE_LATE_OTHERS ] = 5;
+end
+if NotificationTypes.NOTIFICATION_SP_CITY_STATE_DENOUNCE_LATE_SELF ~= nil then
+	g_NameTable[ NotificationTypes.NOTIFICATION_SP_CITY_STATE_DENOUNCE_LATE_SELF ] = "CityStateDenounce";
+	g_CityStateDenounceIcon[ NotificationTypes.NOTIFICATION_SP_CITY_STATE_DENOUNCE_LATE_SELF ] = 6;
+end
+
 ------------------------------------------------------------------------------------
 ------------------------------------------------------------------------------------
 --- Actual new notification entry point
@@ -467,6 +500,10 @@ function OnNotificationAdded( Id, type, toolTip, strSummary, iGameValue, iExtraG
 			else
 				CivIconHookup( 64, 45, instance.CivIcon, instance.CivIconBG, instance.CivIconShadow, false, true );
 			end
+		elseif type == NotificationTypes.NOTIFICATION_SP_INDEPENDENCE_WAVE then
+			IconHookup( 0, 80, "SPV11_ICON_ATLAS", instance.IndependenceWaveImage );
+		elseif g_CityStateDenounceIcon[ type ] ~= nil then
+			IconHookup( g_CityStateDenounceIcon[ type ], 80, "SPV11_ICON_ATLAS", instance.CityStateDenounceImage );
 		end
        
     end
