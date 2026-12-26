@@ -18175,7 +18175,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]為領袖的宗教獲得「世界認可」：每有2個主要文明的主流宗教為該宗教，盟友+1[ICON_DIPLOMATIC_PRESTIGE]外交威望
-				[NEWLINE][ICON_BULLET]每有5座城市信仰該宗教，盟友每回合對所有已見面城邦+1[ICON_INFLUENCE]影響力
+				[NEWLINE][ICON_BULLET]每有8座城市信仰該宗教，盟友每回合對所有已見面城邦+1[ICON_INFLUENCE]影響力
 				[NEWLINE][ICON_BULLET]盟友每次誕生[ICON_PROPHET]大先知，獲得等同於其對日內瓦影響力×2的[ICON_GOLD]金錢
 				[NEWLINE]
 				[NEWLINE]朋友效果：
@@ -18186,7 +18186,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]為領袖的宗教獲得「世界認可」：每有2個主要文明的主流宗教為該宗教，盟友+1[ICON_DIPLOMATIC_PRESTIGE]外交威望
-				[NEWLINE][ICON_BULLET]每有5座城市信仰該宗教，盟友每回合對所有已見面城邦+1[ICON_INFLUENCE]影響力
+				[NEWLINE][ICON_BULLET]每有8座城市信仰該宗教，盟友每回合對所有已見面城邦+1[ICON_INFLUENCE]影響力
 				[NEWLINE][ICON_BULLET]盟友每次誕生[ICON_PROPHET]大先知，獲得等同於其對日內瓦影響力×2的[ICON_GOLD]金錢
 			</Text>
 		</Row>
@@ -18681,7 +18681,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]每座大型城市（26）使全國+5%[ICON_GOLD]金錢與[ICON_RESEARCH]科研
-				[NEWLINE][ICON_BULLET]每座特大城市（40）使全國+10%[ICON_PRODUCTION]產能
+				[NEWLINE][ICON_BULLET]每座巨型城市（60）使全國+10%[ICON_PRODUCTION]產能
 				[NEWLINE][ICON_BULLET]每座[ICON_CITYBANNER_CITY_LV1]一級城市使城市數帶來的額外[ICON_RESEARCH]科研成本降低1%
 				[NEWLINE]
 				[NEWLINE]朋友效果：
@@ -18692,7 +18692,7 @@
 			<Text>
 				盟友效果：
 				[NEWLINE][ICON_BULLET]每座大型城市（26）使全國+5%[ICON_GOLD]金錢與[ICON_RESEARCH]科研
-				[NEWLINE][ICON_BULLET]每座特大城市（40）使全國+10%[ICON_PRODUCTION]產能
+				[NEWLINE][ICON_BULLET]每座巨型城市（60）使全國+10%[ICON_PRODUCTION]產能
 				[NEWLINE][ICON_BULLET]每座[ICON_CITYBANNER_CITY_LV1]一級城市使城市數帶來的額外[ICON_RESEARCH]科研成本降低1%
 			</Text>
 		</Row>
