@@ -3,18 +3,19 @@
 -- The DLL decides and keeps everything (CvLaborPower), these files only read it and send orders.
 -------------------------------------------------
 include("FLuaVector")
+include("LaborPowerHelp")
 
 LaborPower = {
-	-- Signs, map and lists use the same colors: ivory was chosen automatically, gold is the player's order, red has stopped
+	-- Signs, map and lists use the same colors: ivory was chosen automatically, gold is the player's order, red has stopped, blue is idle or on the way between cities
 	COLORS = {
 		LABOR_POWER = Vector4(0.93, 0.89, 0.77, 1),
 		ORDER = Vector4(0.93, 0.75, 0.33, 1),
 		STOPPED = Vector4(0.87, 0.33, 0.24, 1),
 		LEFT_ALONE = Vector4(0.59, 0.59, 0.55, 1),
-		CONNECTED = Vector4(0.47, 0.78, 0.47, 1),
-		ALONE = Vector4(0.87, 0.59, 0.27, 1),
+		IDLE = Vector4(0.56, 0.82, 0.91, 1),
 	},
 	MAX_PIPS = 4,
+	BEST_ROUTE = -1,
 }
 
 -- Places on the sheet. Icons are there twice: 34 pixels for the map, 28 for lists
@@ -38,7 +39,7 @@ end
 
 function LaborPower.IsOn()
 	local player = LaborPower.GetPlayer()
-	return Game.IsOption("GAMEOPTION_SP_CITY_CREWS") and player ~= nil and player.GetLaborPowerTilesLeftAlone ~= nil
+	return IsLaborPower() and player ~= nil
 end
 
 function LaborPower.Text(key, ...)
@@ -49,11 +50,14 @@ function LaborPower.Red(text)
 	return "[COLOR_WARNING_TEXT]" .. text .. "[ENDCOLOR]"
 end
 
--- All orders are synced. In multiplayer they may count a moment later, so the screens read the state again after LaborPowerChanged
+function LaborPower.Idle(text)
+	return "[COLOR:143:210:232:255]" .. text .. "[ENDCOLOR]"
+end
+
+-- An order runs a moment later, on all machines in the same order. It returns nothing.
+-- GameEvents.LaborPowerChanged comes once for each, also when it was refused
 function LaborPower.Send(name, ...)
-	local result = LaborPower.GetPlayer():SendAndExecuteLuaFunction("CvLuaPlayer::l" .. name, ...)
-	LuaEvents.LaborPowerChanged()
-	return result
+	LaborPower.GetPlayer():SendAndExecuteLuaFunctionPostpone("CvLuaPlayer::l" .. name, ...)
 end
 
 -- Farm, Road, Repair ... The names of the other builds are whole sentences with links
@@ -177,24 +181,82 @@ function LaborPower.GetRoadName(road)
 	return city and LaborPower.Text("ROAD_TO", city:GetName()) or Locale.ConvertTextKey(GameInfo.Routes[road.Route].Description)
 end
 
--- Calls f once after some seconds, however often it was asked for. Nothing runs in between
-function LaborPower.NewTimer(f)
-	local wait = nil
-	local function Update(fDTime)
-		wait = wait - fDTime
-		if wait <= 0 then
-			wait = nil
-			ContextPtr:ClearUpdate()
-			f()
+-- "Town", "XXL"
+local SIZES = { "TOWN", "SMALL", "MEDIUM", "LARGE", "XL", "XXL", "GLOBAL" }
+function LaborPower.GetSizeName(city)
+	return LaborPower.Text("SIZE_" .. (SIZES[city:GetScale()] or "TOWN"))
+end
+
+-- "2 working, 1 idle, 1 on the way here". c: a table of GetLaborPowerCities
+function LaborPower.GetStateText(c)
+	local text = LaborPower.Text("CITY_WORKING", c.Working)
+	local function Add(key, n, Color)
+		if n > 0 then
+			local part = LaborPower.Text(key, n)
+			text = LaborPower.Text("NEXT_JOIN", text, Color and Color(part) or part)
 		end
 	end
+	Add("CITY_IDLE", c.Idle, LaborPower.Idle)
+	Add("CITY_TRAVELLING", c.Travelling)
+	Add("CITY_LOST", c.Missing, LaborPower.Red)
+	Add("CITY_INCOMING", c.Incoming)
+	return text
+end
+
+-- With those that are at other cities, and those that came from there
+function LaborPower.GetNumbersText(c)
+	local text = LaborPower.GetStateText(c)
+	if c.Away > 0 then
+		text = text .. "[NEWLINE]" .. LaborPower.Text("CITY_AWAY", c.Away)
+	end
+	if c.Helpers > 0 then
+		text = text .. "[NEWLINE]" .. LaborPower.Text("CITY_HELPERS", c.Helpers)
+	end
+	return text
+end
+
+-- What the banner and the lists have no room for
+function LaborPower.GetCityTooltip(c)
+	local lines = { LaborPower.Text("CITY_POWER", c.LaborPower, c.Cap), LaborPower.GetNumbersText(c) }
+	if c.Orders > 0 then
+		lines[#lines + 1] = LaborPower.Text("CITY_ORDERS", c.Orders)
+	end
+	if c.Locked then
+		lines[#lines + 1] = "[ICON_LOCKED] " .. LaborPower.Text("LOCK_ON")
+	end
+	if c.Priority then
+		lines[#lines + 1] = LaborPower.Text("PRIORITY_ON")
+	end
+	return table.concat(lines, "[NEWLINE]")
+end
+
+-- GameEvents: the game runs each handler in a Lua thread of its own and drops that thread right afterwards.
+-- Controls and ContextPtr keep the thread in which they were given a function (RegisterCallback, SetUpdate ...),
+-- and use it again when they call or replace the function. With a dropped thread the game crashes.
+-- LuaEvents are no way out, their handlers run in the thread of the caller.
+-- So a handler of GameEvents must not touch a control or call a LuaEvent. It only notes what happened and starts a timer
+
+-- Calls f once after some seconds, however often it was asked for, or not at all after nil. Make timers while the file is loaded, never in a handler:
+-- the update of the context stays registered from then on. Timers of a context run in the order in which they were made
+local g_timers = {}
+function LaborPower.NewTimer(f)
+	local timer = { f = f }
+	g_timers[#g_timers + 1] = timer
+	if #g_timers == 1 then
+		ContextPtr:SetUpdate(function(fDTime)
+			for _, t in ipairs(g_timers) do
+				if t.wait then
+					t.wait = t.wait - fDTime
+					if t.wait <= 0 then
+						t.wait = nil
+						t.f()
+					end
+				end
+			end
+		end)
+	end
 	return function(fSeconds)
-		if wait == nil then
-			wait = fSeconds
-			ContextPtr:SetUpdate(Update)
-		else
-			wait = math.min(wait, fSeconds)
-		end
+		timer.wait = fSeconds and math.min(timer.wait or fSeconds, fSeconds)
 	end
 end
 
@@ -209,4 +271,10 @@ function LaborPower.StopListening()
 		listener[1].Remove(listener[2])
 	end
 	g_listeners = {}
+end
+
+-- After every change of the active player's Labor Power, and after what our screens do that is no order.
+-- LaborPowerSigns.lua, which is always loaded, passes the changes of the core on, once a frame. f gets their number, or nil
+function LaborPower.ListenToChanges(f)
+	LaborPower.Listen(LuaEvents.LaborPowerChanged, f)
 end

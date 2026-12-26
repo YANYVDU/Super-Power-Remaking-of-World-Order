@@ -1,42 +1,110 @@
 -------------------------------------------------
--- Labor Power: the Works view. Click a tile and choose what is built there and by how many laborers, plan roads, sort and cancel
--- the own orders. Opened with the button at the minimap or the key J. The signs on the map are in LaborPowerSigns.lua.
+-- Labor Power: the Build View. The left list shows all cities and roads, or one city with its orders and what it does on its own.
+-- A click on a tile orders work. Two modes: Road plans a road through any number of tiles, Transfer sends Labor Power from city to city.
+-- Opened with the button at the minimap or the key J. The signs on the map are in LaborPowerSigns.lua.
 -------------------------------------------------
 include("InstanceManager")
+include("SupportFunctions")
 include("LaborPowerCommon")
 
 local INTERFACEMODE_LABOR_POWER = GameInfoTypes.INTERFACEMODE_LABOR_POWER
-if not Game.IsOption("GAMEOPTION_SP_CITY_CREWS") or INTERFACEMODE_LABOR_POWER == nil then
+if not IsLaborPower() or INTERFACEMODE_LABOR_POWER == nil then
 	ContextPtr:SetHide(true)
 	return
 end
 
--- Highlight style of the base game without a color of its own
-local STYLE_SELECTED = "EditorHexStyle1"
+-- Highlight styles of the base game without a color of their own: one tile, and a border around many
+local STYLE_SELECTED, STYLE_LAND = "EditorHexStyle1", "GroupBorder"
 
 local REFRESH_DELAY = 0.3
 local CONFIRM_SECONDS = 4
+local ORDER_SECONDS = 3         -- an order that is not back by then is lost
 -- Sizes from LaborPower.xml
-local PANEL_TOP, PANEL_WIDTH, PANEL_HEAD, PANEL_FOOT, SCROLL_BAR_WIDTH = 38, 316, 44, 54, 20
+local PANEL_TOP, PANEL_WIDTH, PANEL_HEAD, PANEL_FOOT, SCROLL_BAR_WIDTH = 38, 316, 40, 54, 20
 local ROW_HEIGHT, LATER_HEIGHT = 50, 30
-local MENU_WIDTH, STRIP_WIDTH = 292, 560
+local ROW_WIDTH = 308
+local MENU_WIDTH, MENU_HEAD, STRIP_WIDTH, STRIP_TOP = 292, 44, 560, 80
 local GAP = 6
 -- The core moves an order by these
 local MOVE_TOP, MOVE_UP, MOVE_DOWN, MOVE_BOTTOM = -2, -1, 1, 2
+local MODE_ROAD, MODE_MOVE = "ROAD", "MOVE"
 
 local g_choices = InstanceManager:new("ChoiceInstance", "ChoiceButton", Controls.ChoiceStack)
 local g_actions = InstanceManager:new("ActionInstance", "ActionButton", Controls.ActionStack)
+local g_cities = InstanceManager:new("CityInstance", "CityButton", Controls.CityStack)
 local g_orders = InstanceManager:new("OrderInstance", "OrderRow", Controls.OrdersStack)
+local g_autos = InstanceManager:new("AutoInstance", "AutoButton", Controls.AutoStack)
+local g_roads = InstanceManager:new("OrderInstance", "OrderRow", Controls.RoadsStack)
 local g_dots = InstanceManager:new("RoadDotInstance", "Anchor", Controls.RoadDots)
+local g_moves = InstanceManager:new("MoveInstance", "Anchor", Controls.MoveSigns)
 
 local g_iScreenWidth, g_iScreenHeight = UIManager:GetScreenSizeVal()
 local g_bOpen = false
+local g_iCity = nil             -- the list shows only this city
 local g_plot = nil              -- the tile of the menu
-local g_iPower = 1              -- how many laborers its next order gets
-local g_road = nil              -- the road that is planned: from, to (both tiles, to only after the second click), preview
-local g_suggestCity = nil       -- city screen asked for a road to this city
+local g_mode = nil
+local g_points, g_preview = {}, nil     -- the road that is planned: tiles that were clicked, and the road through them
+local g_iFrom, g_iTo = nil, nil         -- transfer: the city that gives, and the last one that got something
+local g_why = nil               -- transfer: why the last click did nothing
 local g_bConfirm = false        -- the next click on Cancel all cancels
-local g_bAgain = false
+
+-------------------------------------------------
+-- Clicks. An order runs a moment after the click, in a network game later than alone. Until then the screen stays as it is,
+-- and further clicks wait: they count with the new numbers, in the order of the player, and none is lost
+-------------------------------------------------
+local Refresh
+local g_iOrders = 0             -- on their way
+local g_clicks = {}             -- wait for them
+
+local g_refresh = LaborPower.NewTimer(function()
+	while g_iOrders == 0 and #g_clicks > 0 do
+		table.remove(g_clicks, 1)()
+	end
+	if g_bOpen and g_iOrders == 0 then
+		Refresh()
+	end
+end)
+
+local g_giveUp = LaborPower.NewTimer(function()
+	g_iOrders = 0
+	g_refresh(0)
+end)
+
+local function Send(name, ...)
+	g_iOrders = g_iOrders + 1
+	g_giveUp(ORDER_SECONDS)
+	LaborPower.Send(name, ...)
+end
+
+-- iChanges: how often the core has changed, once for each order. Without it something else has changed
+local function OnChanges(iChanges)
+	g_iOrders = math.max(0, g_iOrders - (iChanges or 0))
+	if g_iOrders == 0 then
+		g_giveUp(nil)
+	end
+	g_refresh(0)
+end
+
+local function Click(f)
+	if g_iOrders == 0 and #g_clicks == 0 then
+		f()
+	else
+		g_clicks[#g_clicks + 1] = f
+	end
+end
+
+-- The same for what can only be clicked while the view is open
+local function ClickInView(f)
+	Click(function()
+		if g_bOpen then
+			f()
+		end
+	end)
+end
+
+local function OnClick(button, f)
+	button:RegisterCallback(Mouse.eLClick, function() ClickInView(f) end)
+end
 
 -- Our panels are plain boxes with a thin line around them. Some have a title
 local function SizePanel(name, iWidth, iHeight, bTitle)
@@ -97,14 +165,62 @@ local function DrawPath(path, GetColor)
 	end
 end
 
+-- What goes from one city to another and arrives together
+local function GetMoves()
+	local groups, list = {}, {}
+	local player = LaborPower.GetPlayer()
+	for _, move in ipairs(player:GetLaborPowerTransfers()) do
+		-- Without From it goes back, or its old city is lost
+		local from, to = move.From and player:GetCityByID(move.From), move.To and player:GetCityByID(move.To)
+		if from and to then
+			local key = table.concat({ move.From, move.To, move.Turns }, ",")
+			if groups[key] == nil then
+				groups[key] = { FromCity = from, ToCity = to, Turns = move.Turns, LaborPower = 0 }
+				list[#list + 1] = groups[key]
+			end
+			groups[key].LaborPower = groups[key].LaborPower + 1
+		end
+	end
+	return list
+end
+
+-- Labor Power on the way from city to city: a line of dots, how much and how long
+local function DrawMoves()
+	g_moves:ResetInstances()
+	if not g_bOpen or g_mode == MODE_ROAD then
+		return
+	end
+	for _, move in ipairs(GetMoves()) do
+		local from, to = move.FromCity, move.ToCity
+		local x1, y1, z1 = GridToWorld(from:GetX(), from:GetY())
+		local x2, y2, z2 = GridToWorld(to:GetX(), to:GetY())
+		local iDots = 2 * Map.PlotDistance(from:GetX(), from:GetY(), to:GetX(), to:GetY())
+		-- Not the long way across a map that begins again
+		if math.abs(from:GetX() - to:GetX()) * 2 < Map.GetGridSize() then
+			for i = 1, iDots - 1 do
+				local f = i / iDots
+				AddDot(x1 + (x2 - x1) * f, y1 + (y2 - y1) * f, z1 + (z2 - z1) * f, "IDLE", false, 1)
+			end
+		end
+		local sign = g_moves:GetInstance()
+		-- Nearer to the city that gets it: the middle belongs to both directions
+		sign.Anchor:SetWorldPositionVal(x1 + (x2 - x1) * 0.6, y1 + (y2 - y1) * 0.6, z1 + (z2 - z1) * 0.6)
+		sign.MoveText:SetText(LaborPower.Text("MOVE_SIGN", move.LaborPower, move.Turns))
+		local iWidth = sign.MoveText:GetSizeX() + 16
+		sign.MoveBox:SetSizeX(iWidth)
+		sign.MoveLine:SetSizeX(iWidth)
+		sign.MoveBox:ReprocessAnchoring()
+	end
+end
+
 -- While a road is planned the map shows only this road
 local function DrawRoads()
 	g_dots:ResetInstances()
 	if not g_bOpen then
 		return
 	end
-	if g_road then
-		local p = g_road.preview
+	if g_mode == MODE_ROAD then
+		local p = g_preview
 		local bUsable = HasLightningWarfare()
 		DrawPath(p and p.Path or {}, function(tile)
 			local bEnemy = p.EnemyPlayer ~= nil and Map.GetPlot(tile.X, tile.Y):GetOwner() == p.EnemyPlayer
@@ -118,39 +234,50 @@ local function DrawRoads()
 end
 
 -------------------------------------------------
--- Header and the player's own orders
+-- Header
 -------------------------------------------------
 local function GetPanelRight()
-	return Controls.OrdersPanel:IsHidden() and 0 or GAP + Controls.OrdersPanel:GetSizeX()
+	return Controls.SidePanel:IsHidden() and 0 or GAP + Controls.SidePanel:GetSizeX()
 end
 
--- In the middle of what the orders leave free
--- The first of the texts that fits between the orders and the edge of the screen, the last one always
+-- In the middle of what the list leaves free
+local function Center(control, iWidth, iTop)
+	local iLeft = GetPanelRight() + GAP
+	control:SetOffsetVal(math.max(iLeft, math.floor((iLeft + g_iScreenWidth - iWidth) / 2)), iTop)
+	control:ReprocessAnchoring()
+end
+
+-- The first text that fits between the list and the edge of the screen, the last one always
 local function SetHeader(...)
-	local iLeft, iWidth = GetPanelRight() + GAP, 0
 	for _, text in ipairs({ ... }) do
 		Controls.HeaderText:SetText(text)
-		SizePanel("Header", Controls.HeaderText:GetSizeX() + 60, 36)
+		SizePanel("Header", Controls.HeaderText:GetSizeX() + 78, 36)
 		Controls.TopBar:CalculateSize()
-		iWidth = Controls.TopBar:GetSizeX()
-		if iLeft + iWidth + GAP <= g_iScreenWidth then
+		if GetPanelRight() + 2 * GAP + Controls.TopBar:GetSizeX() <= g_iScreenWidth then
 			break
 		end
 	end
-	Controls.TopBar:SetOffsetVal(math.max(iLeft, math.floor((iLeft + g_iScreenWidth - iWidth) / 2)), PANEL_TOP)
-	Controls.TopBar:ReprocessAnchoring()
+	Center(Controls.TopBar, Controls.TopBar:GetSizeX(), PANEL_TOP)
 end
 
 local function UpdateHeader()
-	if g_road then
-		SetHeader(LaborPower.Text(g_road.from == nil and "ROAD_START" or g_road.to == nil and "ROAD_END" or "ROAD_READY"))
-		Controls.Header:SetToolTipString("")
-		return
-	end
+	Controls.RoadButtonOn:SetHide(g_mode ~= MODE_ROAD)
+	Controls.MoveButtonOn:SetHide(g_mode ~= MODE_MOVE)
+	Controls.AutomationButton:SetHide(g_mode ~= nil or not Teams[Game.GetActiveTeam()]:IsHasTech(GameInfoTypes.TECH_AUTOMATION_T))
 	local n = LaborPower.GetPlayer():GetLaborPowerTotals()
-	local text = LaborPower.Text("HEADER", n.LaborPower, n.Working, n.Travelling, n.Free)
-	local full = n.Missing > 0 and LaborPower.Text("HEADER_MISSING", text, n.Missing) or text
-	SetHeader(full, text, LaborPower.Text("CITY_HEADER", n.LaborPower))
+	local iComing = n.Travelling + n.OnTheWay
+	local idle = LaborPower.Text("CITY_IDLE", n.Idle)
+	idle = n.Idle > 0 and LaborPower.Idle(idle) or idle
+	local parts = { LaborPower.Text("CITY_WORKING", n.Working), idle }
+	if iComing > 0 then
+		table.insert(parts, 2, LaborPower.Text("CITY_TRAVELLING", iComing))
+	end
+	if n.Missing > 0 then
+		parts[#parts + 1] = LaborPower.Red(LaborPower.Text("CITY_LOST", n.Missing))
+	end
+	local total = LaborPower.Text("CITY_HEADER", n.LaborPower + n.OnTheWay)
+	local full = total .. "   " .. table.concat(parts, "   ")
+	SetHeader(full, total .. "   " .. idle, total)
 	Controls.Header:SetToolTipString(full .. "[NEWLINE]" .. LaborPower.Text("HEADER_TT"))
 end
 
@@ -158,44 +285,58 @@ local function LookAt(x, y)
 	UI.LookAt(Map.GetPlot(x, y), 0)
 end
 
--- Tiles and roads in one list, as the core works on them
-local function GetQueue()
-	local player = LaborPower.GetPlayer()
+-------------------------------------------------
+-- The left list: orders and roads
+-------------------------------------------------
+local function MoveInQueue(item, iStep, iEnd)
+	local iMove = UI.ShiftKeyDown() and iEnd or iStep
+	if item.id >= 0 then
+		Send("LaborPowerMove", 0, 0, item.id, iMove)
+	else
+		Send("LaborPowerMove", item.x, item.y, -1, iMove)
+	end
+end
+
+local function NewTileItem(order)
+	local plot = Map.GetPlot(order.X, order.Y)
+	return {
+		x = order.X, y = order.Y, id = -1, stopped = order.Stopped, working = order.LaborPower, coming = order.Coming,
+		name = LaborPower.GetWorkName(order.Build, plot), turns = LaborPower.GetTurnsText(order.TurnsLeft),
+		SetIcon = function(row) LaborPower.SetBuildIcon(row, order.Build, plot, false) end,
+		Cancel = function() Send("LaborPowerCancel", order.X, order.Y) end,
+	}
+end
+
+local function NewRoadItem(road)
+	local last = road.Path[#road.Path]
+	return {
+		x = last.X, y = last.Y, id = road.ID, later = not road.Urgent, stopped = road.Stopped, working = road.LaborPower, coming = road.Coming,
+		name = LaborPower.GetRoadName(road), turns = LaborPower.Text("TILES", road.TilesLeft),
+		SetIcon = function(row) LaborPower.SetIcon(row.Icon, GameInfo.Routes[road.Route].Type) row.Hammer:SetHide(true) end,
+		Cancel = function() Send("LaborPowerCancelRoad", road.ID) end,
+	}
+end
+
+local function GetOrders(iCity)
 	local queue = {}
-	for _, order in ipairs(player:GetLaborPowerOrders()) do
-		local plot = Map.GetPlot(order.X, order.Y)
-		queue[#queue + 1] = {
-			place = order.Place, x = order.X, y = order.Y, id = -1, stopped = order.Stopped, working = order.LaborPower, coming = order.Coming,
-			name = LaborPower.GetWorkName(order.Build, plot), sub = LaborPower.GetPlace(plot) or "", turns = LaborPower.GetTurnsText(order.TurnsLeft),
-			SetIcon = function(row) LaborPower.SetBuildIcon(row, order.Build, plot, false) end,
-			Cancel = function() LaborPower.Send("LaborPowerCancel", order.X, order.Y) end,
-		}
+	for i, order in ipairs(LaborPower.GetPlayer():GetLaborPowerOrders(iCity)) do
+		queue[i] = NewTileItem(order)
 	end
-	for _, road in ipairs(player:GetLaborPowerRoads()) do
-		local last = road.Path[#road.Path]
-		queue[#queue + 1] = {
-			place = road.Place, x = last.X, y = last.Y, id = road.ID, later = not road.Urgent, stopped = road.Stopped, working = road.LaborPower, coming = road.Coming,
-			name = LaborPower.GetRoadName(road), sub = "", turns = LaborPower.Text("TILES", road.TilesLeft),
-			SetIcon = function(row) LaborPower.SetIcon(row.Icon, GameInfo.Routes[road.Route].Type) row.Hammer:SetHide(true) end,
-			Cancel = function() LaborPower.Send("LaborPowerCancelRoad", road.ID) end,
-		}
-	end
-	table.sort(queue, function(a, b) return a.place < b.place end)
 	return queue
 end
 
-local function Move(item, iStep, iEnd)
-	local iMove = UI.ShiftKeyDown() and iEnd or iStep
-	if item.id >= 0 then
-		LaborPower.Send("LaborPowerMove", -1, -1, item.id, iMove)
-	else
-		LaborPower.Send("LaborPowerMove", item.x, item.y, -1, iMove)
+-- With the orders for single tiles outside of the player's land
+local function GetRoads()
+	local queue = {}
+	for i, road in ipairs(LaborPower.GetPlayer():GetLaborPowerRoads()) do
+		queue[i] = road.ID and NewRoadItem(road) or NewTileItem(road)
 	end
+	return queue
 end
 
-local function AddOrder(queue, i)
+local function AddOrder(manager, queue, i)
 	local item, nextItem = queue[i], queue[i + 1]
-	local row = g_orders:GetInstance()
+	local row = manager:GetInstance()
 	local bFirstLater = item.later and (i == 1 or not queue[i - 1].later)
 	row.Later:SetHide(not bFirstLater)
 	row.OrderRow:SetSizeY(bFirstLater and ROW_HEIGHT + LATER_HEIGHT or ROW_HEIGHT)
@@ -203,87 +344,242 @@ local function AddOrder(queue, i)
 
 	local color = item.stopped and "STOPPED" or item.later and "LABOR_POWER" or "ORDER"
 	local why = item.stopped and LaborPower.Red(Locale.ConvertTextKey(item.stopped))
-	local sub = why or item.sub
 	local bPips = not item.stopped and item.working + item.coming > 0
 	row.OrderPlace:SetText(tostring(i))
 	row.Ring:SetColor(LaborPower.COLORS[color])
 	item.SetIcon(row)
 	row.OrderName:SetText(item.name)
-	row.OrderName:SetOffsetVal(66, sub == "" and 0 or -9)
-	row.OrderSub:SetText(sub)
+	row.OrderName:SetOffsetVal(66, why and -9 or 0)
+	row.OrderSub:SetText(why or "")
 	row.OrderTurns:SetText(item.stopped and LaborPower.Red(LaborPower.Text("STOPPED")) or item.turns)
 	row.OrderTurns:SetOffsetVal(52, (bPips or item.stopped) and -9 or 0)
 	LaborPower.SetPips(row, bPips and item.working or 0, bPips and item.coming or 0, color)
 
-	local lines = { item.name, item.sub ~= "" and item.sub or nil }
-	lines[#lines + 1] = why or item.turns
-	if bPips then
+	local lines = { item.name, why or item.turns }
+	if bPips and item.working > 0 then
 		lines[#lines + 1] = LaborPower.Text("SIGN_WORKING", item.working)
 	end
 	row.OrderButton:SetToolTipString(table.concat(lines, "[NEWLINE]"))
 	row.OrderButton:RegisterCallback(Mouse.eLClick, function() LookAt(item.x, item.y) end)
-	row.OrderUp:RegisterCallback(Mouse.eLClick, function() Move(item, MOVE_UP, MOVE_TOP) end)
-	row.OrderDown:RegisterCallback(Mouse.eLClick, function() Move(item, MOVE_DOWN, MOVE_BOTTOM) end)
-	row.OrderCancel:RegisterCallback(Mouse.eLClick, item.Cancel)
-	-- Only roads cross the line to the idle times
+	OnClick(row.OrderUp, function() MoveInQueue(item, MOVE_UP, MOVE_TOP) end)
+	OnClick(row.OrderDown, function() MoveInQueue(item, MOVE_DOWN, MOVE_BOTTOM) end)
+	OnClick(row.OrderCancel, item.Cancel)
+	-- A road can cross the line to those that are built later
 	Enable(row.OrderUp, i > 1 or item.later == true, 0.2)
-	Enable(row.OrderDown, item.id >= 0 and (not item.later or nextItem ~= nil) or nextItem ~= nil and not nextItem.later, 0.2)
+	Enable(row.OrderDown, nextItem ~= nil or item.id >= 0 and not item.later, 0.2)
 end
 
-local function UpdateOrders()
-	Controls.OrdersPanel:SetHide(g_road ~= nil)
-	local queue = GetQueue()
-	g_orders:ResetInstances()
-	local iList = 0
-	for i, item in ipairs(queue) do
-		AddOrder(queue, i)
-		iList = iList + ROW_HEIGHT + (item.later and (i == 1 or not queue[i - 1].later) and LATER_HEIGHT or 0)
+-- Fills a part of the list, or hides it. Returns the number of rows
+local function ShowPart(bShow, name, manager, queue, none)
+	manager:ResetInstances()
+	for i = 1, bShow and #queue or 0 do
+		AddOrder(manager, queue, i)
 	end
-	Controls.OrdersStack:CalculateSize()
+	Controls[name .. "Stack"]:CalculateSize()
+	Controls[name .. "Title"]:SetHide(not bShow)
+	Controls[name .. "Stack"]:SetHide(not bShow)
+	Controls[none]:SetHide(not bShow or #queue > 0)
+	return bShow and #queue or 0
+end
 
-	local bNone = #queue == 0
-	g_bConfirm = g_bConfirm and not bNone
-	Controls.OrdersCount:SetText(bNone and "" or tostring(#queue))
-	Controls.NoOrders:SetHide(not bNone)
-	Controls.OrdersScroll:SetHide(bNone)
-	Controls.CancelAllButton:SetHide(bNone)
-	Controls.CancelAllButtonText:SetText(LaborPower.Text(g_bConfirm and "CANCEL_ALL_SURE" or "CANCEL_ALL"))
+-------------------------------------------------
+-- The left list: all cities
+-------------------------------------------------
+local ShowMenu, SetMode, ClickCity
+
+local function SelectCity(iCity)
+	g_iCity = iCity
+	g_bConfirm = false
+	Controls.SideScroll:SetScrollValue(0)
+end
+
+local function AddCity(c)
+	local city = LaborPower.GetPlayer():GetCityByID(c.City)
+	local row = g_cities:GetInstance()
+	row.CityFrame:SetHide(g_mode ~= MODE_MOVE or c.City ~= g_iFrom)
+	row.CityStar:SetHide(not c.Priority)
+	row.CityStar:SetColor(LaborPower.COLORS.ORDER)
+	row.CityPower:SetText(LaborPower.Text("CITY_OF", c.LaborPower, c.Cap))
+	-- As much of the name as the numbers leave room for
+	local iLeft = c.Priority and 28 or 10
+	row.CityName:SetOffsetX(iLeft)
+	TruncateString(row.CityName, ROW_WIDTH - iLeft - row.CityPower:GetSizeX() - 20, city:GetName(), c.Locked and " [ICON_LOCKED]" or "")
+	local sub = LaborPower.GetSizeName(city)
+	if c.Orders > 0 then
+		sub = LaborPower.Text("NEXT_JOIN", sub, LaborPower.Text("CITY_ORDERS", c.Orders))
+	end
+	if c.Incoming > 0 then
+		sub = LaborPower.Text("NEXT_JOIN", sub, LaborPower.Text("CITY_PLUS", c.Incoming))
+	end
+	row.CitySub:SetText(sub)
+	local state = LaborPower.Text("CITY_WORKING", c.Working)
+	if c.Idle > 0 then
+		state = LaborPower.Idle(LaborPower.Text("CITY_IDLE", c.Idle))
+	elseif c.Working == 0 and c.Travelling > 0 then
+		state = LaborPower.Text("CITY_TRAVELLING", c.Travelling)
+	elseif c.Working == 0 and c.Missing > 0 then
+		state = LaborPower.Text("CITY_LOST", c.Missing)
+	end
+	row.CityState:SetText(state)
+	row.CityButton:SetToolTipString(city:GetName() .. "[NEWLINE]" .. LaborPower.GetCityTooltip(c))
+	OnClick(row.CityButton, function()
+		if g_mode == MODE_MOVE then
+			ClickCity(c.City)
+		else
+			ShowMenu(nil)
+			SelectCity(c.City)
+			LookAt(city:GetX(), city:GetY())
+			Refresh()
+		end
+	end)
+end
+
+-------------------------------------------------
+-- The left list: one city
+-------------------------------------------------
+-- "3 worked tiles, 1 luxury or strategic resource, 9 other tiles", in the order of the work
+local function GetNextText(waiting)
+	local text = nil
+	for _, key in ipairs({ "Repair", "NewLand", "Locked", "Worked", "Resource", "Rest" }) do
+		if waiting[key] > 0 then
+			local part = LaborPower.Text("NEXT_" .. key:upper(), waiting[key])
+			text = text and LaborPower.Text("NEXT_JOIN", text, part) or part
+		end
+	end
+	return text and LaborPower.Text("NEXT", text) or LaborPower.Text("NEXT_NOTHING")
+end
+
+local function SetToggle(name, bOn, key, tip)
+	Controls[name .. "On"]:SetHide(not bOn)
+	Controls[name .. "Text"]:SetText(LaborPower.Text(key))
+	Controls[name]:SetToolTipString(LaborPower.Text(tip))
+end
+
+local function UpdateCity(city, c)
+	Controls.CityHeadPower:SetText(LaborPower.Text("CITY_POWER", c.LaborPower, c.Cap))
+	Controls.CityHeadSize:SetText(LaborPower.GetSizeName(city))
+	Controls.CityHeadState:SetText(LaborPower.GetNumbersText(c))
+	Controls.CityHeadLink:SetText(LaborPower.Text(c.InPool and "CITY_CONNECTED" or "CITY_ALONE"))
+	Controls.CityHeadLink:SetToolTipString(LaborPower.Text(c.InPool and "CITY_CONNECTED_TT" or "CITY_ALONE_TT"))
+	SetToggle("LockButton", c.Locked, c.Locked and "LOCK_ON" or "LOCK_SET", c.Locked and "LOCK_ON_TT" or "LOCK_SET_TT")
+	SetToggle("FirstButton", c.Priority, c.Priority and "PRIORITY_ON" or "PRIORITY_SET", c.Priority and "PRIORITY_ON_TT" or "PRIORITY_SET_TT")
+	Controls.CityButtons:CalculateSize()
+	Controls.SuggestButton:SetHide(c.Connected or LaborPower.GetPlayer():GetLaborPowerRoadSuggestion(c.City) == nil)
+	Controls.CityBox:CalculateSize()
+
+	-- What it does on its own
+	for _, site in ipairs(LaborPower.GetPlayer():GetLaborPowerSites()) do
+		if site.City == c.City and not site.Ordered then
+			local plot = Map.GetPlot(site.X, site.Y)
+			local row = g_autos:GetInstance()
+			local name = LaborPower.GetWorkName(site.Build, plot)
+			local why = site.Stopped and LaborPower.Red(Locale.ConvertTextKey(site.Stopped))
+			local color = why and "STOPPED" or "LABOR_POWER"
+			local bPips = not why and site.LaborPower + site.Coming > 0
+			LaborPower.SetBuildIcon(row, site.Build, plot, false)
+			row.Ring:SetColor(LaborPower.COLORS[color])
+			row.AutoName:SetText(name)
+			row.AutoTurns:SetText(why and LaborPower.Red(LaborPower.Text("STOPPED")) or LaborPower.GetTurnsText(site.TurnsLeft))
+			row.AutoTurns:SetOffsetVal(10, bPips and -8 or 0)
+			LaborPower.SetPips(row, bPips and site.LaborPower or 0, bPips and site.Coming or 0, color)
+			row.AutoButton:SetToolTipString(name .. "[NEWLINE]" .. (why or LaborPower.Text("SIGN_WORKING", site.LaborPower)))
+			row.AutoButton:RegisterCallback(Mouse.eLClick, function() LookAt(site.X, site.Y) end)
+		end
+	end
+	Controls.AutoStack:CalculateSize()
+	Controls.NextText:SetText(GetNextText(c.Waiting))
+end
+
+local function DrawLand(city)
+	Events.ClearHexHighlightStyle(STYLE_LAND)
+	if city == nil or not g_bOpen then
+		return
+	end
+	for i = 0, city:GetNumCityPlots() - 1 do
+		local plot = city:GetCityIndexPlot(i)
+		if plot and plot:GetOwner() == city:GetOwner() and (plot:GetWorkingCity() == nil or plot:GetWorkingCity():GetID() == city:GetID()) then
+			Highlight(plot, LaborPower.COLORS.LABOR_POWER, STYLE_LAND)
+		end
+	end
+end
+
+local function UpdateSide()
+	Controls.SidePanel:SetHide(g_mode == MODE_ROAD)
+	local player = LaborPower.GetPlayer()
+	-- The modes are about all cities
+	local city = g_mode == nil and g_iCity and player:GetCityByID(g_iCity) or nil
+	local bList = city == nil
+	g_cities:ResetInstances()
+	g_autos:ResetInstances()
+	if bList then
+		local list = player:GetLaborPowerCities()
+		for _, c in ipairs(list) do
+			AddCity(c)
+		end
+		Controls.SideCount:SetText(tostring(#list))
+	else
+		UpdateCity(city, player:GetLaborPowerCity(g_iCity))
+	end
+	DrawLand(city)
+	Controls.CityStack:CalculateSize()
+	Controls.SideTitle:SetText(bList and LaborPower.Text("CITIES") or city:GetName())
+	for _, name in ipairs({ "CityBox", "AutoTitle", "AutoStack", "NextText", "BackButton" }) do
+		Controls[name]:SetHide(bList)
+	end
+	Controls.CityStack:SetHide(not bList)
+	Controls.SideCount:SetHide(not bList)
+	local iItems = ShowPart(not bList, "Orders", g_orders, bList and {} or GetOrders(g_iCity), "NoOrders")
+	-- Roads belong to no city
+	iItems = iItems + ShowPart(bList and g_mode == nil, "Roads", g_roads, bList and GetRoads() or {}, "NoRoads")
+	Controls.SideStack:CalculateSize()
+
+	local bCancel = iItems > 0
+	g_bConfirm = g_bConfirm and bCancel
+	Controls.CancelAllButton:SetHide(not bCancel)
+	Controls.CancelAllButtonText:SetText(LaborPower.Text(g_bConfirm and "CANCEL_ALL_SURE" or bList and "CANCEL_ROADS" or "CANCEL_ALL"))
+	Controls.CancelAllButton:SetToolTipString(LaborPower.Text(bList and "CANCEL_ROADS_TT" or "CANCEL_ALL_TT"))
 
 	-- As high as the screen
 	local iHeight = g_iScreenHeight - PANEL_TOP - GAP
-	local iRoom = iHeight - PANEL_HEAD - PANEL_FOOT
+	local iRoom = iHeight - PANEL_HEAD - (bCancel and PANEL_FOOT or GAP)
+	local iList = Controls.SideStack:GetSizeY()
 	local bScroll = iList > iRoom
-	SizePanel("OrdersPanel", PANEL_WIDTH + (bScroll and SCROLL_BAR_WIDTH or 0), iHeight, true)
-	Controls.OrdersCount:ReprocessAnchoring()
+	SizePanel("SidePanel", PANEL_WIDTH + (bScroll and SCROLL_BAR_WIDTH or 0), iHeight, true)
+	Controls.SideCount:ReprocessAnchoring()
+	Controls.BackButton:ReprocessAnchoring()
 	Controls.CancelAllButton:ReprocessAnchoring()
-	Controls.OrdersScroll:SetSizeY(math.min(iList, iRoom))
-	for _, control in ipairs({ Controls.OrdersScrollBar, Controls.OrdersScrollUp, Controls.OrdersScrollDown }) do
+	Controls.SideScroll:SetSizeY(math.min(iList, iRoom))
+	for _, control in ipairs({ Controls.SideScrollBar, Controls.SideScrollUp, Controls.SideScrollDown }) do
 		control:SetHide(not bScroll)
 	end
-	Controls.OrdersScrollBar:SetSizeY(iRoom - 36)
-	Controls.OrdersScroll:CalculateInternalSize()
+	Controls.SideScrollBar:SetSizeY(iRoom - 36)
+	Controls.SideScroll:CalculateInternalSize()
 end
 
+-- In the city: its orders. In the list of cities: the roads, that is what stands above the button
 local function CancelAll()
-	local player = LaborPower.GetPlayer()
-	for _, order in ipairs(player:GetLaborPowerOrders()) do
-		LaborPower.Send("LaborPowerCancel", order.X, order.Y)
-	end
-	for _, road in ipairs(player:GetLaborPowerRoads()) do
-		LaborPower.Send("LaborPowerCancelRoad", road.ID)
+	local queue = g_iCity and GetOrders(g_iCity) or GetRoads()
+	for _, item in ipairs(queue) do
+		item.Cancel()
 	end
 end
 
 -------------------------------------------------
 -- Menu of a tile
 -------------------------------------------------
-local ShowMenu, StartRoad
+local StartRoad
 
 local function SetClick(button, tip, f, fAlpha)
 	button:SetToolTipString(tip or "")
 	Enable(button, f ~= nil, fAlpha)
 	if f then
-		button:RegisterCallback(Mouse.eLClick, f)
+		local plot = g_plot
+		OnClick(button, function()
+			-- Not a second time, and not for another tile
+			if g_plot == plot then
+				f()
+			end
+		end)
 	else
 		button:ClearCallback(Mouse.eLClick)
 	end
@@ -296,31 +592,23 @@ local function AddAction(name, tip, icon, f)
 	SetClick(row.ActionButton, tip, f)
 end
 
--- A build and its turns. With more laborers also what it was with one
-local function AddChoice(plot, iBuild, tip, turns, before, f)
+-- A build and its turns
+local function AddChoice(plot, iBuild, tip, turns, f)
 	local row = g_choices:GetInstance()
 	row.ChoiceName:SetText(LaborPower.GetWorkName(iBuild, plot))
 	LaborPower.SetBuildIcon(row, iBuild, plot, false)
-	row.TurnsBefore:SetText(before or "")
-	row.TurnsBefore:SetHide(before == nil)
-	row.Arrow:SetHide(before == nil)
-	row.Turns:SetText(turns)
-	row.ChoiceTurns:CalculateSize()
-	row.ChoiceTurns:ReprocessAnchoring()
+	row.ChoiceTurns:SetText(turns)
 	SetClick(row.ChoiceButton, tip, f, 0.5)
 	return row
 end
 
--- Something that was possible a moment ago may be refused now
 local function Order(name, ...)
 	local x, y = g_plot:GetX(), g_plot:GetY()
 	ShowMenu(nil)
-	if not LaborPower.Send(name, x, y, ...) then
-		Events.GameplayAlertMessage(Locale.ConvertTextKey("TXT_KEY_LABOR_POWER_WHY_CANNOT_BUILD"))
-	end
+	Send(name, x, y, ...)
 end
 
--- What can be built, the choice of the laborers first and in a frame. What cannot be built now is gray and says why
+-- What can be built, what the city would choose first and in a frame. What cannot be built now is gray and says why
 local function AddBuilds(plot, tile)
 	local possible, blocked, why = {}, {}, nil
 	for _, b in ipairs(tile.Builds) do
@@ -360,76 +648,13 @@ local function AddBuilds(plot, tile)
 		if iNow ~= -1 and GameInfo.Builds[b.Build].ImprovementType then
 			lines[#lines + 1] = LaborPower.Text("REPLACES", Locale.ConvertTextKey(GameInfo.Improvements[iNow].Description))
 		end
-		local iTurns = b.TurnsWith[math.min(g_iPower, #b.TurnsWith)] or b.Turns
-		local before = b.TurnsWith[1] and b.TurnsWith[1] ~= iTurns and tostring(b.TurnsWith[1]) or nil
-		local row = AddChoice(plot, b.Build, table.concat(lines, "[NEWLINE]"), LaborPower.GetTurnsText(iTurns), before, function() Order("LaborPowerBuild", b.Build, g_iPower) end)
+		local row = AddChoice(plot, b.Build, table.concat(lines, "[NEWLINE]"), LaborPower.GetTurnsText(b.Turns), function() Order("LaborPowerBuild", b.Build) end)
 		row.WantedFrame:SetHide(b.Build ~= (tile.Ordered or tile.Wanted))
 	end
 	for _, b in ipairs(blocked) do
-		AddChoice(plot, b.Build, LaborPower.Red(Locale.ConvertTextKey(b.Why)), "", nil, nil).WantedFrame:SetHide(true)
+		AddChoice(plot, b.Build, LaborPower.Red(Locale.ConvertTextKey(b.Why)), "", nil).WantedFrame:SetHide(true)
 	end
 	return nil
-end
-
--- "Berlin: 2 at once, Munich: 1 in 1 turn"
-local function GetPowerText(tile)
-	local groups, list = {}, {}
-	for i = 1, math.min(g_iPower, #tile.Available) do
-		local from = tile.Available[i]
-		local key = from.City .. "," .. from.Turns
-		if groups[key] == nil then
-			groups[key] = { city = from.City, turns = from.Turns, count = 0 }
-			list[#list + 1] = groups[key]
-		end
-		groups[key].count = groups[key].count + 1
-	end
-	local text = nil
-	for _, group in ipairs(list) do
-		local city = LaborPower.GetPlayer():GetCityByID(group.city)
-		if city then
-			local part = LaborPower.Text(group.turns > 0 and "FROM_LATER" or "FROM_NOW", city:GetName(), group.count, group.turns)
-			text = text and LaborPower.Text("NEXT_JOIN", text, part) or part
-		end
-	end
-	return text or LaborPower.Text("POWER_NONE")
-end
-
--- One, two or three laborers for this tile. More are offered only where they save a turn
-local function UpdatePower(plot, tile)
-	local bShow, saves = false, { true }
-	for _, b in ipairs(tile.Builds) do
-		if b.Why == nil and not GameInfo.Builds[b.Build].RouteType then
-			bShow = true
-			for i = 2, 3 do
-				saves[i] = saves[i] or b.TurnsWith[i] ~= nil and b.TurnsWith[i] < b.TurnsWith[i - 1]
-			end
-		end
-	end
-	bShow = bShow and plot:GetOwner() == Game.GetActivePlayer()
-	Controls.PowerRow:SetHide(not bShow)
-	Controls.PowerInfo:SetHide(not bShow)
-	Controls.PowerLine:SetHide(not bShow)
-	if not bShow then
-		g_iPower = 1
-		return
-	end
-	while g_iPower > 1 and not saves[g_iPower] do
-		g_iPower = g_iPower - 1
-	end
-	for i = 1, 3 do
-		local bFew = i > 1 and #tile.Available < i
-		local tip = bFew and LaborPower.Text("POWER_TOO_FEW", #tile.Available) or saves[i] and LaborPower.Text("POWER_TT", i) or LaborPower.Text("POWER_NO_USE")
-		Controls["Power" .. i .. "On"]:SetHide(i ~= g_iPower)
-		SetClick(Controls["Power" .. i], tip, saves[i] and not bFew and function()
-			g_iPower = i
-			-- The order is there already: it changes at once
-			if tile.Ordered then
-				LaborPower.Send("LaborPowerBuild", plot:GetX(), plot:GetY(), tile.Ordered, i)
-			end
-			ShowMenu(plot, true)
-		end or nil)
-	end
-	Controls.PowerInfo:SetText(GetPowerText(tile))
 end
 
 -- The road plan of the player that still has work on a tile
@@ -449,6 +674,18 @@ local function CanRemoveSheep(plot, player)
 		and player:HasTrait(GameInfoTypes.TRAIT_GREAT_ANDEAN_ROAD)
 end
 
+-- No order of Labor Power, so nobody tells when it is done
+local g_sheepPlot, g_iSheepTries = nil, 0
+local g_sheep
+g_sheep = LaborPower.NewTimer(function()
+	g_iSheepTries = g_iSheepTries - 1
+	if g_iSheepTries > 0 and g_sheepPlot:GetResourceType(-1) == GameInfoTypes.RESOURCE_SHEEP then
+		g_sheep(0.1)
+	else
+		LuaEvents.LaborPowerChanged()
+	end
+end)
+
 local function AddActions(plot, tile)
 	local player = LaborPower.GetPlayer()
 	if tile.Ordered then
@@ -458,7 +695,7 @@ local function AddActions(plot, tile)
 	if road then
 		AddAction(LaborPower.Text("ROAD_CANCEL"), LaborPower.Text("ROAD_CANCEL_TT"), "BUILD_REMOVE_ROUTE", function()
 			ShowMenu(nil)
-			LaborPower.Send("LaborPowerCancelRoad", road.ID)
+			Send("LaborPowerCancelRoad", road.ID)
 		end)
 	end
 	if not plot:IsWater() then
@@ -467,8 +704,9 @@ local function AddActions(plot, tile)
 	if CanRemoveSheep(plot, player) then
 		AddAction(LaborPower.Text("REMOVE_SHEEP"), Locale.ConvertTextKey("TXT_KEY_SP_BTNNOTE_REMOVE_SHEEP_ON_THE_HILLS"), "SHEEP", function()
 			ShowMenu(nil)
-			plot:SendAndExecuteLuaFunction("CvLuaPlot::lSetResourceType", -1)
-			LuaEvents.LaborPowerChanged()
+			plot:SendAndExecuteLuaFunctionPostpone("CvLuaPlot::lSetResourceType", -1)
+			g_sheepPlot, g_iSheepTries = plot, 30
+			g_sheep(0)
 		end)
 	end
 	if plot:GetOwner() == player:GetID() and not plot:IsCity() then
@@ -491,9 +729,6 @@ end
 
 function ShowMenu(plot, bStay)
 	local tile = plot and LaborPower.GetPlayer():GetLaborPowerTile(plot:GetX(), plot:GetY())
-	if plot ~= g_plot or not bStay then
-		g_iPower = tile and tile.Ordered and tile.OrderedLaborPower or 1
-	end
 	g_plot = plot
 	Controls.TileMenu:SetHide(plot == nil)
 	Events.ClearHexHighlightStyle(STYLE_SELECTED)
@@ -506,8 +741,10 @@ function ShowMenu(plot, bStay)
 	g_actions:ResetInstances()
 	Controls.TileTitle:SetText(LaborPower.GetPlotName(plot))
 	Controls.TileCity:SetText(not plot:IsCity() and LaborPower.GetPlace(plot) or "")
-	UpdatePower(plot, tile)
 	local info = not plot:IsCity() and AddBuilds(plot, tile) or nil
+	if info == nil and #tile.Available == 0 and not plot:IsCity() then
+		info = LaborPower.Text("ORDER_WAITS")
+	end
 	if tile.LeftAlone then
 		info = LaborPower.Text("LEFT_ALONE") .. (info and "[NEWLINE]" .. info or "")
 	end
@@ -520,7 +757,7 @@ function ShowMenu(plot, bStay)
 		stack:CalculateSize()
 		stack:ReprocessAnchoring()
 	end
-	local iHeight = Controls.TileStack:GetSizeY() + PANEL_HEAD + 8
+	local iHeight = Controls.TileStack:GetSizeY() + MENU_HEAD + 8
 	SizePanel("TileMenu", MENU_WIDTH, iHeight, true)
 	Controls.TileCity:ReprocessAnchoring()
 	if not bStay then
@@ -530,115 +767,246 @@ function ShowMenu(plot, bStay)
 end
 
 -------------------------------------------------
--- Roads: click the start, the route follows the mouse, click the end
+-- Modes. Their strip says what the next click does. One text is there for a reason, so that it never covers another
 -------------------------------------------------
-local function GetPreviewText(p)
+local function ShowStrip(text, info, warning)
+	Controls.Strip:SetHide(false)
+	Controls.RoadButtons:SetHide(g_mode ~= MODE_ROAD)
+	Controls.MoveButtons:SetHide(g_mode ~= MODE_MOVE)
+	Controls.StripText:SetText(text)
+	Controls.StripInfo:SetText(info)
+	Controls.StripInfo:SetHide(info == "")
+	Controls.StripWarning:SetText(warning)
+	Controls.StripWarning:SetHide(warning == "")
+	Controls.StripTexts:CalculateSize()
+	SizePanel("Strip", STRIP_WIDTH, Controls.StripTexts:GetSizeY() + 68)
+	Controls.StripTexts:ReprocessAnchoring()
+	Controls.RoadButtons:ReprocessAnchoring()
+	Controls.MoveButtons:ReprocessAnchoring()
+	Center(Controls.Strip, STRIP_WIDTH, STRIP_TOP)
+end
+
+-------------------------------------------------
+-- Roads: click the start and any number of tiles, the route follows the mouse
+-------------------------------------------------
+local function GetRoadTexts(p)
 	if p == nil then
-		return "", "", ""
+		return LaborPower.Text(#g_points == 0 and "ROAD_START" or "ROAD_END"), "", ""
 	elseif p.Why then
-		return LaborPower.Red(Locale.ConvertTextKey(p.Why)), "", ""
+		return LaborPower.Text("ROAD_END"), "", LaborPower.Red(Locale.ConvertTextKey(p.Why))
 	end
 	-- No turns when too little Labor Power can reach the road
-	local text = p.Turns >= 0 and LaborPower.Text("ROAD_COST", p.Tiles, p.Turns, p.Upkeep) or LaborPower.Text("ROAD_COST_NO_LABOR_POWER", p.Tiles, p.Upkeep)
-	local land, warning = {}, ""
+	-- The turns do not take into account how much Labor Power your units allow in enemy land
+	local bEnough = p.Turns >= 0 and (p.EnemyPlayer == nil or p.EnemyLandCap >= p.EnemyNeed)
+	local text = bEnough and LaborPower.Text("ROAD_COST", p.Tiles, p.Turns, p.Upkeep) or LaborPower.Text("ROAD_COST_NO_LABOR_POWER", p.Tiles, p.Upkeep)
+	local info, warning = {}, ""
 	if p.Neutral > 0 then
-		land[#land + 1] = LaborPower.Text("ROAD_NEUTRAL", p.Neutral, GameDefines.LABOR_POWER_ON_NEUTRAL_TILE)
+		info[#info + 1] = LaborPower.Text("ROAD_NEUTRAL", p.Neutral, p.NeutralNeed)
 	end
 	if p.EnemyPlayer then
-		local iPerUnit = GameDefines.LABOR_POWER_PER_UNIT_IN_ENEMY_LAND
-		land[#land + 1] = LaborPower.Text("ROAD_ENEMY", GameDefines.LABOR_POWER_ON_ENEMY_ROAD, p.EnemyLandCap, math.floor(p.EnemyLandCap / iPerUnit), iPerUnit)
+		local iUnits = p.EnemyLandPerUnit > 0 and math.floor(p.EnemyLandCap / p.EnemyLandPerUnit) or 0
+		info[#info + 1] = LaborPower.Text("ROAD_ENEMY", p.EnemyNeed, p.EnemyLandCap, iUnits, p.EnemyLandPerUnit)
 		if not HasLightningWarfare() then
 			warning = LaborPower.Red(LaborPower.Text("ROAD_NO_LIGHTNING"))
 		end
 	end
-	return text, table.concat(land, "[NEWLINE]"), warning
+	info[#info + 1] = LaborPower.Text(#g_points > 1 and "ROAD_MORE" or "ROAD_END")
+	return text, table.concat(info, "[NEWLINE]"), warning
+end
+
+-- x1, y1, x2, y2 ...
+local function GetCoordinates(points)
+	local t = {}
+	for _, plot in ipairs(points) do
+		t[#t + 1] = plot:GetX()
+		t[#t + 1] = plot:GetY()
+	end
+	return unpack(t)
+end
+
+local function PreviewRoad(plotMouse)
+	local points = {}
+	for i, plot in ipairs(g_points) do
+		points[i] = plot
+	end
+	if plotMouse and plotMouse ~= points[#points] then
+		points[#points + 1] = plotMouse
+	end
+	g_preview = #points > 1 and LaborPower.GetPlayer():GetLaborPowerRoadPreview(LaborPower.BEST_ROUTE, GetCoordinates(points)) or nil
 end
 
 local function UpdateRoad()
-	Controls.RoadStrip:SetHide(g_road == nil)
 	Events.ClearHexHighlightStyle(STYLE_SELECTED)
+	for _, plot in ipairs(g_points) do
+		Highlight(plot, LaborPower.COLORS.ORDER, STYLE_SELECTED)
+	end
 	DrawRoads()
-	Controls.RoadButton:SetHide(g_road ~= nil)
-	Controls.CloseButton:SetHide(g_road ~= nil)
-	Controls.AutomationButton:SetHide(g_road ~= nil or not Teams[Game.GetActiveTeam()]:IsHasTech(GameInfoTypes.TECH_AUTOMATION_T))
-	if g_road == nil then
-		return
-	end
-	if g_road.from then
-		Highlight(g_road.from, LaborPower.COLORS.ORDER, STYLE_SELECTED)
-	end
-	local p = g_road.preview
-	local text, land, warning = GetPreviewText(p)
-	Controls.RoadText:SetText(text ~= "" and text or LaborPower.Text(g_road.from and "ROAD_END" or "ROAD_START"))
-	Controls.RoadLand:SetText(land)
-	Controls.RoadLand:SetHide(land == "")
-	Controls.RoadWarning:SetText(warning)
-	Controls.RoadWarning:SetHide(warning == "")
-	local bReady = g_road.to ~= nil and p ~= nil and p.Why == nil
+	ShowStrip(GetRoadTexts(g_preview))
+	-- Every tile that was clicked can be reached, only the one under the mouse may not
+	local bReady = #g_points > 1
 	Enable(Controls.RoadBuild, bReady)
 	Enable(Controls.RoadLater, bReady)
-	Controls.RoadTextStack:CalculateSize()
-	SizePanel("RoadStrip", STRIP_WIDTH, Controls.RoadTextStack:GetSizeY() + 72)
-	Controls.RoadTextStack:ReprocessAnchoring()
-	Controls.RoadButtons:ReprocessAnchoring()
+	Enable(Controls.RoadUndo, #g_points > 0)
 end
 
-local function SetRoad(road)
-	g_road = road
-	UpdateOrders()
+local function ClickRoad(plot)
+	if plot == g_points[#g_points] or plot:IsWater() then
+		return
+	end
+	g_points[#g_points + 1] = plot
+	PreviewRoad()
+	-- A tile that no road can reach is not kept
+	if g_preview and g_preview.Why then
+		local why = g_preview.Why
+		g_points[#g_points] = nil
+		PreviewRoad()
+		UpdateRoad()
+		Controls.StripWarning:SetText(LaborPower.Red(Locale.ConvertTextKey(why)))
+		return
+	end
 	UpdateRoad()
-	UpdateHeader()
 end
 
-local function PreviewTo(plot)
-	g_road.preview = plot and plot ~= g_road.from
-		and LaborPower.GetPlayer():GetLaborPowerRoadPreview(g_road.from:GetX(), g_road.from:GetY(), plot:GetX(), plot:GetY(), -1) or nil
-end
-
-function StartRoad(plot)
-	ShowMenu(nil)
-	SetRoad({ from = plot })
+local function UndoPoint()
+	g_points[#g_points] = nil
+	PreviewRoad()
+	UpdateRoad()
 end
 
 local function BuildRoad(bUrgent)
-	local from, to = g_road.from, g_road.to
-	SetRoad(nil)
-	if LaborPower.Send("LaborPowerPlanRoad", from:GetX(), from:GetY(), to:GetX(), to:GetY(), -1, bUrgent) == -1 then
-		Events.GameplayAlertMessage(Locale.ConvertTextKey("TXT_KEY_LABOR_POWER_WHY_NO_PATH"))
+	if #g_points < 2 then
+		return
 	end
+	Send("LaborPowerPlanRoad", LaborPower.BEST_ROUTE, bUrgent, GetCoordinates(g_points))
+	-- The plan stays on the map until the road is there. Then the road is in the list
+	table.insert(g_clicks, 1, function()
+		if g_bOpen then
+			SelectCity(nil)
+			SetMode(nil)
+		end
+	end)
 end
 
 -------------------------------------------------
--- Mouse on the map, forwarded by WorldView.lua while in our interface mode
+-- Transfer: click the city that gives, then the one that gets. Every further click sends one more
+-------------------------------------------------
+-- The last transfer can be taken back until the turn ends
+local function GetUndo()
+	local list = LaborPower.GetPlayer():GetLaborPowerTransfers()
+	local move = list[#list]
+	return move ~= nil and move.CanUndo, move and move.UndoWhy and LaborPower.Red(Locale.ConvertTextKey(move.UndoWhy)) or LaborPower.Text("MOVE_UNDO_TT")
+end
+
+local function UpdateMove()
+	local player = LaborPower.GetPlayer()
+	local from, to = g_iFrom and player:GetCityByID(g_iFrom), g_iTo and player:GetCityByID(g_iTo)
+	local text, info = LaborPower.Text("MOVE_FROM"), ""
+	if from then
+		local check = player:GetLaborPowerTransferCheck(g_iFrom, to and g_iTo or -1)
+		text = to and not check.Why and LaborPower.Text("MOVE_MORE", from:GetName(), to:GetName()) or LaborPower.Text("MOVE_TO", from:GetName())
+		info = LaborPower.Text("MOVE_CAN_GIVE", from:GetName(), check.CanGive or 0)
+		if to then
+			info = info .. "   " .. LaborPower.Text("MOVE_ROOM", to:GetName(), check.Room or 0)
+		end
+	end
+	ShowStrip(text, info, g_why and LaborPower.Red(g_why) or "")
+	local bUndo, tip = GetUndo()
+	Enable(Controls.MoveUndo, bUndo)
+	Controls.MoveUndo:SetToolTipString(tip)
+	Events.ClearHexHighlightStyle(STYLE_SELECTED)
+	if from then
+		Highlight(from:Plot(), LaborPower.COLORS.ORDER, STYLE_SELECTED)
+	end
+end
+
+-- "Berlin: This city keeps at least 1 Labor Power."
+local function GetWhyNotMove(iFrom, iTo)
+	local player = LaborPower.GetPlayer()
+	local why = player:GetLaborPowerTransferCheck(iFrom, iTo).Why
+	local city = player:GetCityByID(iFrom)
+	if iTo ~= -1 and why and not player:GetLaborPowerTransferCheck(iFrom, -1).Why then
+		city = player:GetCityByID(iTo)
+	end
+	return why and LaborPower.Text("NAME_WHY", city:GetName(), Locale.ConvertTextKey(why))
+end
+
+function ClickCity(iCity)
+	g_why = nil
+	if g_iFrom == nil then
+		g_why = GetWhyNotMove(iCity, -1)
+		if g_why == nil then
+			g_iFrom = iCity
+		end
+	elseif g_iFrom == iCity then
+		g_iFrom, g_iTo = nil, nil
+	else
+		g_why = GetWhyNotMove(g_iFrom, iCity)
+		if g_why == nil then
+			g_iTo = iCity
+			Send("LaborPowerTransfer", g_iFrom, iCity)
+			return
+		end
+	end
+	Refresh()
+end
+
+-------------------------------------------------
+-- One mode, or none
+-------------------------------------------------
+function SetMode(mode)
+	ShowMenu(nil)
+	g_mode = mode
+	g_points, g_preview = {}, nil
+	g_iFrom, g_iTo, g_why = nil, nil, nil
+	Controls.Strip:SetHide(true)
+	Refresh()
+end
+
+function StartRoad(plot)
+	SetMode(MODE_ROAD)
+	g_points = { plot }
+	UpdateRoad()
+end
+
+-------------------------------------------------
+-- Mouse on the map, forwarded by WorldView.lua while in our interface mode, and by the banners of cities
 -------------------------------------------------
 local function GetPlotUnderMouse()
 	local plot = Map.GetPlot(UI.GetMouseOverHex())
 	return plot and plot:IsRevealed(Game.GetActiveTeam(), false) and plot or nil
 end
 
-local function OnClick()
-	local plot = GetPlotUnderMouse()
+local function OnClickPlot(plot)
 	if not g_bOpen or plot == nil then
 		return
 	end
-	if g_road == nil then
-		ShowMenu(plot)
-	elseif g_road.from == nil then
-		if not plot:IsWater() then
-			SetRoad({ from = plot })
+	local city = plot:GetPlotCity()
+	local bOwnCity = city ~= nil and city:GetOwner() == Game.GetActivePlayer()
+	if g_mode == MODE_ROAD then
+		ClickRoad(plot)
+	elseif g_mode == MODE_MOVE then
+		if bOwnCity then
+			ClickCity(city:GetID())
+		else
+			g_why = LaborPower.Text("MOVE_NO_CITY")
+			UpdateMove()
 		end
-	elseif plot ~= g_road.from then
-		-- Another click moves the end
-		PreviewTo(plot)
-		g_road.to = plot
-		UpdateHeader()
-		UpdateRoad()
+	else
+		-- The list follows the click: the city of the tile, or all cities
+		local tile = LaborPower.GetPlayer():GetLaborPowerTile(plot:GetX(), plot:GetY())
+		local iCity = bOwnCity and city:GetID() or plot:GetOwner() == Game.GetActivePlayer() and tile and tile.City or nil
+		if iCity ~= g_iCity then
+			SelectCity(iCity)
+			UpdateSide()
+		end
+		ShowMenu(not bOwnCity and plot or nil)
 	end
 end
 
 local function OnMouseOverHex()
-	if g_bOpen and g_road and g_road.from and g_road.to == nil then
-		PreviewTo(GetPlotUnderMouse())
+	if g_bOpen and g_mode == MODE_ROAD and #g_points > 0 and g_iOrders == 0 then
+		local plot = GetPlotUnderMouse()
+		PreviewRoad(plot and not plot:IsWater() and plot or nil)
 		UpdateRoad()
 	end
 end
@@ -646,24 +1014,31 @@ end
 -------------------------------------------------
 -- Open and close
 -------------------------------------------------
-local function Refresh()
-	UpdateOrders()
-	UpdateRoad()
+function Refresh()
+	UpdateSide()
 	UpdateHeader()
-	if g_plot then
+	DrawRoads()
+	DrawMoves()
+	if g_mode == MODE_ROAD then
+		PreviewRoad()
+		UpdateRoad()
+	elseif g_mode == MODE_MOVE then
+		UpdateMove()
+	elseif g_plot then
 		ShowMenu(g_plot, true)
 	end
 end
 
+-- The camera and what is selected stay as they are
 local function Open()
 	if not g_bOpen then
 		g_bOpen = true
 		g_bConfirm = false
-		UI.ClearSelectionList()
 		UI.SetInterfaceMode(INTERFACEMODE_LABOR_POWER)
 		LuaEvents.LaborPowerView(true)
 		Controls.Works:SetHide(false)
-		Refresh()
+		SelectCity(nil)
+		SetMode(nil)
 	end
 end
 
@@ -672,9 +1047,11 @@ local function Close()
 		return
 	end
 	g_bOpen = false
-	g_road = nil
+	g_mode, g_points, g_preview = nil, {}, nil
 	ShowMenu(nil)
-	UpdateRoad()
+	DrawLand(nil)
+	DrawRoads()
+	DrawMoves()
 	Controls.Works:SetHide(true)
 	LuaEvents.LaborPowerView(false)
 	if UI.GetInterfaceMode() == INTERFACEMODE_LABOR_POWER then
@@ -682,16 +1059,20 @@ local function Close()
 	end
 end
 
--- Right click and Escape: one step back
+-- Right click and Escape: one step back. In a mode never more than out of the mode
 local function Back()
-	if g_plot then
+	if g_mode == MODE_ROAD and #g_points > 0 then
+		UndoPoint()
+	elseif g_mode == MODE_MOVE and g_iFrom then
+		g_iFrom, g_iTo, g_why = nil, nil, nil
+		Refresh()
+	elseif g_mode then
+		SetMode(nil)
+	elseif g_plot then
 		ShowMenu(nil)
-	elseif g_road and g_road.to then
-		g_road.to = nil
-		UpdateHeader()
-		UpdateRoad()
-	elseif g_road then
-		SetRoad(nil)
+	elseif g_iCity then
+		SelectCity(nil)
+		Refresh()
 	else
 		Close()
 	end
@@ -705,83 +1086,83 @@ local function Toggle()
 	end
 end
 
--- A road to a city that is not connected, asked for in the city screen
+-- A road to a city that is not connected. The player decides
 local function Suggest()
-	local city = LaborPower.GetPlayer():GetCityByID(g_suggestCity)
-	g_suggestCity = nil
-	local p = city and LaborPower.GetPlayer():GetLaborPowerRoadSuggestion(city:GetID())
+	local p = LaborPower.GetPlayer():GetLaborPowerRoadSuggestion(g_iCity)
 	if p then
-		Open()
-		SetRoad({ from = Map.GetPlot(p.FromX, p.FromY), to = Map.GetPlot(p.ToX, p.ToY), preview = p })
-		LookAt(p.ToX, p.ToY)
+		SetMode(MODE_ROAD)
+		g_points = { Map.GetPlot(p.FromX, p.FromY), Map.GetPlot(p.ToX, p.ToY) }
+		PreviewRoad()
+		UpdateRoad()
 	end
 end
 
-local g_refresh
-g_refresh = LaborPower.NewTimer(function()
-	if g_suggestCity then
-		Suggest()
-	end
-	if g_bOpen then
-		Refresh()
-	end
-	if g_bAgain then
-		g_bAgain = false
-		g_refresh(1)
-	end
-end)
-
 local g_confirm = 0
-Controls.CancelAllButton:RegisterCallback(Mouse.eLClick, function()
+OnClick(Controls.CancelAllButton, function()
 	if g_bConfirm and os.clock() - g_confirm < CONFIRM_SECONDS then
 		g_bConfirm = false
 		CancelAll()
 	else
 		g_bConfirm = true
 		g_confirm = os.clock()
+		UpdateSide()
 	end
-	UpdateOrders()
 end)
-Controls.CloseButton:RegisterCallback(Mouse.eLClick, Close)
-Controls.RoadButton:RegisterCallback(Mouse.eLClick, function() ShowMenu(nil) SetRoad({}) end)
-Controls.AutomationButton:RegisterCallback(Mouse.eLClick, function()
+OnClick(Controls.CloseButton, Close)
+OnClick(Controls.BackButton, function() ShowMenu(nil) SelectCity(nil) Refresh() end)
+OnClick(Controls.LockButton, function()
+	Send("LaborPowerLock", g_iCity, not LaborPower.GetPlayer():GetLaborPowerCity(g_iCity).Locked)
+end)
+OnClick(Controls.FirstButton, function()
+	Send("LaborPowerPriority", g_iCity, not LaborPower.GetPlayer():GetLaborPowerCity(g_iCity).Priority)
+end)
+OnClick(Controls.SuggestButton, Suggest)
+OnClick(Controls.RoadButton, function() SetMode(g_mode ~= MODE_ROAD and MODE_ROAD or nil) end)
+OnClick(Controls.MoveButton, function() SetMode(g_mode ~= MODE_MOVE and MODE_MOVE or nil) end)
+OnClick(Controls.AutomationButton, function()
 	ShowMenu(nil)
 	LuaEvents.LaborPowerAutomation()
 	LuaEvents.LaborPowerChanged()
 end)
-Controls.RoadBuild:RegisterCallback(Mouse.eLClick, function() BuildRoad(true) end)
-Controls.RoadLater:RegisterCallback(Mouse.eLClick, function() BuildRoad(false) end)
-Controls.RoadCancel:RegisterCallback(Mouse.eLClick, function() SetRoad(nil) end)
+OnClick(Controls.RoadBuild, function() BuildRoad(true) end)
+OnClick(Controls.RoadLater, function() BuildRoad(false) end)
+-- The strip shows what the button builds, without the tile under the mouse
+for _, button in ipairs({ Controls.RoadBuild, Controls.RoadLater }) do
+	button:RegisterCallback(Mouse.eMouseEnter, function()
+		PreviewRoad()
+		UpdateRoad()
+	end)
+end
+OnClick(Controls.RoadUndo, UndoPoint)
+OnClick(Controls.RoadCancel, function() SetMode(nil) end)
+OnClick(Controls.MoveUndo, function()
+	g_why = nil
+	Send("LaborPowerUndoTransfer", -1)
+end)
+OnClick(Controls.MoveDone, function() SetMode(nil) end)
 
 ContextPtr:SetInputHandler(function(uiMsg, wParam)
 	if uiMsg == KeyEvents.KeyDown then
 		if wParam == Keys.VK_ESCAPE and g_bOpen then
-			Back()
+			ClickInView(Back)
 			return true
 		elseif wParam == Keys.J and not UI.CtrlKeyDown() and not UI.AltKeyDown() and not UI.ShiftKeyDown() then
-			Toggle()
+			Click(Toggle)
 			return true
 		end
 	end
 	return false
 end)
 
-LaborPower.Listen(LuaEvents.LaborPowerToggle, Toggle)
-LaborPower.Listen(LuaEvents.LaborPowerClick, OnClick)
-LaborPower.Listen(LuaEvents.LaborPowerBack, function() if g_bOpen then Back() end end)
+LaborPower.Listen(LuaEvents.LaborPowerToggle, function() Click(Toggle) end)
+LaborPower.Listen(LuaEvents.LaborPowerClick, function()
+	local plot = GetPlotUnderMouse()
+	ClickInView(function() OnClickPlot(plot) end)
+end)
+LaborPower.Listen(LuaEvents.LaborPowerClickBanner, function(x, y) ClickInView(function() OnClickPlot(Map.GetPlot(x, y)) end) end)
+LaborPower.Listen(LuaEvents.LaborPowerBack, function() ClickInView(Back) end)
 LaborPower.Listen(Events.SerialEventMouseOverHex, OnMouseOverHex)
-LaborPower.Listen(LuaEvents.LaborPowerSuggestRoad, function(iCity)
-	-- After the city screen has closed
-	g_suggestCity = iCity
-	Events.SerialEventExitCityScreen()
-	g_refresh(REFRESH_DELAY)
-end)
-LaborPower.Listen(LuaEvents.LaborPowerChanged, function()
-	g_bAgain = Game.IsNetworkMultiPlayer()
-	if g_bOpen then
-		g_refresh(0)
-	end
-end)
+LaborPower.ListenToChanges(OnChanges)
 for _, name in ipairs({ "ActivePlayerTurnStart", "SerialEventImprovementCreated", "SerialEventCityCaptured", "SerialEventCityDestroyed", "WarStateChanged" }) do
 	LaborPower.Listen(Events[name], function()
 		if g_bOpen then

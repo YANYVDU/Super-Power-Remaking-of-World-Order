@@ -6,6 +6,7 @@
 -------------------------------------------------
 
 include("InstanceManager")
+include("LaborPowerHelp")
 
 local pairs = pairs
 
@@ -259,9 +260,9 @@ Controls.MapOptionsButton:RegisterCallback(Mouse.eLClick, function()
 end)
 
 --==========================================================
--- Labor Power: the Works view
+-- Labor Power: the Build View
 --==========================================================
-Controls.LaborPowerButton:SetHide(not Game.IsOption("GAMEOPTION_SP_CITY_CREWS"))
+Controls.LaborPowerButton:SetHide(not IsLaborPower())
 Controls.LaborPowerButton:RegisterCallback(Mouse.eLClick, function()
 	LuaEvents.LaborPowerToggle()
 end)
