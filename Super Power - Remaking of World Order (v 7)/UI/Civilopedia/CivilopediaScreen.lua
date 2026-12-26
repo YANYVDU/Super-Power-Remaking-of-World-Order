@@ -2434,8 +2434,9 @@ CivilopediaCategory[CategoryTech].SelectArticle = function( techID, shouldAddToL
 		-- update the game info
 		if (thisTech.Help) then
 			local techHelp = Locale.ConvertTextKey( GetLaborPowerHelpKey( thisTech.Help ) );
-			if thisTech.AllowsLaborPowerAtSea and IsLaborPower() then
-				techHelp = techHelp .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_TECH_HELP_LABOR_POWER_AT_SEA" );
+			local bonuses = GetLaborPowerBonusLines( thisTech.Type );
+			if #bonuses > 0 then
+				techHelp = techHelp .. "[NEWLINE][NEWLINE]" .. table.concat( bonuses, "[NEWLINE]" );
 			end
 			UpdateTextBlock( techHelp, Controls.GameInfoLabel, Controls.GameInfoInnerFrame, Controls.GameInfoFrame );
 		end
@@ -3034,11 +3035,11 @@ CivilopediaCategory[CategoryUnits].SelectArticle = function( unitID, shouldAddTo
 
 		-- update the game info
 		if thisUnit.Help then
-			local helpText = Locale.ConvertTextKey( thisUnit.Help )
+			local helpText = Locale.ConvertTextKey( GetLaborPowerHelpKey( thisUnit.Help ) )
 			for row in GameInfo.Unit_FreePromotions{ UnitType = thisUnit.Type } do
 				local promo = GameInfo.UnitPromotions[ row.PromotionType ]
 				if promo and promo.PediaType ~= "PEDIA_UNIT_CATEGORY" and promo.Help and promo.Help ~= "" then
-					local promoHelp = Locale.ConvertTextKey( promo.Help )
+					local promoHelp = Locale.ConvertTextKey( GetLaborPowerHelpKey( promo.Help ) )
 					if string.match(promoHelp, "^%s*%[ICON_BULLET%]") then
 						helpText = helpText .. "[NEWLINE]" .. promoHelp
 					else
@@ -3051,7 +3052,7 @@ CivilopediaCategory[CategoryUnits].SelectArticle = function( unitID, shouldAddTo
 				
 		-- update the strategy info
 		if thisUnit.Strategy then
-			UpdateTextBlock( Locale.ConvertTextKey( thisUnit.Strategy ), Controls.StrategyLabel, Controls.StrategyInnerFrame, Controls.StrategyFrame );
+			UpdateTextBlock( Locale.ConvertTextKey( GetLaborPowerHelpKey( thisUnit.Strategy ) ), Controls.StrategyLabel, Controls.StrategyInnerFrame, Controls.StrategyFrame );
 		end
 		
 		-- update the historical info
@@ -3340,7 +3341,7 @@ CivilopediaCategory[CategoryPromotions].SelectArticle = function( promotionID, s
 			
 		-- update the game info
 		if thisPromotion.Help then
-			local helpText = Locale.ConvertTextKey( thisPromotion.Help )
+			local helpText = Locale.ConvertTextKey( GetLaborPowerHelpKey( thisPromotion.Help ) )
 			-- MOD - acquisition methods (buildings that grant this promotion)
 			local acquireBuildings = {}
 			for building in GameInfo.Buildings() do
@@ -4030,7 +4031,7 @@ function SelectBuildingOrWonderArticle( buildingID )
 		if thisBuilding.Help then
 			-- Don't add text if it's the same as the strategy text
 			if (thisBuilding.Help ~= thisBuilding.Strategy) then
-				UpdateTextBlock( Locale.ConvertTextKey( GetLaborPowerHelpKey( thisBuilding.Help ) ), Controls.GameInfoLabel, Controls.GameInfoInnerFrame, Controls.GameInfoFrame );
+				UpdateTextBlock( GetHelpWithLaborPower( thisBuilding ), Controls.GameInfoLabel, Controls.GameInfoInnerFrame, Controls.GameInfoFrame );
 			end
 		end
 				
@@ -4415,7 +4416,7 @@ CivilopediaCategory[CategoryPolicies].SelectArticle = function( policyID, should
 
 		-- update the game info
 		if thisPolicy.Help then
-			UpdateTextBlock( Locale.ConvertTextKey( GetLaborPowerHelpKey( thisPolicy.Help ) ), Controls.GameInfoLabel, Controls.GameInfoInnerFrame, Controls.GameInfoFrame );
+			UpdateTextBlock( GetHelpWithLaborPower( thisPolicy ), Controls.GameInfoLabel, Controls.GameInfoInnerFrame, Controls.GameInfoFrame );
 		end
 				
 		-- update the strategy info
@@ -4882,7 +4883,7 @@ CivilopediaCategory[CategoryCivilizations].SelectArticle = function( rawCivID, s
 				local leaderTrait = GameInfo.Leader_Traits(condition)();
 				if leaderTrait then
 					local trait = leaderTrait.TraitType;
-					local traitString = Locale.ConvertTextKey( GameInfo.Traits[trait].ShortDescription ).."[NEWLINE][NEWLINE]"..Locale.ConvertTextKey( GameInfo.Traits[trait].Description );
+					local traitString = Locale.ConvertTextKey( GameInfo.Traits[trait].ShortDescription ).."[NEWLINE][NEWLINE]"..AddLaborPowerBonuses( Locale.ConvertTextKey( GameInfo.Traits[trait].Description ), trait );
 					UpdateTextBlock( traitString, Controls.GameInfoLabel, Controls.GameInfoInnerFrame, Controls.GameInfoFrame );
 				end
 				
@@ -5434,7 +5435,7 @@ CivilopediaCategory[CategoryTerrain].SelectArticle = function( rawTerrainID, sho
 
 				-- generic text
 				if (thisTerrain.Civilopedia) then
-					UpdateTextBlock( Locale.ConvertTextKey( thisTerrain.Civilopedia ), Controls.GameInfoLabel, Controls.GameInfoInnerFrame, Controls.GameInfoFrame );
+					UpdateTextBlock( Locale.ConvertTextKey( GetLaborPowerHelpKey( thisTerrain.Civilopedia ) ), Controls.GameInfoLabel, Controls.GameInfoInnerFrame, Controls.GameInfoFrame );
 				end
 			
 				-- MOD - update supporting buildings

@@ -3,6 +3,7 @@
 -- units, and no ships turned into land units when a war starts. An older DLL does not have the define, that counts as off.
 local bSmartWarAI = (GameDefines["SP_SMART_WAR_AI"] or 0) > 0
 
+include("LaborPowerHelp")
 local RangedUnitID = GameInfo.UnitPromotions["PROMOTION_ARCHERY_COMBAT"].ID
 local CitySiegeID = GameInfo.UnitPromotions["PROMOTION_CITY_SIEGE"].ID
 local LandAOEUnitID = GameInfo.UnitPromotions["PROMOTION_SPLASH_DAMAGE"].ID
@@ -289,7 +290,7 @@ function PlayerIntoNewEra(playerID, era) -- AI will get bonus when Human Player 
     -- Force AI to build improvemnts on resources since they always forget
     if player:IsHuman() then 
         -- Labor Power improves the land of the AI: no free improvements
-        if not Game.IsOption("GAMEOPTION_SP_CITY_CREWS") then ImproveTiles(false, false) end
+        if not IsLaborPower() then ImproveTiles(false, false) end
         return
     end
     

@@ -387,7 +387,7 @@ local function SetKey( t, key, value )
 end
 
 local function AddPreWrittenHelpTextAndConcat( tips, row, extraHelps ) -- assumes tips is a table
-	local tip = row and row.Help and L( GetLaborPowerHelpKey( row.Help ) ) or ""
+	local tip = row and GetHelpWithLaborPower( row ) or ""
 	if tip ~= "" then
 		if #tips > 2 then
 			insert( tips, "----------------" )
@@ -446,7 +446,10 @@ local activePlayerBeliefs = {}
 local availableBeliefs = {}
 local activePerkTypes = {}
 
-function GetHelpTextForUnit( unitID ) -- isIncludeRequirementsInfo )
+function GetHelpTextForUnit( unitID, _, laborPowerCity ) -- isIncludeRequirementsInfo )
+	if IsLaborPowerUnit( unitID ) then
+		return GetLaborPowerTrainingHelp( laborPowerCity )
+	end
 	local unit = GameInfo.Units[ unitID ]
 	if not unit then
 		return "<Unit undefined in game database>"
@@ -493,7 +496,7 @@ function GetHelpTextForUnit( unitID ) -- isIncludeRequirementsInfo )
 			end
 			-- Collect free promotion Help texts (skip PEDIA_UNIT_CATEGORY)
 			if item.PediaType ~= "PEDIA_UNIT_CATEGORY" and item.Help and item.Help ~= "" then
-				local promoHelp = L(item.Help)
+				local promoHelp = L( GetLaborPowerHelpKey( item.Help ) )
 				if promoHelp ~= "" then
 					-- Don't double-up [ICON_BULLET] prefix
 					if string.match(promoHelp, "^%s*%[ICON_BULLET%]") then
@@ -3404,7 +3407,7 @@ if Game then
 	function GetProductionTooltip( city )
 
 		local isNoob = not OptionsManager.IsNoBasicHelp()
-		local cityProductionName = city:GetProductionNameKey()
+		local cityProductionName = GetCityProductionName( city )
 		local tipText = ""
 		local productionColor
 
