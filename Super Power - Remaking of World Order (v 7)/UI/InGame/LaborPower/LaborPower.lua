@@ -538,7 +538,9 @@ local function GetPreviewText(p)
 	elseif p.Why then
 		return LaborPower.Red(Locale.ConvertTextKey(p.Why)), "", ""
 	end
-	local text, land, warning = LaborPower.Text("ROAD_COST", p.Tiles, p.Turns, p.Upkeep), {}, ""
+	-- No turns when too little Labor Power can reach the road
+	local text = p.Turns >= 0 and LaborPower.Text("ROAD_COST", p.Tiles, p.Turns, p.Upkeep) or LaborPower.Text("ROAD_COST_NO_LABOR_POWER", p.Tiles, p.Upkeep)
+	local land, warning = {}, ""
 	if p.Neutral > 0 then
 		land[#land + 1] = LaborPower.Text("ROAD_NEUTRAL", p.Neutral, GameDefines.LABOR_POWER_ON_NEUTRAL_TILE)
 	end

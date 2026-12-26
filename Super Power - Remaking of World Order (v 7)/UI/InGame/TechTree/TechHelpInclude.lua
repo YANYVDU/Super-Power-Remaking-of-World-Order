@@ -418,6 +418,14 @@ function GetBaseHelpTextForTech( iTechID )
 		numAbilities = numAbilities + 1;
 	end
 
+	if thisTech.AllowsLaborPowerAtSea and IsLaborPower() then
+		if numAbilities > 0 then
+			abilitiesString = abilitiesString .. "[NEWLINE] [ICON_BULLET] ";
+		end
+		abilitiesString = abilitiesString .. Locale.ConvertTextKey( "TXT_KEY_TECH_HELP_LABOR_POWER_AT_SEA" );
+		numAbilities = numAbilities + 1;
+	end
+
 
 	if(numAbilities > 0) then
 		UnlocksString = UnlocksString .. abilitiesString
