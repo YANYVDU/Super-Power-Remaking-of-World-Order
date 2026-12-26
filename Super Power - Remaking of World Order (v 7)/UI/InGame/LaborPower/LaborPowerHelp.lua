@@ -7,6 +7,7 @@ local g_laborPowerHelp = {
 	TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP = true,
 	TXT_KEY_SP_TECH_AUTOMATION_T_HELP = true,
 	TXT_KEY_SP_TECH_AUTOMATION_T_HELP_SHORT = true,
+	TXT_KEY_GOODY_CHOOSE_WORKER = true,
 }
 
 -- The Civilopedia of the main menu has no game

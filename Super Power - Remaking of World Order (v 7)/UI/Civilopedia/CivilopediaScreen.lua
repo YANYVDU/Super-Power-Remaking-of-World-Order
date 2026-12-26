@@ -2158,7 +2158,11 @@ CivilopediaCategory[CategoryGameConcepts].SelectArticle = function( conceptID, s
 			
 			-- update the summary
 			if thisConcept.Summary then
-				UpdateTextBlock( Locale.ConvertTextKey( thisConcept.Summary ), Controls.SummaryLabel, Controls.SummaryInnerFrame, Controls.SummaryFrame );
+				local summary = Locale.ConvertTextKey( thisConcept.Summary );
+				if thisConcept.Topic == "TXT_KEY_TOPIC_WORKERS" and IsLaborPower() then
+					summary = Locale.ConvertTextKey( "TXT_KEY_LABOR_POWER_PEDIA_NOTE" ) .. "[NEWLINE][NEWLINE]" .. summary;
+				end
+				UpdateTextBlock( summary, Controls.SummaryLabel, Controls.SummaryInnerFrame, Controls.SummaryFrame );
 			end
 			
 			-- update the extended article
@@ -2429,7 +2433,11 @@ CivilopediaCategory[CategoryTech].SelectArticle = function( techID, shouldAddToL
 
 		-- update the game info
 		if (thisTech.Help) then
-			UpdateTextBlock( Locale.ConvertTextKey( GetLaborPowerHelpKey( thisTech.Help ) ), Controls.GameInfoLabel, Controls.GameInfoInnerFrame, Controls.GameInfoFrame );
+			local techHelp = Locale.ConvertTextKey( GetLaborPowerHelpKey( thisTech.Help ) );
+			if thisTech.AllowsLaborPowerAtSea and IsLaborPower() then
+				techHelp = techHelp .. "[NEWLINE][NEWLINE]" .. Locale.ConvertTextKey( "TXT_KEY_TECH_HELP_LABOR_POWER_AT_SEA" );
+			end
+			UpdateTextBlock( techHelp, Controls.GameInfoLabel, Controls.GameInfoInnerFrame, Controls.GameInfoFrame );
 		end
 
 		-- update the quote
