@@ -284,7 +284,8 @@ function PlayerIntoNewEra(playerID, era) -- AI will get bonus when Human Player 
     if not player:IsMajorCiv() or handicap < 3 then return end
     -- Force AI to build improvemnts on resources since they always forget
     if player:IsHuman() then 
-        ImproveTiles(false, false)
+        -- Labor Power improves the land of the AI: no free improvements
+        if not Game.IsOption("GAMEOPTION_SP_CITY_CREWS") then ImproveTiles(false, false) end
         return
     end
     

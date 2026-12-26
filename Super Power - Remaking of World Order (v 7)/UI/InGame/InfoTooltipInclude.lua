@@ -7,6 +7,7 @@
 -- TODO: lots !
 -- remove YieldIcons
 --==========================================================
+include( "LaborPowerHelp" )
 
 if not GameInfoCache then
 	local collectgarbage = collectgarbage
@@ -386,7 +387,7 @@ local function SetKey( t, key, value )
 end
 
 local function AddPreWrittenHelpTextAndConcat( tips, row, extraHelps ) -- assumes tips is a table
-	local tip = row and row.Help and L( row.Help ) or ""
+	local tip = row and row.Help and L( GetLaborPowerHelpKey( row.Help ) ) or ""
 	if tip ~= "" then
 		if #tips > 2 then
 			insert( tips, "----------------" )
@@ -1936,6 +1937,9 @@ function GetHelpTextForBuilding( buildingID, bExcludeName, bExcludeHeader, bNoMa
 	for row in GameInfo.Building_FreeUnits( thisBuildingType ) do
 		item = GameInfo.Units[ row.UnitType ]
 		item = item and GetCivUnit( activeCivilizationType, item.Class )
+		if item and item.Class == "UNITCLASS_WORKER" and IsLaborPower() then
+			item = nil
+		end
 		if item and (row.NumUnits or 0) > 0 then
 			insert( tips, L("{1: plural 2?{1} ;}{TXT_KEY_FREE} {2}", row.NumUnits, format( "%s %s", ( item.Special and item.Special == "SPECIALUNIT_PEOPLE" and GreatPeopleIcon( item.Type ) or "" ), UnitColor( L(item.Description) ) ) ) )
 		end

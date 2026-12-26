@@ -190,6 +190,25 @@
 	</Grid>
 	<Image Anchor="R,B" Offset="0,28" Texture="assets\UI\Art\WorldView\citytrimright.dds" Size="141.78" Hidden="0" />
 	<!-- BUILDINGS -->
+	<!-- Labor Power: work in this city, or laborers on the way -->
+	<Instance Name="LaborPowerRowInstance">
+		<Box ID="LaborPowerRow" Size="254,42" Color="0,0,0,0">
+			<Image ID="Ring" Anchor="L,C" Offset="4,0" Size="34,34" Texture="SP_WorksIcons.dds" TextureOffset="42,200">
+				<Image ID="Icon" Anchor="C,C" Size="28,28" Texture="SP_WorksIcons.dds" TextureOffset="1,109"/>
+				<Image ID="Hammer" Anchor="C,C" Offset="5,6" Size="22,22" Texture="SP_WorksIcons.dds" TextureOffset="292,200"/>
+			</Image>
+			<Label ID="LaborPowerRowName" Anchor="L,C" Offset="44,-9" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" TruncateWidth="138"/>
+			<Label ID="LaborPowerRowSub" Anchor="L,C" Offset="44,9" Font="TwCenMT14" FontStyle="Shadow" Color0="168.166.146.255" Color1="0.0.0.200" TruncateWidth="150"/>
+			<Label ID="LaborPowerRowTurns" Anchor="R,C" Offset="8,-9" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow"/>
+			<Stack ID="Pips" Anchor="R,C" Offset="8,10" StackGrowth="Right" Padding="0">
+				<Image ID="Pip1" Size="10,10" Texture="SP_WorksIcons.dds" TextureOffset="156,200"/>
+				<Image ID="Pip2" Size="10,10" Texture="SP_WorksIcons.dds" TextureOffset="156,200"/>
+				<Image ID="Pip3" Size="10,10" Texture="SP_WorksIcons.dds" TextureOffset="156,200"/>
+				<Image ID="Pip4" Size="10,10" Texture="SP_WorksIcons.dds" TextureOffset="156,200"/>
+			</Stack>
+			<Box Anchor="L,B" Offset="4,0" Size="246,1" Color="90.84.64.110"/>
+		</Box>
+	</Instance>
 	<Instance Name="BuildingInstance">
 		<Button NoStateChange="1" Anchor="L,C" Color="White.0" Offset="0,0" Size="254,64" ID="BuildingButton" ToolTip="Placeholder Tooltip">
 			<Label Anchor="R,T" Offset="64,8" TruncateWidth="185" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" String="Building Name" ID="BuildingName" />
@@ -427,6 +446,55 @@
 						<Label Anchor="C,C" String="TXT_KEY_CITYVIEW_FOCUS_RESET_TEXT" Font="TwCenMT16" FontStyle="Shadow" ColorLayer0="Beige" ColorLayer1="Black" TextAnchor="R,C" TextAnchorSide="O,O" />
 					</Button>
 					<Box Anchor="L,B" Color="27.53.64.255" Offset="0,0" Size="254,2" ID="ResetFooter" />
+				</Stack>
+				<!-- Labor Power, only with its game option -->
+				<Button Anchor="L,B" Size="254,27" Offset="2,0" Texture="CivilopediaButtons272x27.dds" ID="LaborPowerHeader" Hidden="1">
+					<Label Anchor="L,C" Offset="12,-2" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ID="LaborPowerHeaderLabel"/>
+				</Button>
+				<Stack Anchor="L,T" StackGrowth="Bottom" Padding="2" ID="LaborPowerBox" Hidden="1">
+					<Box ID="LaborPowerStatus" Size="254,24" Color="0,0,0,0">
+						<Image ID="LaborPowerStatusDot" Anchor="L,C" Offset="8,0" Size="14,14" Texture="SP_WorksIcons.dds" TextureOffset="260,200"/>
+						<Label ID="LaborPowerStatusText" Anchor="L,C" Offset="28,0" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" TruncateWidth="220"/>
+					</Box>
+					<Stack ID="LaborPowerRows" StackGrowth="Bottom" Padding="0"/>
+					<Label ID="LaborPowerNext" Offset="8,2" Font="TwCenMT16" FontStyle="Shadow" Color0="168.166.146.255" Color1="0.0.0.200" WrapWidth="240"/>
+					<Button ID="LaborPowerPriorityButton" Offset="8,2" Size="238,30">
+						<Box Size="238,30" Color="120.102.64.255"/>
+						<Box Anchor="C,C" Size="236,28" Color="20.48.48.255"/>
+						<Box ID="LaborPowerPriorityButtonOn" Anchor="C,C" Size="236,28" Color="120.92.36.255" Hidden="1"/>
+						<ShowOnMouseOver>
+							<Box Anchor="C,C" Size="236,28" Color="70.130.122.90"/>
+						</ShowOnMouseOver>
+						<Image ID="LaborPowerPriorityButtonStar" Anchor="L,C" Offset="14,0" Size="16,16" Texture="SP_WorksIcons.dds" TextureOffset="228,200"/>
+						<Label ID="LaborPowerPriorityButtonText" Anchor="C,C" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" TruncateWidth="174"/>
+					</Button>
+					<Stack ID="LaborPowerSendButtons" Offset="8,2" StackGrowth="Right" Padding="6">
+						<Button ID="LaborPowerSendButton" Size="116,30">
+							<Box Size="116,30" Color="120.102.64.255"/>
+							<Box Anchor="C,C" Size="114,28" Color="20.48.48.255"/>
+							<ShowOnMouseOver>
+								<Box Anchor="C,C" Size="114,28" Color="70.130.122.90"/>
+							</ShowOnMouseOver>
+							<Label ID="LaborPowerSendButtonText" Anchor="C,C" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" TruncateWidth="108" String="TXT_KEY_LABOR_POWER_UI_SEND"/>
+						</Button>
+						<Button ID="LaborPowerAwayButton" Size="116,30">
+							<Box Size="116,30" Color="120.102.64.255"/>
+							<Box Anchor="C,C" Size="114,28" Color="20.48.48.255"/>
+							<ShowOnMouseOver>
+								<Box Anchor="C,C" Size="114,28" Color="70.130.122.90"/>
+							</ShowOnMouseOver>
+							<Label ID="LaborPowerAwayButtonText" Anchor="C,C" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" TruncateWidth="108" String="TXT_KEY_LABOR_POWER_UI_SEND_AWAY"/>
+						</Button>
+					</Stack>
+					<Button ID="LaborPowerSuggestButton" Offset="8,2" Size="238,30" ToolTip="TXT_KEY_LABOR_POWER_UI_SUGGEST_ROAD_TT">
+						<Box Size="238,30" Color="120.102.64.255"/>
+						<Box Anchor="C,C" Size="236,28" Color="20.48.48.255"/>
+						<ShowOnMouseOver>
+							<Box Anchor="C,C" Size="236,28" Color="70.130.122.90"/>
+						</ShowOnMouseOver>
+						<Label ID="LaborPowerSuggestButtonText" Anchor="C,C" Font="TwCenMT16" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" TruncateWidth="230" String="TXT_KEY_LABOR_POWER_UI_SUGGEST_ROAD"/>
+					</Button>
+					<Box Anchor="L,B" Color="27.53.64.255" Offset="0,0" Size="254,2"/>
 				</Stack>
 				<Button Anchor="L,B" Size="254,27" Offset="2,0" Texture="CivilopediaButtons272x27.dds" ID="GPHeader">
 					<Label Anchor="L,C" Offset="12,-2" Font="TwCenMT18" ColorSet="Beige_Black_Alpha" FontStyle="Shadow" ID="GPHeaderLabel" />

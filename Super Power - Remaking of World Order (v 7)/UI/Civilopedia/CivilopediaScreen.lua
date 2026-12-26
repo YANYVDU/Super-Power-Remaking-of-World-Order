@@ -3,6 +3,7 @@
 -------------------------------------------------
 include( "InstanceManager" );
 include( "IconSupport" );
+include( "LaborPowerHelp" );
 
 -- table.sort method for sorting alphabetically.
 function Alphabetically(a, b)
@@ -2428,7 +2429,7 @@ CivilopediaCategory[CategoryTech].SelectArticle = function( techID, shouldAddToL
 
 		-- update the game info
 		if (thisTech.Help) then
-			UpdateTextBlock( Locale.ConvertTextKey( thisTech.Help ), Controls.GameInfoLabel, Controls.GameInfoInnerFrame, Controls.GameInfoFrame );
+			UpdateTextBlock( Locale.ConvertTextKey( GetLaborPowerHelpKey( thisTech.Help ) ), Controls.GameInfoLabel, Controls.GameInfoInnerFrame, Controls.GameInfoFrame );
 		end
 
 		-- update the quote
@@ -4021,7 +4022,7 @@ function SelectBuildingOrWonderArticle( buildingID )
 		if thisBuilding.Help then
 			-- Don't add text if it's the same as the strategy text
 			if (thisBuilding.Help ~= thisBuilding.Strategy) then
-				UpdateTextBlock( Locale.ConvertTextKey( thisBuilding.Help ), Controls.GameInfoLabel, Controls.GameInfoInnerFrame, Controls.GameInfoFrame );
+				UpdateTextBlock( Locale.ConvertTextKey( GetLaborPowerHelpKey( thisBuilding.Help ) ), Controls.GameInfoLabel, Controls.GameInfoInnerFrame, Controls.GameInfoFrame );
 			end
 		end
 				
@@ -4406,7 +4407,7 @@ CivilopediaCategory[CategoryPolicies].SelectArticle = function( policyID, should
 
 		-- update the game info
 		if thisPolicy.Help then
-			UpdateTextBlock( Locale.ConvertTextKey( thisPolicy.Help ), Controls.GameInfoLabel, Controls.GameInfoInnerFrame, Controls.GameInfoFrame );
+			UpdateTextBlock( Locale.ConvertTextKey( GetLaborPowerHelpKey( thisPolicy.Help ) ), Controls.GameInfoLabel, Controls.GameInfoInnerFrame, Controls.GameInfoFrame );
 		end
 				
 		-- update the strategy info

@@ -259,6 +259,14 @@ Controls.MapOptionsButton:RegisterCallback(Mouse.eLClick, function()
 end)
 
 --==========================================================
+-- Labor Power: the Works view
+--==========================================================
+Controls.LaborPowerButton:SetHide(not Game.IsOption("GAMEOPTION_SP_CITY_CREWS"))
+Controls.LaborPowerButton:RegisterCallback(Mouse.eLClick, function()
+	LuaEvents.LaborPowerToggle()
+end)
+
+--==========================================================
 -- Checkbox handlers
 --==========================================================
 local function SetMapOptionCheck(key, isChecked)

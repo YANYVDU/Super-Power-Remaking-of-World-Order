@@ -6,6 +6,7 @@
 include( "IconSupport" );
 include( "InstanceManager" );
 include( "CommonBehaviors" );
+include( "LaborPowerHelp" );
 
 local m_PopupInfo = nil;
 
@@ -323,7 +324,7 @@ function UpdateDisplay()
 			print(ImageMaskName);
 		end
 		
-		local strToolTip = Locale.ConvertTextKey(policyBranchInfo.Help);
+		local strToolTip = Locale.ConvertTextKey( GetLaborPowerHelpKey( policyBranchInfo.Help ) );
 		
 		-- Era Prereq
 		local iEraPrereq = GameInfoTypes[policyBranchInfo.EraPrereq]
@@ -444,7 +445,7 @@ function UpdateDisplay()
 			local thisPolicyIcon = policyIcons[i];
 			
 			-- Tooltip
-			local strTooltip = Locale.ConvertTextKey( policyInfo.Help );
+			local strTooltip = Locale.ConvertTextKey( GetLaborPowerHelpKey( policyInfo.Help ) );
 			
 			-- Player already has Policy
 			if player:HasPolicy( i ) then
