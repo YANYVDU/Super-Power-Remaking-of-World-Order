@@ -19904,7 +19904,7 @@
 			<Text>
 				Ally effect:
 				[NEWLINE][ICON_BULLET]Gain "World Recognition" for the religion the ally leads: +1 [ICON_DIPLOMATIC_PRESTIGE] Diplomatic Prestige per 2 major civilizations whose majority religion is that religion
-				[NEWLINE][ICON_BULLET]+1 [ICON_INFLUENCE] Influence per turn with every met city-state for every 5 cities following that religion
+				[NEWLINE][ICON_BULLET]+1 [ICON_INFLUENCE] Influence per turn with every met city-state for every 8 cities following that religion
 				[NEWLINE][ICON_BULLET]Whenever the ally spawns a [ICON_PROPHET] Great Prophet, gain [ICON_GOLD] Gold equal to twice their Influence with Geneva
 				[NEWLINE]
 				[NEWLINE]Friend effect:
@@ -19915,7 +19915,7 @@
 			<Text>
 				Ally effect:
 				[NEWLINE][ICON_BULLET]Gain "World Recognition" for the religion the ally leads: +1 [ICON_DIPLOMATIC_PRESTIGE] Diplomatic Prestige per 2 major civilizations whose majority religion is that religion
-				[NEWLINE][ICON_BULLET]+1 [ICON_INFLUENCE] Influence per turn with every met city-state for every 5 cities following that religion
+				[NEWLINE][ICON_BULLET]+1 [ICON_INFLUENCE] Influence per turn with every met city-state for every 8 cities following that religion
 				[NEWLINE][ICON_BULLET]Whenever the ally spawns a [ICON_PROPHET] Great Prophet, gain [ICON_GOLD] Gold equal to twice their Influence with Geneva
 			</Text>
 		</Row>
@@ -20410,7 +20410,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Every Large City (26) grants the nation +5% [ICON_GOLD]Gold and +5% [ICON_RESEARCH]Science
-				[NEWLINE][ICON_BULLET]Every XL City (40) grants the nation +10% [ICON_PRODUCTION]Production
+				[NEWLINE][ICON_BULLET]Every XXL City (60) grants the nation +10% [ICON_PRODUCTION]Production
 				[NEWLINE][ICON_BULLET]Every [ICON_CITYBANNER_CITY_LV1]Lv1 City lowers the extra [ICON_RESEARCH]Science cost from city count by 1%
 				[NEWLINE]
 				[NEWLINE]Friend Effects:
@@ -20421,7 +20421,7 @@
 			<Text>
 				Ally Effects:
 				[NEWLINE][ICON_BULLET]Every Large City (26) grants the nation +5% [ICON_GOLD]Gold and +5% [ICON_RESEARCH]Science
-				[NEWLINE][ICON_BULLET]Every XL City (40) grants the nation +10% [ICON_PRODUCTION]Production
+				[NEWLINE][ICON_BULLET]Every XXL City (60) grants the nation +10% [ICON_PRODUCTION]Production
 				[NEWLINE][ICON_BULLET]Every [ICON_CITYBANNER_CITY_LV1]Lv1 City lowers the extra [ICON_RESEARCH]Science cost from city count by 1%
 			</Text>
 		</Row>
