@@ -1,4 +1,8 @@
 -- New Handicap
+-- With the new war AI of the DLL (Defines.SP_SMART_WAR_AI = 1) computer players train and buy their own army: no free
+-- units, and no ships turned into land units when a war starts. An older DLL does not have the define, that counts as off.
+local bSmartWarAI = (GameDefines["SP_SMART_WAR_AI"] or 0) > 0
+
 local RangedUnitID = GameInfo.UnitPromotions["PROMOTION_ARCHERY_COMBAT"].ID
 local CitySiegeID = GameInfo.UnitPromotions["PROMOTION_CITY_SIEGE"].ID
 local LandAOEUnitID = GameInfo.UnitPromotions["PROMOTION_SPLASH_DAMAGE"].ID
@@ -348,7 +352,44 @@ function AIAutoAnnexCity(hexX, hexY, population, citySize)
 end
 Events.SerialEventCityPopulationChanged.Add(AIAutoAnnexCity)
 
--- City loss cleanup is independent of military production.
+-------------------------------------AI Units Assistance help AI to get required Promotions ----------------------------------------------------
+local CarriersQuery = DB.CreateQuery("SELECT ID FROM Units WHERE SpecialCargo = 'SPECIALUNIT_FIGHTER';");
+local CarrierTable = {}
+for row in CarriersQuery() do CarrierTable[row.ID] = true end
+function AIUnitsAssist(playerID)
+    local player = Players[playerID]
+    if player == nil then return end
+
+    if player:IsHuman() or not player:IsMajorCiv() then
+        return
+    end
+
+    if player:IsHasLostCapital() then
+        print("This AI is fucked up! No bonus for it!")
+        return
+    end
+
+    if player:GetNumCities() > 1 and PlayerAtWarWithHuman(player) then
+        for unit in player:Units() do
+            -- Add Escort Ships for AI carriers!
+            if CarrierTable[unit:GetUnitType()] and not unit:IsFriendlyUnitAdjacent(true) then
+                local plot = unit:GetPlot()
+                if plot and not plot:IsCity() and not PlotIsVisibleToHuman(plot) then
+                    AIForceBuildNavalEscortUnits(plot:GetX(), plot:GetY(), player)
+                    AIForceBuildNavalHRUnits(plot:GetX(), plot:GetY(), player)
+                    AIForceBuildNavalRangedUnits(plot:GetX(), plot:GetY(), player)
+                    print("Create escort ships for AI carriers!")
+                end
+            end
+        end
+    end
+end
+if not bSmartWarAI then
+    GameEvents.PlayerDoTurn.Add(AIUnitsAssist)
+end
+
+------------------------------------------------------------Enhance AI when lose its city to human------------------------------------------------
+
 function AICityCaptured(oldPlayerID, iCapital, iX, iY, newPlayerID, bConquest, iGreatWorksPresent, iGreatWorksXferred)
     if Players[newPlayerID] == nil or Players[oldPlayerID] == nil or Map.GetPlot(iX, iY) == nil or not Map.GetPlot(iX, iY):IsCity() then
         return;
@@ -368,9 +409,88 @@ function AICityCaptured(oldPlayerID, iCapital, iX, iY, newPlayerID, bConquest, i
         return
     end
 
+    local NumMaxUnits = (OldPlayer:GetNumCities()) * 25
+    if NumMaxUnits > 1000 then
+        NumMaxUnits = 1000
+    end
+
+    ---------- help AI defend their land when human is pushing!!!!!!
+    if not bSmartWarAI and pCity:GetPopulation() > 2 and PlayerAtWarWithHuman(OldPlayer) and NewPlayer:IsHuman() and not OldPlayer:IsHuman() and not OldPlayer:IsCapitalCapturedBy(newPlayerID) and OldPlayer:GetNumUnits() < NumMaxUnits then
+        print("AI lost a city to human!")
+
+        if OldPlayer == CityOriginalOwner and OldPlayer:GetNumUnits() < NewPlayer:GetNumUnits() * 1.2 then
+            print("AI run out of its units and is losing cities! We need everyone in battle!")
+
+            for city in OldPlayer:Cities() do
+                local plot = city
+                local unitX = plot:GetX()
+                local unitY = plot:GetY()
+                if not PlotIsVisibleToHuman(plot) then
+                    if city:GetPopulation() >= 6 or city:IsCapital() then
+                        AIConscriptMilitiaUnits(unitX, unitY, OldPlayer)
+                        AIConscriptMilitiaUnits(unitX, unitY, OldPlayer)
+                        AIForceBuildLandCounterUnits(unitX, unitY, OldPlayer)
+                        if AICanBeBoss(OldPlayer) then
+                            AIForceBuildInfantryUnits(unitX, unitY, OldPlayer)
+                            AIForceBuildLandCounterUnits(unitX, unitY, OldPlayer)
+                            AIForceBuildInfantryUnits(unitX, unitY, OldPlayer)
+                            print("AI Boss is not easy to yield!")
+                            if OldPlayer:GetCurrentEra() >= 5 then
+                                AIForceBuildAirEscortUnits(unitX, unitY, OldPlayer)
+                            end
+                        end
+
+                        if city:IsCoastal(GameDefines["MIN_WATER_SIZE_FOR_OCEAN"]) then
+                            AIConscriptMilitiaNavy(unitX, unitY, OldPlayer)
+                            AIConscriptMilitiaNavy(unitX, unitY, OldPlayer)
+                            --AIConscriptMilitiaNavy(unitX, unitY, OldPlayer) 
+                            if AICanBeBoss(OldPlayer) then
+                                AIForceBuildNavalEscortUnits(unitX, unitY, OldPlayer)
+                                AIForceBuildNavalHRUnits(unitX, unitY, OldPlayer)
+                                print("AI Boss is not easy to yield!")
+                            end
+                        end
+
+                    end
+                end
+            end
+        end
+    end
+
     if not OldPlayer:IsHuman() and not NewPlayer:IsHuman() then
 
         if OldPlayer == CityOriginalOwner then
+            if not bSmartWarAI and AICanBeBoss(NewPlayer) then
+                local bNumMaxUnits = (NewPlayer:GetNumCities()) * 25
+                if bNumMaxUnits > 1000 then
+                    bNumMaxUnits = 1000
+                end
+
+                if NewPlayer:GetNumUnits() < bNumMaxUnits then
+
+                    if pCity:IsCoastal(GameDefines["MIN_WATER_SIZE_FOR_OCEAN"]) then
+                        if NewPlayer:GetCurrentEra() >= 2 then
+                            AIForceBuildNavalEscortUnits(iX, iY, NewPlayer)
+                            AIForceBuildNavalHRUnits(iX, iY, NewPlayer)
+                            AIForceBuildNavalEscortUnits(iX, iY, NewPlayer)
+                            AIForceBuildNavalRangedUnits(iX, iY, NewPlayer)
+                        end
+                        AIForceBuildInfantryUnits(iX, iY, NewPlayer)
+                        AIForceBuildLandCounterUnits(iX, iY, NewPlayer)
+                        print("Coastal city is captured!Offer AI boss more navy to advance!")
+                    else
+                        AIForceBuildInfantryUnits(iX, iY, NewPlayer)
+                        AIForceBuildMobileUnits(iX, iY, NewPlayer)
+                        AIForceBuildInfantryUnits(iX, iY, NewPlayer)
+                        AIForceBuildInfantryUnits(iX, iY, NewPlayer)
+                        AIForceBuildMobileUnits(iX, iY, NewPlayer)
+                        AIForceBuildMobileUnits(iX, iY, NewPlayer)
+                        AIForceBuildLandCounterUnits(iX, iY, NewPlayer)
+                        print("Inland city is captured!Offer AI boss more army to advance!")
+                    end
+                end
+            end
+
             -- reddit begin by HMS -- avoid AI boss being destroyed by this function
             local OldPlayerCurrentEra = OldPlayer:GetCurrentEra()
             local OldPlayerCapital = OldPlayer:GetCapitalCity()
@@ -426,6 +546,13 @@ function AIPromotion(iPlayer, iCity, iUnit, bGold, bFaith)
     local unitBuiltCity = plot:GetWorkingCity();
     if unitBuiltCity == nil then return end
 
+    local unitX = unit:GetX()
+    local unitY = unit:GetY()
+
+    if unitX == nil or unitY == nil then
+        return
+    end
+
     local ThisUnitClass = unit:GetUnitClassType()
 
     local NumMaxUnits = (player:GetNumCities()) * 25
@@ -454,6 +581,21 @@ function AIPromotion(iPlayer, iCity, iUnit, bGold, bFaith)
             unit:SetHasPromotion(DestroySupply1ID, true)
             unit:SetHasPromotion(DestroySupply2ID, true)
 
+            ------------------------Force AI build escort units!	
+            if AINeedEscortUnit(player) then
+                AIForceBuildAirEscortUnits(unitX, unitY, player)
+                if unitBuiltCity:IsCoastal(GameDefines["MIN_WATER_SIZE_FOR_OCEAN"]) then
+                    if player:GetCurrentEra() >= 2 then
+                        AIForceBuildNavalEscortUnits(unitX, unitY, player)
+                        AIForceBuildNavalHRUnits(unitX, unitY, player)
+                    end
+                else
+                    AIForceBuildInfantryUnits(unitX, unitY, player)
+                    AIForceBuildMobileUnits(unitX, unitY, player)
+                    AIForceBuildInfantryUnits(unitX, unitY, player)
+                end
+            end
+
         elseif unit:IsHasPromotion(AirAttackID) then
             unit:SetHasPromotion(AirBomb1ID, true)
             unit:SetHasPromotion(AirBomb2ID, true)
@@ -462,11 +604,37 @@ function AIPromotion(iPlayer, iCity, iUnit, bGold, bFaith)
             unit:SetHasPromotion(AirTarget2ID, true)
             unit:SetHasPromotion(AirTarget3ID, true)
 
+            ------------------------Force AI build escort units!		
+            if AINeedEscortUnit(player) then
+                AIForceBuildAirEscortUnits(unitX, unitY, player)
+                if unitBuiltCity:IsCoastal(GameDefines["MIN_WATER_SIZE_FOR_OCEAN"]) then
+                    if player:GetCurrentEra() >= 2 then
+                        AIForceBuildNavalEscortUnits(unitX, unitY, player)
+                        AIForceBuildNavalHRUnits(unitX, unitY, player)
+                    end
+                else
+                    AIForceBuildInfantryUnits(unitX, unitY, player)
+                    AIForceBuildMobileUnits(unitX, unitY, player)
+                    AIForceBuildInfantryUnits(unitX, unitY, player)
+                end
+            end
+
         elseif unit:IsHasPromotion(CapitalShipID) then
             unit:SetHasPromotion(AOEAttack1ID, true)
             unit:SetHasPromotion(AOEAttack2ID, true)
             unit:SetHasPromotion(CapitalShipArmor1ID, true)
             unit:SetHasPromotion(CapitalShipArmor2ID, true)
+
+            ------------------------Force AI build escort units!	
+            if AINeedEscortUnit(player) then
+                if player:GetCurrentEra() >= 2 then
+                    AIForceBuildNavalEscortUnits(unitX, unitY, player)
+                    AIForceBuildNavalEscortUnits(unitX, unitY, player)
+                    AIForceBuildNavalHRUnits(unitX, unitY, player)
+                    AIForceBuildNavalRangedUnits(unitX, unitY, player)
+                end
+                AIForceBuildInfantryUnits(unitX, unitY, player)
+            end
 
         elseif unit:IsHasPromotion(CarrierID) then
             unit:SetHasPromotion(CarrierSupply1ID, true)
@@ -475,12 +643,38 @@ function AIPromotion(iPlayer, iCity, iUnit, bGold, bFaith)
             unit:SetHasPromotion(CarrierAntiAir1ID, true)
             unit:SetHasPromotion(CarrierAntiAir2ID, true)
 
+            ------------------------Force AI build escort units!	
+            if AINeedEscortUnit(player) then
+                if player:GetCurrentEra() >= 2 then
+                    AIForceBuildNavalEscortUnits(unitX, unitY, player)
+                    AIForceBuildNavalEscortUnits(unitX, unitY, player)
+                    AIForceBuildNavalHRUnits(unitX, unitY, player)
+                    AIForceBuildNavalRangedUnits(unitX, unitY, player)
+                end
+                AIForceBuildAirEscortUnits(unitX, unitY, player)
+            end
+
         elseif unit:IsHasPromotion(SSBNID) then
-            -- Missile carriers are excluded from the regular naval bonuses.
+            ------------------------Force AI build escort units!	
+            if AINeedEscortUnit(player) then
+                if player:GetCurrentEra() >= 2 then
+                    AIForceBuildNavalEscortUnits(unitX, unitY, player)
+                    AIForceBuildNavalEscortUnits(unitX, unitY, player)
+                    AIForceBuildNavalHRUnits(unitX, unitY, player)
+                end
+                AIForceBuildAirEscortUnits(unitX, unitY, player)
+            end
 
         elseif unit:IsHasPromotion(NavalRangedID) then
             unit:SetHasPromotion(Sunder1ID, true)
             unit:SetHasPromotion(CollDamageLV1ID, true)
+            ------------------------Force AI build escort units!	
+            if AINeedEscortUnit(player) then
+                if player:GetCurrentEra() >= 2 then
+                    AIForceBuildNavalEscortUnits(unitX, unitY, player)
+                    AIForceBuildNavalHRUnits(unitX, unitY, player)
+                end
+            end
 
             if player:GetCurrentEra() > 4 then
                 unit:SetHasPromotion(CollDamageLV2ID, true)
@@ -489,12 +683,25 @@ function AIPromotion(iPlayer, iCity, iUnit, bGold, bFaith)
             end
 
         elseif unit:IsHasPromotion(AISPForceID) then
-            -- Special forces are excluded from the regular ground bonuses.
+            if AINeedEscortUnit(player) then
+                AIForceBuildInfantryUnits(unitX, unitY, player)
+                AIForceBuildLandCounterUnits(unitX, unitY, player)
+                AIForceBuildMobileUnits(unitX, unitY, player)
+                AIForceBuildMobileUnits(unitX, unitY, player)
+            end
 
         elseif unit:IsHasPromotion(LandAOEUnitID) then
             unit:SetHasPromotion(AOEAttack1ID, true)
             unit:SetHasPromotion(AOEAttack2ID, true)
             unit:SetHasPromotion(SetUpID, false)
+
+            ------------------------Force AI build escort units!
+            if AINeedEscortUnit(player) then
+                AIForceBuildInfantryUnits(unitX, unitY, player)
+                AIForceBuildLandCounterUnits(unitX, unitY, player)
+                AIForceBuildMobileUnits(unitX, unitY, player)
+                AIForceBuildMobileUnits(unitX, unitY, player)
+            end
 
         elseif unit:IsHasPromotion(HitandRunID) and player:GetCurrentEra() > 1 then
             unit:SetHasPromotion(Sunder1ID, true)
@@ -508,11 +715,24 @@ function AIPromotion(iPlayer, iCity, iUnit, bGold, bFaith)
             unit:SetHasPromotion(Sunder2ID, true)
             unit:SetHasPromotion(AIRangeID, true)
 
+            ------------------------Force AI build escort units!
+            if AINeedEscortUnit(player) then
+                AIForceBuildInfantryUnits(unitX, unitY, player)
+                AIForceBuildMobileUnits(unitX, unitY, player)
+            end
+
         elseif unit:IsHasPromotion(CitySiegeID) then
             unit:SetHasPromotion(CollDamageLV1ID, true)
             unit:SetHasPromotion(SetUpID, false)
             if player:GetCurrentEra() > 3 then
                 unit:SetHasPromotion(CollDamageLV2ID, true)
+            end
+
+            ------------------------Force AI build escort units!
+            if AINeedEscortUnit(player) then
+                AIForceBuildInfantryUnits(unitX, unitY, player)
+                AIForceBuildLandCounterUnits(unitX, unitY, player)
+                AIForceBuildInfantryUnits(unitX, unitY, player)
             end
 
         elseif unit:IsHasPromotion(RangedUnitID) or unit:IsHasPromotion(NavalHitandRunID) or unit:IsHasPromotion(SubmarineID) then
@@ -524,10 +744,19 @@ function AIPromotion(iPlayer, iCity, iUnit, bGold, bFaith)
                 unit:SetHasPromotion(Accuracy1ID, true)
                 unit:SetHasPromotion(Accuracy2ID, true)
             end
+
+            if AINeedEscortUnit(player) then
+                if unit:IsHasPromotion(RangedUnitID) then
+                    AIForceBuildInfantryUnits(unitX, unitY, player)
+                    AIForceBuildLandCounterUnits(unitX, unitY, player)
+                elseif unit:IsHasPromotion(SubmarineID) or unit:IsHasPromotion(NavalHitandRunID) then
+                    AIForceBuildNavalEscortUnits(unitX, unitY, player)
+                end
+            end
         end
     end
 
-    -- Keep the coastal unit-class limit independent of naval production.
+    ------------------------AI with many coastal cities will build more naval units other than land units
     local iUnitClassCount = player:GetUnitClassCount(ThisUnitClass)
     if handicap >= 4 and unit:IsCombatUnit() and unitBuiltCity:IsCoastal(GameDefines["MIN_WATER_SIZE_FOR_OCEAN"]) and iUnitClassCount > AICityCount / 2 then
 
@@ -541,6 +770,15 @@ function AIPromotion(iPlayer, iCity, iUnit, bGold, bFaith)
         --print("AI coastal cities count:" .. AICoastalCitiesCount)
 
         if AICoastalCitiesCount > AICityCount / 1.5 then
+            if not bSmartWarAI and player:GetCurrentEra() >= 2 then
+                if unit:IsRanged() then
+                    AIForceBuildNavalHRUnits(unitX, unitY, player)
+                else
+                    AIForceBuildNavalEscortUnits(unitX, unitY, player)
+                end
+                print("Coastal AI build more naval units other than land units!")
+            end
+
             if iUnitClassCount > 5 and iUnitClassCount > AICityCount * 2 and not PlayerAtWarWithHuman(player) then
                 unit:Kill()
                 print("AI has too many this type of land units! So remove it!")
@@ -561,6 +799,19 @@ function AIPromotion(iPlayer, iCity, iUnit, bGold, bFaith)
     end
 end
 GameEvents.CityTrained.Add(AIPromotion)
+
+---------------------------------------------------------------------Check if AI has too many units of same type----------------------------------------------------
+
+function AINeedEscortUnit(player)
+    if bSmartWarAI then
+        return false
+    end
+    if AICanBeBoss(player) or player:HasPolicy(GameInfoTypes["POLICY_AI_BONUS_WAR_LV2"]) or PlayerAtWarWithHuman(player) then
+        return true
+    else
+        return false
+    end
+end
 
 ------------------------------------------------------------------AI bonus by Human's strength----------------------------------------------------
 
@@ -746,5 +997,82 @@ function MinorLimitUnits(iPlayer, iUnit)
 end
 
 GameEvents.UnitCreated.Add(MinorLimitUnits)
+
+function ChangeUnitsToLand(iTeam1, iTeam2, bWar)
+    if iTeam1 == nil or iTeam2 == nil then
+        return
+    end
+    if Game:GetHandicapType() < 3 then
+        print("Human beings are not as clever as AI in War, AI should take care of human beings.")
+        return
+    end
+    local pTeam1 = Teams[iTeam1]
+    local pTeam2 = Teams[iTeam2]
+    if not pTeam1:IsHuman() and not pTeam2:IsHuman() then
+        return
+    end
+    if not pTeam1:IsAtWar(pTeam2) then
+        return
+    end
+
+    -------------      Start War : Naval to Land     ----------------------	
+
+    local player = Teams[iTeam2]
+    if player ~= nil and player:IsHuman() then
+        local AIplayer = Players[iTeam1]
+        if AIplayer ~= nil and AIplayer:GetNumCities() >= 1 and not AIplayer:IsMinorCiv() and not AIplayer:IsBarbarian() and not AIplayer:IsHuman() then
+            print("This AI at war with human!")
+            local NumNavalUnits = 0
+            local NumLandUnits = 0
+            local NumDValue = 0
+            local NumNowUnits = AIplayer:GetNumUnits()
+            local NumMaxUnits = (AIplayer:GetNumCities()) * 25
+            local NumCitis = AIplayer:GetNumCities()
+            if NumMaxUnits > 1000 then
+                NumMaxUnits = 1000
+            end
+            for unit in AIplayer:Units() do
+                local unitDomain = unit:GetDomainType()
+                if unitDomain == DomainTypes.DOMAIN_SEA and unit:IsCombatUnit() then
+                    NumNavalUnits = NumNavalUnits + 1
+                elseif unitDomain == DomainTypes.DOMAIN_LAND and unit:IsCombatUnit() then
+                    NumLandUnits = NumLandUnits + 1
+                end
+            end
+            print("Civ's Naval Unit:" .. NumNavalUnits)
+            print("Civ's Land Unit:" .. NumLandUnits)
+            if NumNavalUnits > NumNowUnits / 2 then
+                for pUnit in AIplayer:Units() do
+                    local pUnitDomain = pUnit:GetDomainType()
+                    if pUnitDomain == DomainTypes.DOMAIN_SEA and pUnit:IsCombatUnit() and NumNavalUnits > NumLandUnits and NumDValue <= NumCitis * 4 then
+                        pUnit:Kill()
+                        NumNavalUnits = NumNavalUnits - 1
+                        NumLandUnits = NumLandUnits + 1
+                        NumDValue = NumDValue + 1
+                    end
+                end
+                print("Civ's Land - Naval:" .. NumDValue)
+                for city in AIplayer:Cities() do
+                    local plot = city
+                    local unitX = plot:GetX()
+                    local unitY = plot:GetY()
+                    if NumDValue > 0 and AIplayer:GetNumUnits() < NumMaxUnits then
+                        AIForceBuildInfantryUnits(unitX, unitY, AIplayer)
+                        AIForceBuildInfantryUnits(unitX, unitY, AIplayer)
+                        AIForceBuildLandCounterUnits(unitX, unitY, AIplayer)
+                        AIForceBuildLandCounterUnits(unitX, unitY, AIplayer)
+                        AIForceBuildMobileUnits(unitX, unitY, AIplayer)
+                        AIForceBuildMobileUnits(unitX, unitY, AIplayer)
+                        NumDValue = NumDValue - 4
+                    end
+                end
+                print("AI need land units!")
+            end
+        end
+    end
+end
+if not bSmartWarAI then
+    Events.WarStateChanged.Add(ChangeUnitsToLand)
+end
 
 print("New Handicap Check Pass!")
