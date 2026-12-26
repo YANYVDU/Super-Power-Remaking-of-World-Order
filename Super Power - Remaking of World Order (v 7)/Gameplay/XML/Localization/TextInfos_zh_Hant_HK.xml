@@ -19654,6 +19654,12 @@
 		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_8_HELP">
 			<Text>2026.12.14 SPv11.0[NEWLINE]一.bug修復[NEWLINE]1.修復了連續讀檔/SL會壞檔的問題[NEWLINE]2.現在在軍事城邦指定贈送精英單位後，其他軍事城邦不會提前贈送無獎勵的該單位了[NEWLINE]3.修復了部分文本為英文的bug[NEWLINE]4.修復了部分顯卡踩遺跡後遺跡模型不消失、城市移除地貌貼圖不更新的問題[NEWLINE]5.修復了部分衍生模組開局選項異常的問題[NEWLINE]6.修復了部分情況下地塊價值估算異常的問題[NEWLINE]二.快樂系統修改[NEWLINE]1.城市名稱條下方新增城市本地快樂詳情界面[NEWLINE]2.新增數個來源的本地不滿，大幅提高後期本地快樂壓力：[NEWLINE]a.宗教動盪：只在有主流宗教的城市產生，數值為非主流宗教信眾人數x非主流宗教數量x15%[NEWLINE]b.階級分化：只在同時有地塊人口和專家人口的直轄城市產生，數值為非專家人口x非失業專家人口/總人口x時代x10%[NEWLINE]c.崗位不足：每個失業人口+1本地不滿[NEWLINE]d.族裔衝突，只在獲得國際移民的直轄城市產生，國際移民進入城市的15個回合內，會增加城市的本地不滿，數值為當前起效的國際移民數量x城市人口總數x10%[NEWLINE]三.宗教建築重構[NEWLINE]1.所有宗教建築的初始價格統一為200信仰，基礎產出統一為1快樂1信仰1文化[NEWLINE]2.修道院額外效果為：本城市偉人點數+25%，本城市藝術家+1信仰[NEWLINE]3.宗教裁判所額外效果為：本城市每個宗教+2信仰，城市因為宗教動盪產生的不滿減半[NEWLINE]4.佛塔額外效果為：本城市階級分化產生的本地不滿 -40%[NEWLINE]5.大教堂額外效果為：黃金時代長度+3%[NEWLINE]6.清真寺額外效果為：本城市族裔衝突產生的本地不滿 -50%[NEWLINE]四.零星變動[NEWLINE]1.新增神系信條：母親河，沿河城市+1食物+1信仰，沿河地塊+1金錢[NEWLINE]2.新增神系信條：山神廟林，森林地塊+1信仰，鋸木廠-1信仰+2金錢[NEWLINE]3.維騰貝格UA增強：購買信條次數上限調整為4，每次購買價格x10[NEWLINE]4.優化了64位補丁下的遊戲性能[NEWLINE]五.sp64helper更新[NEWLINE]1.新增高級設置和日誌變動按鈕[NEWLINE]2.現在默認安裝的64位補丁不再連續寫入大量日誌的轉存儲文件[NEWLINE]3.建議更新前完整刪除Logs、SP64和兩個緩存文件夾[NEWLINE]4.啟動前請打開sp64helper確認補丁狀態為開啟/關閉而不是部分開啟[NEWLINE]5.部分修復了sp64helper會被某些殺毒軟件禁用的問題</Text>
 		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_9">
+			<Text>V11.1 更新說明</Text>
+		</Row>
+		<Row Tag="TXT_KEY_PEDIA_EXTRA_SP_UPDATE_V11_9_HELP">
+			<Text>2026.12.26 SPv11.1[NEWLINE]一.城邦UA削弱[NEWLINE]數值類城邦UA大幅削弱，產出轉化類城邦UA的轉化來源不再計入來自城邦UA的百分比加成。[NEWLINE]二.AI城邦策略增強[NEWLINE]對AI的資源使用傾向上進行了調整，現在AI會更積極地爭奪城邦，降低了AI使用譴責的頻率，城邦譴責的點數花費提高到25.[NEWLINE]三.降低贊助政策權重[NEWLINE]新增了全局的每回合影響力，以削減贊助的每回合影響力的獨一性，具體見下：[NEWLINE]1.商業型城邦新增：有商路通往該城邦的文明，每回合對其影響力+1[NEWLINE]2.海洋型城邦新增：新城市建立10回合內，每回合對其影響力+1（只刷新回合計時，不累加影響力或者回合數）[NEWLINE]3.宗教型城邦新增：主流宗教與該城邦相同的文明，每回合對其影響力+1[NEWLINE]4.軍事型城邦新增：該城邦畏懼的文明，每回合對其影響力+1[NEWLINE]5.文化型城邦新增：解鎖新政策的5回合內，每回合對其影響力+1[NEWLINE]四.重新啟用新版本增加的城邦任務[NEWLINE]五.bug修復[NEWLINE]1.修復了部分UI和文本錯誤[NEWLINE]2.對非環繞地圖提高兼容性[NEWLINE]3.修復了部分情況下羅馬和奧地利UA失效的問題[NEWLINE]4.修復了解放城邦可能導致的閃退bug</Text>
+		</Row>
 		<Row Tag="TXT_KEY_NOTIFICATION_QUEST_CONTEST_WORLD_WONDERS">
 			<Text>{3_MinorCivName:textkey}的民眾渴望親眼見證人類文明的宏偉造物，以此作為評斷一個民族智慧的標尺。誰能在{2_TurnsDuration}回合內建成最多的[ICON_GOLDEN_AGE]世界奇觀，便能獲得他們的[ICON_INFLUENCE]友誼與豐厚的賞金。[COLOR_POSITIVE_TEXT]剩餘{1_TurnsRemaining}回合。[ENDCOLOR]</Text>
 		</Row>
