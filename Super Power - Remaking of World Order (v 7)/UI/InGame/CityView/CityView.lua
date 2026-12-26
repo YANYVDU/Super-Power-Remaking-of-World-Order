@@ -6,6 +6,7 @@ include( "InstanceManager" );
 include( "SupportFunctions"  );
 include( "TutorialPopupScreen" );
 include( "InfoTooltipInclude" );
+include( "LaborPowerCityView" );
 
 
 local g_BuildingIM   = InstanceManager:new( "BuildingInstance", "BuildingButton", Controls.BuildingStack );
@@ -1181,6 +1182,7 @@ function OnCityViewUpdate()
 			Controls.WorkerManagementBox:SetHide( true );
 		end
 		Controls.WorkerHeader:RegisterCallback( Mouse.eLClick, OnWorkerHeaderSelected );
+		UpdateLaborPower( pCity );
 		
 		-- add in the Great Person Meters
 		local numGPs = 0;		

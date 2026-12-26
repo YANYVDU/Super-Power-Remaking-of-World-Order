@@ -15502,6 +15502,403 @@
 			<Text>内陆城市中心两格内若有己方未被劫掠的沿海军港，即可修建码头和船坞，并按原有条件建造或购买军舰。新舰在最近的可用军港下水。沿海城市仍在市中心出舰。</Text>
 		</Row>
 
+		<Row Tag="TXT_KEY_GAME_OPTION_SP_LABOR_POWER">
+			<Text>SP - 劳动力</Text>
+		</Row>
+		<Row Tag="TXT_KEY_GAME_OPTION_SP_LABOR_POWER_HELP">
+			<Text>游戏中不再有工人单位。城市每级规模提供1点劳动力。劳动力会自动改良和修复土地，优先执行你的命令，并修建你规划的道路。[NEWLINE][NEWLINE]与首都相连的城市共享劳动力，更换城市需要1回合。同一单元格最多可由3点劳动力共同施工。[NEWLINE][NEWLINE]金字塔：除原有加成外，所有劳动力的工作速度再提高25%。公民制度：新城市的劳动力在15回合内工作速度翻倍。海事政策：沿海城市即使没有道路也能共享劳动力。渔业：劳动力可以在海上工作。原本赠送工人的遗迹和城邦改为立即完成附近一个单元格的改良。[NEWLINE][NEWLINE]只能在新游戏中选择。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_BULLY_REWARD">
+			<Text>完成一处单元格改良</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_STOPPED">
+			<Text>工程已停止。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NO_LABOR_POWER">
+			<Text>这里没有你的劳动力。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_TOO_FEW">
+			<Text>所需的劳动力多于你现有的数量。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_CANNOT_BUILD">
+			<Text>目前无法在此建造。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NO_TECH">
+			<Text>你尚未掌握所需科技。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NO_SEA">
+			<Text>研究渔业后劳动力才能在海上工作。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NOT_OWN_LAND">
+			<Text>此项只能在你的领土内建造。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NO_WAR">
+			<Text>只有与领土所有者交战或拥有开放边境时，劳动力才能在此工作。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NO_TROOP">
+			<Text>在敌方领土施工时，该单元格或相邻单元格上必须有你的战斗单位。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_ENEMY">
+			<Text>敌方单位正在此单元格上。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_CAP">
+			<Text>你在该敌方领土内的陆军单位不足，无法投入更多劳动力。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_TOO_FAR">
+			<Text>附近没有可以派出劳动力的城市。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NO_ROAD_TECH">
+			<Text>你还不能修建道路。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NO_PATH">
+			<Text>无法用道路连接这两个单元格。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_ROAD_EXISTS">
+			<Text>这两个单元格之间已有道路。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_SHARES_LABOR_POWER">
+			<Text>该城市已与首都相连，劳动力会自动调动。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_WHY_NONE_TO_SEND">
+			<Text>没有可以派出的劳动力。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_WORKS">
+			<Text>工程</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_WORKS_TT">
+			<Text>工程（J）[NEWLINE]查看劳动力正在建造的项目，指定优先项目，并规划道路。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NAME_AT">
+			<Text>{2}：{1}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_TURNS">
+			<Text>{1}回合</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_TILES">
+			<Text>剩{1}格</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_WAITING">
+			<Text>等待中</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_REPAIR">
+			<Text>修复</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_REPAIR_WHAT">
+			<Text>修复{1}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CLEAR">
+			<Text>清除{1}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_STOPPED">
+			<Text>已停止</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_TO">
+			<Text>通往{1}的道路</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_LABOR">
+			<Text>劳动力</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SIGN_ORDER">
+			<Text>你的命令</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SIGN_LABOR_POWER">
+			<Text>自动选择</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SIGN_WORKING">
+			<Text>劳动力：{1}点施工中</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SIGN_COMING">
+			<Text>劳动力：{1}点赶路，{2}回合后到达</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SIGN_WAITING">
+			<Text>等待劳动力</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_LEFT_ALONE">
+			<Text>此单元格不会被改动。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_HEADER">
+			<Text>劳动力 {1}：  施工 {2}   赶路 {3}   空闲 {4}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_HEADER_MISSING">
+			<Text>{1}   损失 {2}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_HEADER_TT">
+			<Text>城市每级规模提供1点劳动力。没有命令时，劳动力会自行选择最重要的工程。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ORDERS">
+			<Text>你的命令</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NO_ORDERS">
+			<Text>没有命令。劳动力会自行选择工程。[NEWLINE][NEWLINE]点击单元格即可下达命令。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ORDERS_LATER">
+			<Text>空闲时再做</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ORDERS_LATER_TT">
+			<Text>此线以下的道路会在没有其他重要工程时修建。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_MOVE_UP_TT">
+			<Text>提前[NEWLINE]Shift+点击：移到最前</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_MOVE_DOWN_TT">
+			<Text>推后[NEWLINE]Shift+点击：移到最后</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CANCEL_ORDER">
+			<Text>取消此命令</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CANCEL_ORDER_TT">
+			<Text>劳动力将重新选择此处的工程。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CANCEL_ALL">
+			<Text>全部取消</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CANCEL_ALL_SURE">
+			<Text>确定全部取消？</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CANCEL_ALL_TT">
+			<Text>取消所有命令和规划中的道路。需点击两次。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CLOSE_TT">
+			<Text>返回地图（J或Esc）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NOTHING">
+			<Text>此处没有可建造的项目。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_WANTED">
+			<Text>自动选择时会建造此项。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_POWER_TT">
+			<Text>此单元格投入{1}点劳动力。最近的劳动力会前来，也会放下手头的工程，但不会离开你的其他命令。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_POWER_NO_USE">
+			<Text>更多劳动力无法在此节省回合。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_POWER_TOO_FEW">
+			<Text>目前只有{1}点劳动力可以前来。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_POWER_NONE">
+			<Text>目前无人可来，命令会等待。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_FROM_NOW">
+			<Text>{1} {2}点，马上开工</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_FROM_LATER">
+			<Text>{1} {2}点，{3}回合后到</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_LABOR_POWER_NEEDED">
+			<Text>此处需要{1}点劳动力。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_REPLACES">
+			<Text>将取代：{1}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_LEAVE_ALONE">
+			<Text>不要改动此单元格</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_LEAVE_ALONE_TT">
+			<Text>在你解除之前，不会自动在此施工。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_RELEASE">
+			<Text>解除此单元格</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_RELEASE_TT">
+			<Text>劳动力可以重新选择此单元格。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_REMOVE_SHEEP">
+			<Text>铲除羊群</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD">
+			<Text>道路</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_TT">
+			<Text>规划道路：先点击起点，再点击终点。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_FROM">
+			<Text>从此处修路</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_FROM_TT">
+			<Text>以此单元格为起点，然后点击道路的终点。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_CANCEL">
+			<Text>取消此道路</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_CANCEL_TT">
+			<Text>已完工的路段会保留。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_START">
+			<Text>道路：点击起点</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_END">
+			<Text>道路：点击终点</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_READY">
+			<Text>道路：确认修建，或点击其他终点</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_COST">
+			<Text>{1}格，约{2}回合，你每回合支付维护费{3}[ICON_GOLD]</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_NEUTRAL">
+			<Text>境外土地：{1}格，每格需要{2}点劳动力</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_ENEMY">
+			<Text>敌方领土：每格需要{1}点劳动力，目前允许{2}点（当地{3}支部队 x {4}）</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_NO_LIGHTNING">
+			<Text>没有闪电战政策，你无法使用敌方领土内的路段。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_BUILD">
+			<Text>修建</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_BUILD_TT">
+			<Text>加入你的命令，先于所有自动选择的工程修建。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_LATER">
+			<Text>空闲时修建</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_ROAD_LATER_TT">
+			<Text>在没有其他重要工程时修建。你随时可以在命令列表中将其上移。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_AUTOMATION_TT">
+			<Text>立即开发你所有未改良的资源，并修复所有被劫掠的设施。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_HEADER">
+			<Text>劳动力：{1}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_HEADER_TT">
+			<Text>此城市每级规模提供1点劳动力。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_CONNECTED">
+			<Text>已连接：共享全国{1}点</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_CONNECTED_TT">
+			<Text>所有与首都相连的城市共享劳动力。更换城市需要1回合。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_ALONE">
+			<Text>未连接：只有本城{1}点</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_ALONE_TT">
+			<Text>劳动力不会自动前来。请修建通往首都的道路，或手动派遣劳动力。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_FREE">
+			<Text>{1}点空闲</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_COMING">
+			<Text>{1}点，来自{2}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_CITY_FROM">
+			<Text>来自{1}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_PRIORITY_SET">
+			<Text>优先此城</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_PRIORITY_SET_TT">
+			<Text>劳动力会优先来到此城，也会放下别处较次要的工程。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_PRIORITY_ON">
+			<Text>优先中</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_PRIORITY_ON_TT">
+			<Text>点击取消此城的优先。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SEND">
+			<Text>派来1点</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SEND_TT">
+			<Text>从其他城市派来1点劳动力，{1}回合后到达，并一直留在此城，直到你将其调走。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SEND_AWAY">
+			<Text>调走1点</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SEND_AWAY_TT">
+			<Text>将1点劳动力调回其他城市，需要{1}回合。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SUGGEST_ROAD">
+			<Text>建议道路</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_SUGGEST_ROAD_TT">
+			<Text>显示一条将此城与首都相连的道路，由你决定是否修建。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEXT">
+			<Text>接下来：{1}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEXT_JOIN">
+			<Text>{1}，{2}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEXT_NOTHING">
+			<Text>接下来：没有待办工程。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEXT_REPAIR">
+			<Text>{1}处修复</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEXT_NEWLAND">
+			<Text>{1}格新土地</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEXT_LOCKED">
+			<Text>{1}格锁定地块</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEXT_WORKED">
+			<Text>{1}格工作中的地块</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEXT_RESOURCE">
+			<Text>{1}处资源</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEXT_REST">
+			<Text>{1}格其他地块</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_ROAD_FINISHED">
+			<Text>道路完工</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_ROAD_FINISHED_TEXT">
+			<Text>你通往“{1}”的道路已经完工。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_STOPPED">
+			<Text>工程已停止</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_STOPPED_TEXT">
+			<Text>{1}已停止：{2}</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_LABOR_POWER_LOST">
+			<Text>损失劳动力</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_LABOR_POWER_LOST_TEXT">
+			<Text>{1}损失了{3}点劳动力，所属城市将在{2}回合后恢复。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_NOT_CONNECTED">
+			<Text>城市未连接</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_NOT_CONNECTED_TEXT">
+			<Text>{1}未与首都相连，劳动力不会自动前往。可在城市界面查看建议的道路。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_LABOR_POWER_UI_NEWS_MORE">
+			<Text>以及另外{1}处</Text>
+		</Row>
+		<Row Tag="TXT_KEY_WONDER_CHICHEN_ITZA_HELP_LABOR_POWER">
+			<Text>需要开启自主政策树。所有劳动力的工作速度额外+25%。所有平民单位+1[ICON_MOVES]移动力。地块设施建造速度+25%。[NEWLINE][NEWLINE]研究考古学后+2[ICON_TOURISM]魅力产出。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_CITIZENSHIP_HELP_LABOR_POWER">
+			<Text>[COLOR_POSITIVE_TEXT]公民制度[ENDCOLOR]
+				[NEWLINE][ICON_BULLET]新城市的劳动力在前15回合内工作速度翻倍。
+				[NEWLINE][ICON_BULLET]每座城市+2[ICON_RES_MANPOWER]人力。
+				[NEWLINE][ICON_BULLET]已有城市和新建城市获得一次性的25点[ICON_PRODUCTION]产能（标准速度下）。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_POLICY_BRANCH_EXPLORATION_HELP_LABOR_POWER">
+			<Text>[COLOR_POSITIVE_TEXT]海事政策[ENDCOLOR]提高帝国沿海城市的产出以及向海外扩张的能力。
+				[NEWLINE][NEWLINE]启用海事政策:
+				[NEWLINE][ICON_BULLET]新训练的移民在境外不会损耗，移民、考古学家、传教士以及大先知+1[ICON_MOVES]移动。沿海城市即使没有通往[ICON_CAPITAL]首都的道路也能共享劳动力。
+				[NEWLINE][ICON_BULLET]所有的海运单位+1[ICON_MOVES]移动，海军统帅+3[ICON_MOVES]移动，所有海军单位可以进入大洋。
+				[NEWLINE][ICON_BULLET]解锁奇观鹿特丹港和威尼斯军械库。
+				[NEWLINE][NEWLINE]推行所有海事政策：
+				[NEWLINE][ICON_BULLET]立即获得一个海军统帅，海军统帅的产生速率+50%。
+				[NEWLINE][ICON_BULLET]允许在工业时代以后使用[ICON_PEACE]信仰购买海军统帅。此后海军统帅可以无消耗建造军事学院。
+			</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_TECH_AUTOMATION_T_HELP_LABOR_POWER">
+			<Text>研究自动化科技后，工程界面（J）会出现“自动化”按钮，可随时立即开发你所有未改良的资源，并修复所有被劫掠的设施。它不会清除核辐射，也不会修建道路。</Text>
+		</Row>
+		<Row Tag="TXT_KEY_SP_TECH_AUTOMATION_T_HELP_SHORT_LABOR_POWER">
+			<Text>工程界面（J）中的按钮可立即开发所有未改良的资源并修复被劫掠的设施（不清除核辐射）</Text>
+		</Row>
+
 		<Row Tag="TXT_KEY_GAME_OPTION_PROJECT_CAPTURE">
 			<Text>
 				SP-拓展 [COLOR_GREY]精英工程获取[ENDCOLOR]
