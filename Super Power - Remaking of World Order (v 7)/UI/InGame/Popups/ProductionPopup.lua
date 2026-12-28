@@ -1217,7 +1217,7 @@ local nullOffset = Vector2( 0, 0 );
 ----------------------------------------------------------------        
 -- Add a button based on the item info
 ----------------------------------------------------------------        
-function AddProductionButton( id, description, orderType, turnsLeft, column, isDisabled, ePurchaseYield, bUntilFull )
+function AddProductionButton( id, description, orderType, turnsLeft, column, isDisabled, ePurchaseYield, bUntilFull )	
 	local controlTable;
 	
 	local pCity = GetCurrentCity();

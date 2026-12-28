@@ -114,21 +114,25 @@ function LaborPower.SetPips(row, iWorking, iComing, color)
 	row.Pips:ReprocessAnchoring()
 end
 
--- The city that works a tile, or the owner of foreign land
-function LaborPower.GetPlace(plot)
+-- The city that works a tile, or the owner of foreign land. iCity: the city if the core has told it already, false if it has none.
+-- Asking for the tile is slow, it also looks at everything that could be built there
+function LaborPower.GetPlace(plot, iCity)
 	local player = LaborPower.GetPlayer()
 	local owner = Players[plot:GetOwner()]
 	if owner ~= nil and owner ~= player then
 		return owner:GetCivilizationShortDescription()
 	end
-	local tile = owner and player:GetLaborPowerTile(plot:GetX(), plot:GetY())
-	local city = tile and tile.City and player:GetCityByID(tile.City)
+	if owner and iCity == nil then
+		local tile = player:GetLaborPowerTile(plot:GetX(), plot:GetY())
+		iCity = tile and tile.City
+	end
+	local city = owner and iCity and player:GetCityByID(iCity)
 	return city and city:GetName()
 end
 
 -- "Farm, Newtown"
-function LaborPower.AddPlace(name, plot)
-	local place = LaborPower.GetPlace(plot)
+function LaborPower.AddPlace(name, plot, iCity)
+	local place = LaborPower.GetPlace(plot, iCity)
 	return place and LaborPower.Text("NAME_AT", name, place) or name
 end
 
@@ -157,7 +161,31 @@ function LaborPower.GetPlotName(plot)
 end
 
 function LaborPower.GetTurnsText(iTurns)
-	return iTurns >= 0 and LaborPower.Text("TURNS", iTurns) or LaborPower.Text("WAITING")
+	return iTurns and iTurns >= 0 and LaborPower.Text("TURNS", iTurns) or LaborPower.Text("WAITING")
+end
+
+function LaborPower.CityName(iCity)
+	return LaborPower.GetPlayer():GetCityByID(iCity):GetName()
+end
+
+function LaborPower.FinishText(work)
+	local turns = LaborPower.GetTurnsText(work.TurnsLeft or work.Turns)
+	if work.Finish and work.Finish >= 0 then
+		return LaborPower.Text("FINISH", turns, work.Finish)
+	end
+	return turns
+end
+
+function LaborPower.WorkDetails(work)
+	local lines = {}
+	if (work.LaborPower or 0) > 0 then
+		lines[#lines + 1] = LaborPower.Text("SIGN_WORKING", work.LaborPower)
+	end
+	if (work.Coming or 0) > 0 and work.Arrival and work.Arrival >= 0 then
+		lines[#lines + 1] = LaborPower.Text("LAST_ARRIVAL", work.Coming, work.Arrival)
+	end
+	lines[#lines + 1] = LaborPower.FinishText(work)
+	return table.concat(lines, "[NEWLINE]")
 end
 
 -- A road ends at a tile next to its city, or in the middle of nowhere
@@ -203,29 +231,11 @@ function LaborPower.GetStateText(c)
 	return text
 end
 
--- With those that are at other cities, and those that came from there
-function LaborPower.GetNumbersText(c)
-	local text = LaborPower.GetStateText(c)
-	if c.Away > 0 then
-		text = text .. "[NEWLINE]" .. LaborPower.Text("CITY_AWAY", c.Away)
-	end
-	if c.Helpers > 0 then
-		text = text .. "[NEWLINE]" .. LaborPower.Text("CITY_HELPERS", c.Helpers)
-	end
-	return text
-end
-
 -- What the banner and the lists have no room for
 function LaborPower.GetCityTooltip(c)
-	local lines = { LaborPower.Text("CITY_POWER", c.LaborPower, c.Cap), LaborPower.GetNumbersText(c) }
+	local lines = { LaborPower.Text("CITY_POWER", c.LaborPower, c.Cap), LaborPower.GetStateText(c) }
 	if c.Orders > 0 then
 		lines[#lines + 1] = LaborPower.Text("CITY_ORDERS", c.Orders)
-	end
-	if c.Locked then
-		lines[#lines + 1] = "[ICON_LOCKED] " .. LaborPower.Text("LOCK_ON")
-	end
-	if c.Priority then
-		lines[#lines + 1] = LaborPower.Text("PRIORITY_ON")
 	end
 	return table.concat(lines, "[NEWLINE]")
 end

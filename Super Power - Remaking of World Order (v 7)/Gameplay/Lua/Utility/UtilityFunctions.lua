@@ -781,19 +781,45 @@ end
 
 -- MOD Begin by CaptainCWB
 -- Improve Tiles for Both Human & AI
-local function ImproveTiles_Base(bIsHuman)
+-- The Automation button writes improvements directly. Reserve explicit orders
+-- (including stalled ones), protected tiles and unique builds in progress.
+-- With a list it also leaves Jungle and water without a resource to Labor Power.
+local function LaborPowerReservations()
+	if not IsLaborPower or not IsLaborPower() then return nil end
+	local reserved = {}
+	local function reserve(tile)
+		local plot = Map.GetPlot(tile.X, tile.Y)
+		if plot then reserved[plot:GetPlotIndex()] = true end
+	end
+	for id = 0, GameDefines.MAX_MAJOR_CIVS - 1 do
+		local player = Players[id]
+		if player and player:IsAlive() and player:IsHuman() then
+			for _, tile in ipairs(player:GetLaborPowerTilesLeftAlone()) do reserve(tile) end
+			for _, tile in ipairs(player:GetLaborPowerOrders()) do reserve(tile) end
+			for _, site in ipairs(player:GetLaborPowerSites()) do
+				local build = GameInfo.Builds[site.Build]
+				local imp = build and build.ImprovementType and GameInfo.Improvements[build.ImprovementType]
+				if site.Ordered or (imp and imp.SpecificCivRequired) then reserve(site) end
+			end
+		end
+	end
+	return reserved
+end
+
+local function ImproveTiles_Base(bIsHuman, reserved)
 	for plotLoop = 0, Map.GetNumPlots() - 1, 1 do
 		local plot = Map.GetPlotByIndex(plotLoop)
 		if plot == nil or plot:GetOwner() == -1 or plot:IsCity() or Players[plot:GetOwner()]:IsMinorCiv() or Players[plot:GetOwner()]:IsBarbarian()
 			or (bIsHuman and (not Players[plot:GetOwner()]:IsHuman() or not Teams[Players[plot:GetOwner()]:GetTeam()]:IsHasTech(GameInfoTypes["TECH_AUTOMATION_T"])))
 			or (not bIsHuman and Players[plot:GetOwner()]:IsHuman())
+			or (reserved and reserved[plotLoop])
 		then
 		else
 			local player = Players[plot:GetOwner()];
 
 			if plot:GetResourceType(player:GetTeam()) ~= -1
 				and (plot:GetImprovementType() == -1
-					or (not plot:CanHaveImprovement(plot:GetImprovementType(), player:GetTeam())
+					or (not reserved and not plot:CanHaveImprovement(plot:GetImprovementType(), player:GetTeam())
 						and GameInfo.Resources[plot:GetResourceType(player:GetTeam())].ResourceClassType ~= "RESOURCECLASS_BONUS"))
 			then
 				if plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_FARM, player:GetTeam()) then
@@ -828,16 +854,16 @@ local function ImproveTiles_Base(bIsHuman)
 				print("Improve Resource Automatically!")
 			end
 			if not plot:IsWater() or plot:GetResourceType(-1) ~= -1 or plot:GetImprovementType() ~= -1 or (plot:IsUnit() and player:IsHuman()) then
-				if plot:GetFeatureType() == FeatureTypes.FEATURE_JUNGLE and plot:GetImprovementType() == -1
+				if not reserved and plot:GetFeatureType() == FeatureTypes.FEATURE_JUNGLE and plot:GetImprovementType() == -1
 					and plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_TRADING_POST, player:GetTeam())
 					and (GameInfoTypes[GameInfo.Builds["BUILD_TRADING_POST"].PrereqTech] == nil
 						or Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_TRADING_POST"].PrereqTech]))
 				then
 											plot:SetImprovementType(GameInfoTypes.IMPROVEMENT_TRADING_POST)
 				end
-			elseif plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_FISHERY_MOD, player:GetTeam()) and Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_FISHERY_MOD"].PrereqTech]) then
+			elseif not reserved and plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_FISHERY_MOD, player:GetTeam()) and Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_FISHERY_MOD"].PrereqTech]) then
 									plot:SetImprovementType(GameInfoTypes.IMPROVEMENT_FISHFARM_MOD)
-			elseif plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_GAS_RIG_MOD, player:GetTeam()) and Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_GAS_RIG_MOD"].PrereqTech]) then
+			elseif not reserved and plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_GAS_RIG_MOD, player:GetTeam()) and Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_GAS_RIG_MOD"].PrereqTech]) then
 									plot:SetImprovementType(GameInfoTypes.IMPROVEMENT_OFFSHORE_PLATFORM)
 			end
 			if plot:IsImprovementPillaged() then
@@ -850,19 +876,20 @@ local function ImproveTiles_Base(bIsHuman)
 
 end
 
-local function ImproveTiles_MP(bIsHuman)
+local function ImproveTiles_MP(bIsHuman, reserved)
 	for plotLoop = 0, Map.GetNumPlots() - 1, 1 do
 		local plot = Map.GetPlotByIndex(plotLoop)
 		if plot == nil or plot:GetOwner() == -1 or plot:IsCity() or Players[plot:GetOwner()]:IsMinorCiv() or Players[plot:GetOwner()]:IsBarbarian()
 			or (bIsHuman and (not Players[plot:GetOwner()]:IsHuman() or not Teams[Players[plot:GetOwner()]:GetTeam()]:IsHasTech(GameInfoTypes["TECH_AUTOMATION_T"])))
 			or (not bIsHuman and Players[plot:GetOwner()]:IsHuman())
+			or (reserved and reserved[plotLoop])
 		then
 		else
 			local player = Players[plot:GetOwner()];
 
 			if plot:GetResourceType(player:GetTeam()) ~= -1
 				and (plot:GetImprovementType() == -1
-					or (not plot:CanHaveImprovement(plot:GetImprovementType(), player:GetTeam())
+					or (not reserved and not plot:CanHaveImprovement(plot:GetImprovementType(), player:GetTeam())
 						and GameInfo.Resources[plot:GetResourceType(player:GetTeam())].ResourceClassType ~= "RESOURCECLASS_BONUS"))
 			then
 				if plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_FARM, player:GetTeam()) then
@@ -897,16 +924,16 @@ local function ImproveTiles_MP(bIsHuman)
 				print("Improve Resource Automatically!")
 			end
 			if not plot:IsWater() or plot:GetResourceType(-1) ~= -1 or plot:GetImprovementType() ~= -1 or (plot:IsUnit() and player:IsHuman()) then
-				if plot:GetFeatureType() == FeatureTypes.FEATURE_JUNGLE and plot:GetImprovementType() == -1
+				if not reserved and plot:GetFeatureType() == FeatureTypes.FEATURE_JUNGLE and plot:GetImprovementType() == -1
 					and plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_TRADING_POST, player:GetTeam())
 					and (GameInfoTypes[GameInfo.Builds["BUILD_TRADING_POST"].PrereqTech] == nil
 						or Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_TRADING_POST"].PrereqTech]))
 				then
 											plot:SendAndExecuteLuaFunction(plot.SetImprovementType, GameInfoTypes.IMPROVEMENT_TRADING_POST)
 				end
-			elseif plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_FISHERY_MOD, player:GetTeam()) and Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_FISHERY_MOD"].PrereqTech]) then
+			elseif not reserved and plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_FISHERY_MOD, player:GetTeam()) and Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_FISHERY_MOD"].PrereqTech]) then
 									plot:SendAndExecuteLuaFunction(plot.SetImprovementType, GameInfoTypes.IMPROVEMENT_FISHFARM_MOD)
-			elseif plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_GAS_RIG_MOD, player:GetTeam()) and Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_GAS_RIG_MOD"].PrereqTech]) then
+			elseif not reserved and plot:CanHaveImprovement(GameInfoTypes.IMPROVEMENT_GAS_RIG_MOD, player:GetTeam()) and Teams[player:GetTeam()]:IsHasTech(GameInfoTypes[GameInfo.Builds["BUILD_GAS_RIG_MOD"].PrereqTech]) then
 									plot:SendAndExecuteLuaFunction(plot.SetImprovementType, GameInfoTypes.IMPROVEMENT_OFFSHORE_PLATFORM)
 			end
 			if plot:IsImprovementPillaged() then
@@ -920,10 +947,11 @@ local function ImproveTiles_MP(bIsHuman)
 end
 
 function ImproveTiles(bIsHuman, bBroadcast)
+    local reserved = LaborPowerReservations()
     if bBroadcast and Game.IsGameMultiPlayer() then
-        return ImproveTiles_MP(bIsHuman)
+        return ImproveTiles_MP(bIsHuman, reserved)
     end
-    return ImproveTiles_Base(bIsHuman)
+    return ImproveTiles_Base(bIsHuman, reserved)
 end
 
 
