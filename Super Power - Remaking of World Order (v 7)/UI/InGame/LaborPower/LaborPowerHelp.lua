@@ -7,7 +7,7 @@
 -- although the option can be chosen: then it is off. The Civilopedia of the main menu has no game
 function IsLaborPower()
 	return Game ~= nil and Game.IsOption ~= nil and Game.IsOption("GAMEOPTION_SP_CITY_CREWS")
-		and Players ~= nil and Players[0] ~= nil and Players[0].GetLaborPowerUnit ~= nil
+		and Players ~= nil and Players[0] ~= nil and Players[0].GetLaborPowerTransferCities ~= nil
 end
 
 -- A help text that speaks of workers has a second version for games without them: the same key with _LABOR_POWER at the end
@@ -16,11 +16,30 @@ function GetLaborPowerHelpKey(key)
 	return other and Locale.HasTextKey(other) and other or key
 end
 
+-- With Labor Power nobody has the units of these promotions, so technologies do not show them
+function IsUnusedWorkerPromotion(type)
+	if not IsLaborPower() then
+		return false
+	end
+	for _ in GameInfo.UnitPromotions_UnitCombats{ PromotionType = type } do
+		return false
+	end
+	local bWorker = false
+	for row in GameInfo.UnitPromotions_CivilianUnitType{ PromotionType = type } do
+		local unit = GameInfo.Units[row.UnitType]
+		if unit and unit.Class ~= "UNITCLASS_WORKER" then
+			return false
+		end
+		bWorker = true
+	end
+	return bWorker
+end
+
 -------------------------------------------------
 -- LaborPower_Bonuses: every row gets its line in the help of its technology, policy, building or trait
 -------------------------------------------------
 -- These help texts say it in their own words
-local g_written = { BUILDING_PYRAMID = "SPEED", POLICY_CITIZENSHIP = "NEW_CITY_SPEED", POLICY_EXPLORATION = "COAST_SHARES" }
+local g_written = { BUILDING_PYRAMID = "SPEED", POLICY_CITIZENSHIP = "NEW_CITY_SPEED" }
 
 local function GetBonusLine(row)
 	local key, what = "TXT_KEY_LABOR_POWER_BONUS_" .. row.Kind, nil
@@ -43,9 +62,10 @@ function GetLaborPowerBonusLines(type)
 	if g_lines == nil then
 		g_lines = {}
 		for row in GameInfo.LaborPower_Bonuses() do
-			if g_written[row.SourceType] ~= row.Kind then
+			local line = g_written[row.SourceType] ~= row.Kind and GetBonusLine(row)
+			if line then
 				g_lines[row.SourceType] = g_lines[row.SourceType] or {}
-				table.insert(g_lines[row.SourceType], GetBonusLine(row))
+				table.insert(g_lines[row.SourceType], line)
 			end
 		end
 	end

@@ -9,15 +9,13 @@ local REFRESH_DELAY = 0.3       -- seconds, many changes come at once
 local MAX_SINGLE_NEWS = 3       -- more of one kind in a turn become one message
 local MAX_NAMES = 5
 local STOPPED_AGAIN_TURNS = 5   -- no second message about the same work before that
-local SEARCH_AGAIN_TURNS = 10   -- a search that finds no road is slow, for example to an island
 
 local g_signs = {}              -- plot index -> sign
+local g_signPlayer = nil
 local g_pool = {}
 local g_bView = false           -- is the Build View open?
 local g_news = {}               -- player -> list of messages
-local g_told = {}               -- player -> what was told, city IDs and stopped work
-local g_seen = {}               -- players whose cities were looked at
-local g_noRoad = {}             -- player -> city ID -> turn in which no road to it was found
+local g_told = {}               -- player -> stopped work that was told
 
 -------------------------------------------------
 -- Signs
@@ -40,9 +38,12 @@ local function CollectSigns()
 	end
 	local function AddOrder(order)
 		local plot = Map.GetPlot(order.X, order.Y)
-		local name = LaborPower.AddPlace(LaborPower.GetWorkName(order.Build, plot), plot)
+		local name = LaborPower.AddPlace(LaborPower.GetWorkName(order.Build, plot), plot, order.City or false)
 		if order.Stopped then
 			AddStopped(order.X, order.Y, order.Build, name, order.Stopped)
+		elseif order.Finish and order.Finish >= 0 then
+			Add(order.X, order.Y, { color = "ORDER", build = order.Build, text = tostring(order.TurnsLeft) },
+				{ name, LaborPower.Text("SIGN_ORDER"), LaborPower.WorkDetails(order) })
 		else
 			Add(order.X, order.Y, { color = "ORDER", build = order.Build, text = "..." }, { name, LaborPower.Text("SIGN_ORDER"), LaborPower.Text("SIGN_WAITING") })
 		end
@@ -70,13 +71,7 @@ local function CollectSigns()
 			AddStopped(site.X, site.Y, site.Build, name, site.Stopped)
 		else
 			local lines = { name, LaborPower.Text(site.Ordered and "SIGN_ORDER" or "SIGN_LABOR_POWER") }
-			if site.LaborPower > 0 then
-				lines[#lines + 1] = LaborPower.Text("SIGN_WORKING", site.LaborPower)
-			end
-			if site.Coming > 0 then
-				lines[#lines + 1] = LaborPower.Text("SIGN_COMING", site.Coming, math.max(1, site.Arrival - Game.GetGameTurn()))
-			end
-			lines[#lines + 1] = LaborPower.GetTurnsText(site.TurnsLeft)
+			lines[#lines + 1] = LaborPower.WorkDetails(site)
 			Add(site.X, site.Y, { color = site.Ordered and "ORDER" or "LABOR_POWER", build = site.Build, text = site.TurnsLeft >= 0 and tostring(site.TurnsLeft) or "...",
 				working = site.LaborPower, coming = site.Coming }, lines)
 		end
@@ -120,6 +115,7 @@ end
 
 local function DrawSigns()
 	local signs = LaborPower.IsOn() and CollectSigns() or {}
+	g_signPlayer = Game.GetActivePlayer()
 	for idx, sign in pairs(g_signs) do
 		if signs[idx] == nil then
 			sign.Anchor:SetHide(true)
@@ -134,12 +130,13 @@ local function DrawSigns()
 			sign.key = key
 			DrawSign(sign, new, Map.GetPlotByIndex(idx))
 		end
+		sign.tip, sign.build = new.tip, new.build
 		g_signs[idx] = sign
 	end
 end
 
 -------------------------------------------------
--- Messages: a road is finished, work has stopped, Labor Power is lost, a city is not connected. Never about idle Labor Power
+-- Messages: a road is finished, work has stopped, Labor Power is lost. Never about idle Labor Power
 -------------------------------------------------
 local g_refresh
 
@@ -164,27 +161,6 @@ local function SetTold(iPlayer, key)
 	g_told[iPlayer][key] = Game.GetGameTurn()
 end
 
--- Once for each city, and only if a road can be built. What was there when the game was loaded is old news
-local function CheckConnections(bSilent)
-	local player = LaborPower.GetPlayer()
-	local iPlayer, iTurn = player:GetID(), Game.GetGameTurn()
-	g_noRoad[iPlayer] = g_noRoad[iPlayer] or {}
-	for city in player:Cities() do
-		local iCity = city:GetID()
-		if not IsTold(iPlayer, iCity, 0) and iTurn >= (g_noRoad[iPlayer][iCity] or -SEARCH_AGAIN_TURNS) + SEARCH_AGAIN_TURNS
-			and not city:IsCapital() and not player:IsCapitalConnectedToCity(city) and not city:IsRazing() and not city:IsResistance() then
-			if player:GetLaborPowerRoadSuggestion(iCity) == nil then
-				g_noRoad[iPlayer][iCity] = iTurn
-			else
-				SetTold(iPlayer, iCity)
-				if not bSilent then
-					AddNews(iPlayer, { kind = "NOT_CONNECTED", x = city:GetX(), y = city:GetY(), name = city:GetName() })
-				end
-			end
-		end
-	end
-end
-
 -- Names and reasons are read now, not when it happened: the player may already have changed the order
 local function CompleteNews(news)
 	local player = LaborPower.GetPlayer()
@@ -203,7 +179,7 @@ local function CompleteNews(news)
 			return false
 		end
 		SetTold(player:GetID(), key)
-		news.name = news.road >= 0 and LaborPower.GetRoadName(found) or LaborPower.AddPlace(LaborPower.GetWorkName(found.Build, plot), plot)
+		news.name = news.road >= 0 and LaborPower.GetRoadName(found) or LaborPower.AddPlace(LaborPower.GetWorkName(found.Build, plot), plot, found.City or false)
 		news.more = Locale.ConvertTextKey(found.Stopped)
 	elseif news.kind == "ROAD_FINISHED" then
 		local city = LaborPower.GetCityNear(news.x, news.y)
@@ -252,13 +228,7 @@ end
 -------------------------------------------------
 -- When something changes
 -------------------------------------------------
-local g_bTurnStart = false
-
 local function Refresh()
-	if g_bTurnStart and LaborPower.IsOn() then
-		g_bTurnStart = false
-		CheckConnections(false)
-	end
 	DrawSigns()
 	TellNews()
 end
@@ -268,15 +238,18 @@ local function OnChanged()
 end
 
 local function OnActivePlayer()
-	local iPlayer = Game.GetActivePlayer()
-	if not g_seen[iPlayer] and LaborPower.IsOn() then
-		g_seen[iPlayer] = true
-		CheckConnections(true)
-	end
 	g_refresh(0)
 end
 
 if IsLaborPower() then
+	-- Reuse the active player's site data for the ordinary plot tooltip.
+	-- No extra path queries on mouse movement or data from another hot seat.
+	LaborPower.Listen(LuaEvents.LaborPowerPlotTip, function(index, result)
+		local sign = g_signPlayer == Game.GetActivePlayer() and g_signs[index]
+		if sign and sign.build then
+			result.build, result.tip = sign.build, sign.tip
+		end
+	end)
 	-- For all our screens. Before the signs, so that they are drawn in the same frame
 	local iChanges = 0
 	local g_tell = LaborPower.NewTimer(function()
@@ -301,12 +274,8 @@ if IsLaborPower() then
 		g_bView = bOpen
 		g_refresh(0)
 	end)
-	LaborPower.Listen(Events.ActivePlayerTurnStart, function()
-		g_bTurnStart = true
-		OnChanged()
-	end)
 	LaborPower.Listen(Events.GameplaySetActivePlayer, OnActivePlayer)
-	for _, name in ipairs({ "SerialEventImprovementCreated", "SerialEventCityCreated", "SerialEventCityCaptured", "SerialEventCityDestroyed", "WarStateChanged" }) do
+	for _, name in ipairs({ "ActivePlayerTurnStart", "SerialEventImprovementCreated", "SerialEventCityCreated", "SerialEventCityCaptured", "SerialEventCityDestroyed", "WarStateChanged" }) do
 		LaborPower.Listen(Events[name], OnChanged)
 	end
 

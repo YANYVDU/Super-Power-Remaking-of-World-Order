@@ -531,7 +531,7 @@ function UpdateDisplay()
 		 	labelControl:LocalizeAndSetText(tenet.Description);
 		 	lockControl:SetHide(true);
      		if (tenet.Help ~= nil) then
-				local strToolTip = GetHelpWithLaborPower(tenet);
+     			local strToolTip = GetHelpWithLaborPower(tenet);
      			buttonControl:SetToolTipString(strToolTip);
      		end
      	else
@@ -563,7 +563,7 @@ function UpdateDisplay()
 		    local tenet = GameInfo.Policies[iLevel2Tenets[i]];
      		labelControl:LocalizeAndSetText(tenet.Description);
      		if (tenet.Help ~= nil) then
-				local strToolTip = GetHelpWithLaborPower(tenet);
+     			local strToolTip = GetHelpWithLaborPower(tenet);
      			buttonControl:SetToolTipString(strToolTip);
       		end
     		lockControl:SetHide(true);
@@ -600,7 +600,7 @@ function UpdateDisplay()
      		labelControl:LocalizeAndSetText(tenet.Description);
      		lockControl:SetHide(true);
      		if (tenet.Help ~= nil) then
-				local strToolTip = GetHelpWithLaborPower(tenet);
+     			local strToolTip = GetHelpWithLaborPower(tenet);
      			buttonControl:SetToolTipString(strToolTip);
       		end
      	else

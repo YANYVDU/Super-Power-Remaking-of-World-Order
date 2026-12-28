@@ -2159,6 +2159,9 @@ CivilopediaCategory[CategoryGameConcepts].SelectArticle = function( conceptID, s
 			-- update the summary
 			if thisConcept.Summary then
 				local summary = Locale.ConvertTextKey( thisConcept.Summary );
+				if thisConcept.Type == "CONCEPT_LABOR_POWER_BONUSES" and IsLaborPower() then
+					summary = Locale.ConvertTextKey("TXT_KEY_LABOR_POWER_RATE_RULES", GameDefines.LABOR_POWER_WORK_RATE_PERCENT) .. "[NEWLINE][NEWLINE]" .. summary
+				end
 				if thisConcept.Topic == "TXT_KEY_TOPIC_WORKERS" and IsLaborPower() then
 					summary = Locale.ConvertTextKey( "TXT_KEY_LABOR_POWER_PEDIA_NOTE" ) .. "[NEWLINE][NEWLINE]" .. summary;
 				end
