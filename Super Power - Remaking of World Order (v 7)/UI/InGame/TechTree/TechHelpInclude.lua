@@ -390,7 +390,7 @@ function GetBaseHelpTextForTech( iTechID )
 		if numAbilities > 0 then
 			abilitiesString = abilitiesString .. "[NEWLINE] [ICON_BULLET] ";
 		end
-		abilitiesString = abilitiesString .. Locale.ConvertTextKey( "TXT_KEY_TECH_HELP_WORKER_SPEED_MODIFIER_SP", thisTech.WorkerSpeedModifier);
+		abilitiesString = abilitiesString .. Locale.ConvertTextKey( GetLaborPowerHelpKey( "TXT_KEY_TECH_HELP_WORKER_SPEED_MODIFIER_SP" ), thisTech.WorkerSpeedModifier);
 		numAbilities = numAbilities + 1;
 	end
 
