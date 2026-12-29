@@ -386,6 +386,7 @@ local function AddOrder(manager, queue, i)
 	row.OrderButton:RegisterCallback(Mouse.eLClick, function() LookAt(item.x, item.y) end)
 	OnClick(row.OrderUp, function() MoveInQueue(item, MOVE_UP, MOVE_TOP) end)
 	OnClick(row.OrderDown, function() MoveInQueue(item, MOVE_DOWN, MOVE_BOTTOM) end)
+	row.OrderCancel:SetToolTipString(LaborPower.Text(item.id >= 0 and "ROAD_CANCEL" or "CANCEL_ORDER"))
 	OnClick(row.OrderCancel, item.Cancel)
 	-- A road can cross the line to those that are built later
 	Enable(row.OrderUp, i > 1 or item.later == true, 0.2)
@@ -556,8 +557,9 @@ local function UpdateSide()
 	local bCancel = iItems > 0
 	g_bConfirm = g_bConfirm and bCancel
 	Controls.CancelAllButton:SetHide(not bCancel)
-	Controls.CancelAllButtonText:SetText(LaborPower.Text(g_bConfirm and "CANCEL_ALL_SURE" or bList and "CANCEL_ROADS" or "CANCEL_ALL"))
-	Controls.CancelAllButton:SetToolTipString(LaborPower.Text(bList and "CANCEL_ROADS_TT" or "CANCEL_ALL_TT"))
+	local cancel = bList and "CANCEL_ROADS" or "CANCEL_ALL"
+	Controls.CancelAllButtonText:SetText(LaborPower.Text(g_bConfirm and cancel .. "_SURE" or cancel))
+	Controls.CancelAllButton:SetToolTipString(LaborPower.Text(cancel .. "_TT"))
 
 	-- As high as the screen
 	local iHeight = g_iScreenHeight - PANEL_TOP - GAP
@@ -791,7 +793,7 @@ local function ShowStrip(text, info, warning)
 	Controls.StripWarning:SetText(warning)
 	Controls.StripWarning:SetHide(warning == "")
 	Controls.StripTexts:CalculateSize()
-	SizePanel("Strip", STRIP_WIDTH, Controls.StripTexts:GetSizeY() + 68)
+	SizePanel("Strip", STRIP_WIDTH, Controls.StripTexts:GetOffsetY() + Controls.StripTexts:GetSizeY() + 12)
 	Controls.StripTexts:ReprocessAnchoring()
 	Controls.RoadButtons:ReprocessAnchoring()
 	Center(Controls.Strip, STRIP_WIDTH, STRIP_TOP)
@@ -853,13 +855,15 @@ local function PreviewRoad(plotMouse)
 	g_preview = #points > 1 and LaborPower.GetPlayer():GetLaborPowerRoadPreview(LaborPower.BEST_ROUTE, GetCoordinates(points)) or nil
 end
 
-local function UpdateRoad()
+local function UpdateRoad(rejected)
 	Events.ClearHexHighlightStyle(STYLE_SELECTED)
 	for _, plot in ipairs(g_points) do
 		Highlight(plot, LaborPower.COLORS.ORDER, STYLE_SELECTED)
 	end
 	DrawRoads()
-	ShowStrip(GetRoadTexts(g_preview))
+	local text, info, warning = GetRoadTexts(g_preview)
+	-- Show the reason with the last valid route before measuring the text stack.
+	ShowStrip(text, info, rejected and LaborPower.Red(Locale.ConvertTextKey(rejected)) or warning)
 	-- Every tile that was clicked can be reached, only the one under the mouse may not
 	local bReady = #g_points > 1
 	Enable(Controls.RoadBuild, bReady)
@@ -878,8 +882,7 @@ local function ClickRoad(plot)
 		local why = g_preview.Why
 		g_points[#g_points] = nil
 		PreviewRoad()
-		UpdateRoad()
-		Controls.StripWarning:SetText(LaborPower.Red(Locale.ConvertTextKey(why)))
+		UpdateRoad(why)
 		return
 	end
 	UpdateRoad()
@@ -1257,7 +1260,7 @@ OnClick(Controls.TransferButton, function() SetMode(g_mode ~= MODE_TRANSFER and 
 OnClick(Controls.AutomationButton, function()
 	ShowMenu(nil)
 	Send("LaborPowerAutomation")
-	Events.GameplayAlertMessage(Locale.ConvertTextKey("TXT_KEY_SP_NOTIFICATION_AUTOMATION_ACTIVE"))
+	Events.GameplayAlertMessage(Locale.ConvertTextKey("TXT_KEY_SP_NOTIFICATION_AUTOMATION_ACTIVE_LABOR_POWER"))
 end)
 OnClick(Controls.RoadBuild, function() BuildRoad(true) end)
 OnClick(Controls.RoadLater, function() BuildRoad(false) end)

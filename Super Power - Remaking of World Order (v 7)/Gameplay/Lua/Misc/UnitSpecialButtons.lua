@@ -1633,7 +1633,7 @@ AutomationTButton = {
     Title = "TXT_KEY_TECH_AUTOMATION_T_TITLE", -- or a TXT_KEY
     IconAtlas = "UNIT_ACTION_GOLD_ATLAS", -- 45 and 64 variations required
     PortraitIndex = 36,
-    ToolTip = "TXT_KEY_SP_NOTIFICATION_AUTOMATION_ACTIVE", -- or a TXT_KEY_ or a function
+    ToolTip = IsLaborPower() and "TXT_KEY_LABOR_POWER_UI_AUTOMATION_TT" or "TXT_KEY_SP_NOTIFICATION_AUTOMATION_ACTIVE",
     Condition = function(build, unit)
         return unit:CanMove() and unit:WorkRate() > 0 and Players[unit:GetOwner()]:HasTech(GameInfoTypes["TECH_AUTOMATION_T"]);
     end, -- or nil or a boolean, default is true
@@ -1646,7 +1646,7 @@ AutomationTButton = {
         else
             ImproveTiles(true, true)
         end
-        Events.GameplayAlertMessage(Locale.ConvertTextKey("TXT_KEY_SP_NOTIFICATION_AUTOMATION_ACTIVE"));
+        Events.GameplayAlertMessage(Locale.ConvertTextKey(GetLaborPowerHelpKey("TXT_KEY_SP_NOTIFICATION_AUTOMATION_ACTIVE")));
     end,
     Recommended = function(build, unit, eClick)
     end

@@ -270,18 +270,13 @@
 			</Stack>
 		</Box>
 
-		<!-- What the next click does for a road. Right under the buttons -->
+		<!-- Pin the buttons to the top. Route details and warnings can wrap below them. -->
 		<Box ID="Strip" Anchor="L,T" Offset="232,80" Size="560,130" Color="13.21.23.238" ConsumeMouse="1" Hidden="1">
 			<Box ID="StripTop" Size="560,1" Color="150.124.70.255"/>
 			<Box ID="StripBottom" Anchor="L,B" Size="560,1" Color="150.124.70.255"/>
 			<Box ID="StripLeft" Size="1,130" Color="150.124.70.255"/>
 			<Box ID="StripRight" Anchor="R,T" Size="1,130" Color="150.124.70.255"/>
-			<Stack ID="StripTexts" Anchor="C,T" Offset="0,12" StackGrowth="Bottom" Padding="4">
-				<Label ID="StripText" Anchor="C,T" Font="TwCenMT20" WrapWidth="530"/>
-				<Label ID="StripInfo" Anchor="C,T" Font="TwCenMT16" WrapWidth="530"/>
-				<Label ID="StripWarning" Anchor="C,T" Font="TwCenMT16" WrapWidth="530"/>
-			</Stack>
-			<Stack ID="RoadButtons" Anchor="C,B" Offset="0,12" StackGrowth="Right" Padding="6">
+			<Stack ID="RoadButtons" Anchor="C,T" Offset="0,12" StackGrowth="Right" Padding="6">
 				<Button ID="RoadBuild" Size="130,32" ToolTip="TXT_KEY_LABOR_POWER_UI_ROAD_BUILD_TT">
 					<Box Size="130,32" Color="120.102.64.255"/>
 					<Box Anchor="C,C" Size="128,30" Color="20.48.48.255"/>
@@ -314,6 +309,11 @@
 					</ShowOnMouseOver>
 					<Label ID="RoadCancelText" Anchor="C,C" Font="TwCenMT16" TruncateWidth="122" String="TXT_KEY_CANCEL_BUTTON"/>
 				</Button>
+			</Stack>
+			<Stack ID="StripTexts" Anchor="C,T" Offset="0,56" StackGrowth="Bottom" Padding="4">
+				<Label ID="StripText" Anchor="C,T" Font="TwCenMT20" WrapWidth="530"/>
+				<Label ID="StripInfo" Anchor="C,T" Font="TwCenMT16" WrapWidth="530"/>
+				<Label ID="StripWarning" Anchor="C,T" Font="TwCenMT16" WrapWidth="530"/>
 			</Stack>
 		</Box>
 
